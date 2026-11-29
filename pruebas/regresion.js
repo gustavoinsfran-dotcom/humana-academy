@@ -68,6 +68,8 @@ async function sinDesborde(page) {
 }
 async function axe(page, nombre) {
   if (!AXE) return;
+  /* Las entradas con fundido (ingreso, mensajes) se miden terminadas: a mitad de animación el contraste da falso. */
+  await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))), new Promise(r => setTimeout(r, 2000))]));
   await page.addScriptTag({ content: AXE });
   const r = await page.evaluate(async () => {
     const res = await window.axe.run(document, { resultTypes: ['violations'], runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] });
