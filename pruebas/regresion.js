@@ -25,7 +25,7 @@ const resultados = [];
 const filtro = process.argv[2] ? new RegExp(process.argv[2], 'i') : null;
 
 async function contexto(persona, pantalla, extra) {
-  const ctx = await browser.newContext({ ...PANTALLAS[pantalla || 'escritorio'], serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ ...PANTALLAS[pantalla || 'escritorio'], serviceWorkers: 'block', reducedMotion: extra && extra.rm ? 'reduce' : 'no-preference' });
   await ctx.route(/^https?:\/\/(?!localhost)/, route => {
     const u = route.request().url();
     if (/firebase-app-compat\.js/.test(u)) return route.fulfill({ contentType: 'application/javascript', body: MOCK });
@@ -230,6 +230,10 @@ const PAGINAS = [
   /* ---------- Portada, menú y entornos (rediseño) ---------- */
   const portada = path.join(DIR, 'portada.pruebas.js');
   if (fs.existsSync(portada)) await require(portada)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
+  /* ---------- Capa visual y movimiento (rediseño visual) ---------- */
+  const visuales = path.join(DIR, 'visuales.pruebas.js');
+  if (fs.existsSync(visuales)) await require(visuales)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
 
   await browser.close();
   const mal = resultados.filter(r => !r.ok);
