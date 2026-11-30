@@ -69,7 +69,9 @@
   function showGate(){gate.classList.add('on'); soltar(); bloquear();}
   function hideGate(){gate.classList.remove('on'); soltar();}
   function suppressOnb(){var o=document.getElementById('onb');if(o)o.classList.remove('show');}
-  function renderLoading(){ gate.innerHTML='<div class="main" style="width:100%"><div class="load" role="status">'+MK+'<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Cargando tu sesión</span></div></div>'; showGate(); }
+  /* Si la página trae su propia vista de carga (la portada de la Academy), no se tapa con la compuerta:
+     se ve la estructura hasta que llega el contenido. Mientras tanto, la cabecera no responde. */
+  function renderLoading(){ var sk=document.getElementById('vh-carga'), hd=document.querySelector('header.top'); if(sk){ if(hd && !hd.inert){ hd.inert=true; _detras.push(hd); } return; } gate.innerHTML='<div class="main" style="width:100%"><div class="load" role="status">'+MK+'<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Cargando tu sesión</span></div></div>'; showGate(); }
   function dominioOK(em){ var d=(em.split('@')[1]||'').toLowerCase(); return DOMINIOS.indexOf(d)>=0; }
   function emailOK(em){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em); }
 

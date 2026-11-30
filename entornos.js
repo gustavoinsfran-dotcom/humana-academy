@@ -44,5 +44,8 @@
     var w=brand.querySelector('.mh-word');
     if(w) w.insertAdjacentHTML('afterend','<span class="ent-tag">'+e.etiqueta+'</span>');
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', marcar); else marcar();
+  /* Se marca apenas existe la cabecera (el script va después de ella), sin esperar a que terminen de bajar los demás
+     scripts: así la vista de carga ya muestra la cabecera completa y nada se corre cuando llega el contenido. */
+  marcar();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', marcar);
 })();

@@ -26,8 +26,11 @@ const filtro = process.argv[2] ? new RegExp(process.argv[2], 'i') : null;
 
 async function contexto(persona, pantalla, extra) {
   const ctx = await browser.newContext({ ...PANTALLAS[pantalla || 'escritorio'], serviceWorkers: 'block', reducedMotion: extra && extra.rm ? 'reduce' : 'no-preference' });
-  await ctx.route(/^https?:\/\/(?!localhost)/, route => {
+  /* extra.espera: demora el SDK de Firebase (red lenta), para ver la vista de carga. */
+  const espera = (extra && extra.espera) || 0;
+  await ctx.route(/^https?:\/\/(?!localhost)/, async route => {
     const u = route.request().url();
+    if (espera && /firebase-app-compat\.js/.test(u)) await new Promise(r => setTimeout(r, espera));
     if (/firebase-app-compat\.js/.test(u)) return route.fulfill({ contentType: 'application/javascript', body: MOCK });
     if (/firebase-(auth|firestore)-compat\.js/.test(u)) return route.fulfill({ contentType: 'application/javascript', body: '' });
     return route.abort();
@@ -92,7 +95,7 @@ async function prueba(nombre, fn) {
 async function abrir(persona, url, pantalla, extra) {
   const ctx = await contexto(persona, pantalla, extra);
   const page = await pagina(ctx);
-  await page.goto(BASE + url, { waitUntil: 'load' });
+  await page.goto(BASE + url, { waitUntil: extra && extra.espera ? 'commit' : 'load' });
   return { ctx, page };
 }
 

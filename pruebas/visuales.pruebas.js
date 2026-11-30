@@ -183,4 +183,125 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await sinErrores(page);
     await ctx.close();
   });
+
+  /* ---------- Ajustes del 30/11/2026: carga, ciclo en celular y barra en tinta ---------- */
+  const tops = page => page.evaluate(() => {
+    const f = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), alto: Math.round(r.height) }; };
+    return { hero: f('#app .vh-hero'), sh: f('#app .vh-blk .vh-sh'), camino: f('#app .vh-camino') };
+  });
+  for (const pantalla of ['escritorio', 'celular']) {
+    await prueba(`visuales: al cargar la portada no hay pantalla vacía y nada salta (${pantalla})`, async () => {
+      const { ctx, page } = await abrir('medico', 'index.html', pantalla, { db: AVANCE, espera: 1800 });
+      await page.waitForSelector('#vh-carga', { state: 'attached', timeout: 6000 });
+      /* Mientras baja el SDK: la estructura se ve, sin compuerta encima. Se mira diez veces, cada 100 ms. */
+      for (let i = 0; i < 10; i++) {
+        const v = await page.evaluate(() => {
+          const app = document.getElementById('app'), gate = document.querySelector('.fbgate.on');
+          const sk = document.getElementById('vh-carga'), real = document.querySelector('#app .reco');
+          return { alto: app.getBoundingClientRect().height, gate: !!gate, hay: !!(sk || real), bloques: document.querySelectorAll('#vh-carga .vh-sk').length, nums: [...document.querySelectorAll('#vh-carga .vh-sk-paso .num')].map(n => n.textContent).join(''), hero: sk ? getComputedStyle(sk.querySelector('.vh-hero')).backgroundColor : '', cab: getComputedStyle(document.querySelector('header.top')).backgroundColor, ico: !!document.querySelector('header.top .ent-ico svg') };
+        });
+        esperar(v.hay && v.alto > 600, 'Pantalla vacía al cargar (vuelta ' + i + ', alto ' + v.alto + ')');
+        esperar(!v.gate, 'La compuerta de "Cargando" tapa la vista de carga');
+        if (v.bloques) {
+          esperar(v.nums === '012345', 'La vista de carga no muestra el camino de módulos: ' + v.nums);
+          esperar(v.hero === 'rgb(23, 15, 30)', 'La vista de carga no tiene el bloque oscuro: ' + v.hero);
+          esperar(v.cab === 'rgb(23, 15, 30)' && v.ico, 'La cabecera de la vista de carga no está completa');
+        }
+        if (i === 0) esperar(v.bloques >= 10, 'La vista de carga no llegó a verse: ' + v.bloques + ' bloques');
+        await page.waitForTimeout(100);
+      }
+      const antes = await tops(page);
+      if (pantalla === 'escritorio') await foto(page, 'carga-' + pantalla);
+      await listo(page, '#app .reco', 8000);
+      await page.waitForTimeout(1600);
+      const despues = await tops(page);
+      for (const k of ['hero', 'sh', 'camino']) {
+        esperar(antes[k] && despues[k] && Math.abs(antes[k].top - despues[k].top) <= 3, 'Salta ' + k + ' al llegar el contenido: ' + JSON.stringify([antes[k], despues[k]]));
+      }
+      esperar(Math.abs(antes.hero.alto - despues.hero.alto) <= 4, 'El bloque oscuro cambia de alto: ' + antes.hero.alto + ' → ' + despues.hero.alto);
+      const fin = await page.evaluate(() => ({ sk: !!document.getElementById('vh-carga'), busy: document.getElementById('app').getAttribute('aria-busy'), inert: document.querySelector('header.top').inert }));
+      esperar(!fin.sk && !fin.busy && !fin.inert, 'La vista de carga no se retiró del todo: ' + JSON.stringify(fin));
+      await sinErrores(page);
+      await ctx.close();
+    });
+  }
+  await prueba('visuales: con reducir movimiento la vista de carga queda quieta', async () => {
+    const { ctx, page } = await abrir('medico', 'index.html', 'celular', { db: AVANCE, espera: 1500, rm: true });
+    await page.waitForSelector('#vh-carga', { state: 'attached', timeout: 6000 });
+    const n = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
+    esperar(n === 0, n + ' animaciones en la vista de carga con reducir movimiento');
+    await listo(page, '#app .reco', 8000);
+    await ctx.close();
+  });
+
+  await prueba('visuales: en el celular el ciclo de los troncos es una lista vertical', async () => {
+    const { ctx, page } = await abrir('medico', 'index.html', 'celular', { db: AVANCE });
+    await listo(page, '#app .reco');
+    const ciclo = () => page.evaluate(() => {
+      const r = document.querySelector('.vh-rueda'), ol = r.querySelector('.vh-nodos').getBoundingClientRect();
+      const nodos = [...r.querySelectorAll('.vh-nodo')].map(li => { const b = li.getBoundingClientRect(), x = li.firstElementChild, cs = getComputedStyle(x);
+        return { x: Math.round(b.left), y: Math.round(b.top), w: b.width, n: li.querySelector('.pt').textContent, t: li.querySelector('.tx b').textContent, s: li.querySelector('.tx small').textContent, op: +cs.opacity, tr: cs.transform }; });
+      return { svg: getComputedStyle(r.querySelector('.vh-rueda-svg')).display, centro: getComputedStyle(r.querySelector('.vh-centro')).display, on: r.classList.contains('on'), anchoLista: ol.width, nodos };
+    });
+    const a = await ciclo();
+    esperar(a.svg === 'none' && a.centro === 'none', 'En el celular todavía se ve la rueda');
+    esperar(a.nodos.length === 9, 'Faltan troncos: ' + a.nodos.length);
+    esperar(a.nodos.map(n => n.n).join(' ') === '01 02 03 04 05 06 07 08 09', 'Números fuera de orden');
+    esperar(a.nodos.every(n => n.t && n.s), 'Falta el nombre o el subtítulo de algún tronco');
+    esperar(new Set(a.nodos.map(n => n.x)).size === 1, 'Los troncos no están en una sola columna');
+    esperar(a.nodos.every((n, i) => !i || n.y > a.nodos[i - 1].y), 'Los troncos no van uno debajo del otro');
+    esperar(a.nodos.every(n => n.w >= a.anchoLista - 1), 'Los troncos no ocupan el ancho de la lista');
+    /* Misma entrada que la rueda: antes de verse, transparentes y corridos; al entrar, en su lugar. */
+    esperar(!a.on && a.nodos.every(n => n.op === 0 && n.tr !== 'none'), 'La lista no espera para entrar');
+    await page.evaluate(() => document.querySelector('.vh-rueda').scrollIntoView({ block: 'center' }));
+    await page.waitForFunction(() => document.querySelector('.vh-rueda.on'));
+    await page.waitForTimeout(2200);
+    const b = await ciclo();
+    esperar(b.nodos.every(n => n.op === 1 && (n.tr === 'none' || n.tr === 'matrix(1, 0, 0, 1, 0, 0)')), 'La lista no terminó de entrar');
+    const tam = await page.evaluate(() => [...document.querySelectorAll('.vh-nodo .tx small')].map(s => parseFloat(getComputedStyle(s).fontSize)));
+    esperar(tam.every(t => t >= 14), 'Subtítulos chicos en el celular: ' + tam.join(', '));
+    await foto(page, 'ciclo-celular');
+    await axe(page, 'ciclo en el celular');
+    await sinErrores(page);
+    await ctx.close();
+    /* En escritorio sigue la rueda. */
+    const e = await abrir('medico', 'index.html', 'escritorio', { db: AVANCE });
+    await listo(e.page, '#app .reco');
+    const d = await e.page.evaluate(() => ({ svg: getComputedStyle(document.querySelector('.vh-rueda-svg')).display, xs: new Set([...document.querySelectorAll('.vh-nodo')].map(li => Math.round(li.getBoundingClientRect().left))).size }));
+    esperar(d.svg !== 'none' && d.xs > 3, 'En escritorio no se ve la rueda');
+    await e.ctx.close();
+  });
+
+  await prueba('visuales: la barra en tinta de la portada cumple AA y las interiores siguen magenta', async () => {
+    for (const pantalla of ['escritorio', 'celular']) {
+      const { ctx, page } = await abrir('medico', 'index.html', pantalla, { db: AVANCE });
+      await listo(page, '#app .reco');
+      await page.waitForTimeout(600);
+      const r = await page.evaluate(() => {
+        const rgb = s => { const m = s.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+        const sobre = (c, f) => ({ r: c.r * c.a + f.r * (1 - c.a), g: c.g * c.a + f.g * (1 - c.a), b: c.b * c.a + f.b * (1 - c.a), a: 1 });
+        const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+        const fondo = el => { const capas = []; for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.a) capas.push(c); if (c.a === 1) break; } return capas.reverse().reduce((f, c) => sobre(c, f), { r: 255, g: 255, b: 255, a: 1 }); };
+        const h = document.querySelector('header.top'), cs = getComputedStyle(h);
+        const textos = [...h.querySelectorAll('*')].filter(el => el.offsetParent !== null && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+        const malos = textos.map(el => { const f = fondo(el), c = sobre(rgb(getComputedStyle(el).color), f), L1 = lum(c), L2 = lum(f); const k = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05); return { t: el.textContent.trim().slice(0, 20), k: Math.round(k * 100) / 100 }; }).filter(x => x.k < 4.5);
+        return { bg: cs.backgroundColor, linea: cs.boxShadow, textos: textos.length, malos };
+      });
+      esperar(r.bg === 'rgb(23, 15, 30)', pantalla + ': la barra de la portada no está en tinta: ' + r.bg);
+      esperar(/rgb\(212, 51, 128\)/.test(r.linea), pantalla + ': falta la línea magenta: ' + r.linea);
+      esperar(r.textos >= 2 && !r.malos.length, pantalla + ': contraste bajo en la barra: ' + JSON.stringify(r.malos));
+      await axe(page, 'barra en tinta ' + pantalla);
+      for (const [ir, sel] of [[() => abrir('modulo-0'), '.mhead'], [() => verMiEscuela(), '.mhead'], [() => verCertificados(), '#app h1']]) {
+        await page.evaluate(ir);
+        await listo(page, sel);
+        const bg = await page.evaluate(() => getComputedStyle(document.querySelector('header.top')).backgroundColor);
+        esperar(bg === 'rgb(212, 51, 128)', pantalla + ': una pantalla interior perdió la barra magenta: ' + bg);
+      }
+      await page.evaluate(() => home());
+      await listo(page, '#app .reco');
+      esperar(await page.evaluate(() => getComputedStyle(document.querySelector('header.top')).backgroundColor) === 'rgb(23, 15, 30)', 'Al volver al inicio la barra no vuelve a tinta');
+      await sinErrores(page);
+      await ctx.close();
+    }
+  });
 };
