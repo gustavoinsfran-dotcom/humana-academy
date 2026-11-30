@@ -9,13 +9,16 @@
     academy:'<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11"/><path d="M21.5 9v5.5"/>',
     nexo:'<circle cx="5.5" cy="12" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M7.9 10.8l8.2-4.1M7.9 13.2l8.2 4.1"/>',
     cutaquig:'<path d="M9 2.8h6"/><path d="M10 2.8v3h4v-3"/><path d="M8.3 5.8h7.4V19a2.2 2.2 0 0 1-2.2 2.2h-3A2.2 2.2 0 0 1 8.3 19z"/><path d="M8.3 11.5h7.4"/><path d="M11 15h2"/>',
-    /* escuelas */
-    medicos:'<path d="M5.5 3.5H4.5v5a4.5 4.5 0 0 0 9 0v-5h-1"/><path d="M9 13v1.8a5.2 5.2 0 0 0 10.4 0V12.4"/><circle cx="19.4" cy="10.2" r="2.1"/>',
-    enfermeria:'<path d="M12 20.2s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M7.6 12.3h2.6l1.4-2.4 2 4.2 1.3-1.8h1.6"/>',
-    kinesiologia:'<circle cx="13.5" cy="4.3" r="1.9"/><path d="M9.5 21l2.7-6.2 3.1 2.8V21"/><path d="M12.2 14.8l-1-4.6 3.4-1.9 2.3 3.4 2.4.6"/><path d="M11.2 10.2 7.6 12v3.2"/>',
-    cuidadores:'<path d="M12 11.6S8.4 9.6 8.4 7a2 2 0 0 1 3.6-1.2A2 2 0 0 1 15.6 7c0 2.6-3.6 4.6-3.6 4.6z"/><path d="M2.8 14.6l3.6-.6 4 2.4h3.2a1.5 1.5 0 0 1 0 3H9.4"/><path d="M13.8 19.2l5.4-2.6a1.6 1.6 0 0 1 1.8 2.6L15.2 22H8.6l-5.8-2.2"/>',
-    pacientes:'<circle cx="9" cy="8" r="3.1"/><path d="M3.4 20.5a5.6 5.6 0 0 1 11.2 0"/><circle cx="17.2" cy="9.6" r="2.4"/><path d="M15.8 14.5a4.6 4.6 0 0 1 5.8 4.4"/>',
-    coordinacion:'<rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="15" y="15" width="6" height="6" rx="1.6"/><path d="M9 6h4.2A2.8 2.8 0 0 1 16 8.8V15"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 18H15"/>',
+    /* escuelas: íconos propios, dibujados desde el eje de cada una (rediseño visual, 30/11/2026).
+       Médicos: un camino que se bifurca (decisiones clínicas). Enfermería: un arco que cubre y visitas regulares (cuidados y seguimiento).
+       Kinesiología: articulación y rango de movimiento (funcionalidad). Cuidadores: ojo con pupila en anillos (observación cotidiana).
+       Pacientes: la casa con la persona en el centro (autocuidado). Coordinación: tres nodos en circuito (circuitos y recursos). */
+    medicos:'<g transform="scale(.5)" stroke-width="3.2"><path d="M8 24h12"/><path d="M20 24c6 0 8-10 16-10"/><path d="M20 24c6 0 8 10 16 10" stroke-dasharray="2 5"/><rect x="16.5" y="20.5" width="7" height="7" rx="1.5" transform="rotate(45 20 24)"/><circle cx="38" cy="14" r="3" fill="currentColor"/></g>',
+    enfermeria:'<g transform="scale(.5)" stroke-width="3.2"><path d="M9 22a15 15 0 0 1 30 0"/><path d="M7 32h34"/><circle cx="12" cy="32" r="2.4" fill="currentColor"/><circle cx="20" cy="32" r="2.4" fill="currentColor"/><circle cx="28" cy="32" r="2.4" fill="currentColor"/><circle cx="36" cy="32" r="2.4"/></g>',
+    kinesiologia:'<g transform="scale(.5)" stroke-width="3.2"><path d="M10 38l12-12"/><path d="M22 26l14-6"/><circle cx="22" cy="26" r="3.4"/><path d="M33 33a14 14 0 0 0 4-10" stroke-dasharray="2 5"/><path d="M34.5 19.5 37 21l-1.2 2.6"/></g>',
+    cuidadores:'<g transform="scale(.5)" stroke-width="3.2"><path d="M6 24s7-10 18-10 18 10 18 10-7 10-18 10S6 24 6 24z"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="2" fill="currentColor"/></g>',
+    pacientes:'<g transform="scale(.5)" stroke-width="3.2"><path d="M8 22 24 9l16 13"/><path d="M12 19v19h24V19"/><circle cx="24" cy="25" r="3.2"/><path d="M18.5 38a5.5 5.5 0 0 1 11 0"/></g>',
+    coordinacion:'<g transform="scale(.5)" stroke-width="3.2"><circle cx="24" cy="10" r="4"/><circle cx="10" cy="35" r="4"/><circle cx="38" cy="35" r="4"/><path d="M21.8 13.6 12.2 31.4M26.2 13.6l9.6 17.8M14 35h20"/><path d="M30 31.5 34 35l-4 3.5"/></g>',
     /* menú */
     inicio:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.4V20h12.4V9.4"/><path d="M10 20v-5.2h4V20"/>',
     certificado:'<rect x="3.5" y="4" width="17" height="12.5" rx="1.8"/><path d="M7.5 8.3h9M7.5 11.6h5.5"/><path d="M15.5 14.5l-1 6 2.5-1.4 2.5 1.4-1-6"/><circle cx="17" cy="13.2" r="1.9"/>',
