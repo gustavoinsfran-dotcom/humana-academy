@@ -184,7 +184,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
 
   /* ---------- Entornos ---------- */
   await prueba('entornos: Academy, Nexo y Cutaquig con su color, ícono y etiqueta', async () => {
-    const esperado = { 'index.html': ['rgb(212, 51, 128)', 'Formación', '#app .reco'], 'nexo.html': ['rgb(23, 15, 30)', 'Programa', '#app section'], 'cutaquig.html': ['rgb(40, 68, 155)', 'Producto', '#app section'] };
+    const esperado = { 'index.html': ['rgb(23, 15, 30)', 'Formación', '#app .reco'], 'nexo.html': ['rgb(23, 15, 30)', 'Programa', '#app section'], 'cutaquig.html': ['rgb(40, 68, 155)', 'Producto', '#app section'] };
     const PALETA = ['rgb(23, 15, 30)', 'rgb(212, 51, 128)', 'rgb(40, 68, 155)', 'rgb(202, 202, 202)', 'rgb(255, 255, 255)'];
     for (const [url, [color, etiqueta, sel]] of Object.entries(esperado)) {
       const { ctx, page } = await abrir('alumna', url);
@@ -193,6 +193,15 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       esperar(r.bg === color, url + ': color de cabecera ' + r.bg);
       esperar(PALETA.includes(r.bg), url + ': fuera de la paleta');
       esperar(r.tag === etiqueta && r.ico, url + ': falta el ícono o la etiqueta');
+      if (url === 'index.html') {
+        /* La portada lleva la barra en tinta (ajuste del 30/11/2026); las pantallas interiores, la magenta. */
+        await page.evaluate(() => abrir('modulo-0'));
+        await listo(page, '.mhead');
+        const bg = await page.evaluate(() => getComputedStyle(document.querySelector('header.top')).backgroundColor);
+        esperar(bg === 'rgb(212, 51, 128)', 'index.html: la pantalla interior no tiene la barra magenta: ' + bg);
+        await page.evaluate(() => home());
+        await listo(page, '#app .reco');
+      }
       await foto(page, 'entorno-' + url.replace('.html', ''));
       await axe(page, 'cabecera ' + url);
       await sinErrores(page);

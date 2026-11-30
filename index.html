@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="metodo.css?v=1">
 <link rel="stylesheet" href="metodo-pistas.css?v=2">
 <link rel="stylesheet" href="entornos.css?v=2">
-<link rel="stylesheet" href="visuales.css?v=1">
+<link rel="stylesheet" href="visuales.css?v=2">
 <style>
 .ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .ac-card{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--mh-surface);border:1px solid var(--mh-line);border-radius:var(--mh-r-lg);padding:22px;cursor:pointer;font:inherit;color:inherit;min-height:150px;transition:border-color .2s,box-shadow .2s}
@@ -139,7 +139,7 @@
 .vista-chip{background:var(--mh-warn-tint)!important;color:var(--mh-warn)!important}
 </style>
 </head>
-<body class="mh" data-entorno="academy">
+<body class="mh vh-portada" data-entorno="academy">
 <a class="mh-skip" href="#app">Ir al contenido</a>
 <header class="top"><div class="wrap">
 <button class="brand" onclick="home()" aria-label="Humana Academy, ir al inicio"><span class="mh-word"><b>Humana</b> <span>Academy</span></span><span class="sep" aria-hidden="true"></span><span class="mh-logo" aria-hidden="true"><i>m</i>étodo<b>Humana</b></span></button>
@@ -148,14 +148,14 @@
 </div>
 <nav class="drawer" id="drawer" aria-label="Menú"></nav>
 </header>
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1" aria-busy="true"><div class="vh-carga" id="vh-carga" role="status"><span class="mh-sr">Cargando tu sesión</span><section class="vh-tinta vh-hero" aria-hidden="true"><div class="wrap vh-hero-in"><div class="vh-sk-hola"><i class="vh-sk vh-sk-h1"></i><span class="vh-sk-lead"><i class="vh-sk"></i><i class="vh-sk"></i><i class="vh-sk"></i></span><i class="vh-sk vh-sk-chip"></i><span class="vh-sk-cita"><i class="vh-sk"></i><i class="vh-sk"></i><i class="vh-sk"></i></span></div><div class="vh-sk-next"><i class="vh-sk vh-sk-k"></i><i class="vh-sk vh-sk-h"></i><i class="vh-sk vh-sk-l"></i><i class="vh-sk vh-sk-b"></i></div></div></section><section class="vh-blk" aria-hidden="true"><div class="wrap"><div class="vh-sh vh-sk-sh"><span><i class="vh-sk vh-sk-k"></i><i class="vh-sk vh-sk-h2"></i></span><span><i class="vh-sk vh-sk-l"></i><i class="vh-sk vh-sk-l"></i></span></div><div class="vh-camino" style="--dib:1"><span class="vh-riel"><i class="base"></i></span><ol class="vh-sk-pasos"><li class="vh-sk-paso"><span class="vh-hito"></span><span class="num">0</span><span class="vh-sk-tx"><i class="vh-sk vh-sk-t"></i><i class="vh-sk vh-sk-d"></i><i class="vh-sk vh-sk-p"></i></span><span class="vh-sk vh-sk-av"></span></li><li class="vh-sk-paso"><span class="vh-hito"></span><span class="num">1</span><span class="vh-sk-tx"><i class="vh-sk vh-sk-t"></i><i class="vh-sk vh-sk-d"></i><i class="vh-sk vh-sk-p"></i></span><span class="vh-sk vh-sk-av"></span></li><li class="vh-sk-paso"><span class="vh-hito"></span><span class="num">2</span><span class="vh-sk-tx"><i class="vh-sk vh-sk-t"></i><i class="vh-sk vh-sk-d"></i><i class="vh-sk vh-sk-p"></i></span><span class="vh-sk vh-sk-av"></span></li><li class="vh-sk-paso"><span class="vh-hito"></span><span class="num">3</span><span class="vh-sk-tx"><i class="vh-sk vh-sk-t"></i><i class="vh-sk vh-sk-d"></i><i class="vh-sk vh-sk-p"></i></span><span class="vh-sk vh-sk-av"></span></li><li class="vh-sk-paso"><span class="vh-hito"></span><span class="num">4</span><span class="vh-sk-tx"><i class="vh-sk vh-sk-t"></i><i class="vh-sk vh-sk-d"></i><i class="vh-sk vh-sk-p"></i></span><span class="vh-sk vh-sk-av"></span></li><li class="vh-sk-paso"><span class="vh-hito"></span><span class="num">5</span><span class="vh-sk-tx"><i class="vh-sk vh-sk-t"></i><i class="vh-sk vh-sk-d"></i><i class="vh-sk vh-sk-p"></i></span><span class="vh-sk vh-sk-av"></span></li></ol></div></div></section></div></main>
 <div class="mh-toast toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="pie"><div class="wrap">
 <div><span class="mh-logo" role="img" aria-label="método Humana"><i>m</i>étodo<b>Humana</b></span><small>Humana Academy · Humana Health &amp; Care · Humana, desde 2011</small></div>
 <nav aria-label="Pie"><a href="#certificados" onclick="verCertificados();return false">Certificados</a><a href="#" id="paisbtn" onclick="cambiarPais();return false">Ver versión España</a></nav>
 </div></footer>
 
-<script src="entornos.js?v=2"></script>
+<script src="entornos.js?v=3"></script>
 <script src="visuales.js?v=1"></script>
 <script src="pais.js?v=1"></script>
 <script src="academia-estructura.js?v=1"></script>
@@ -235,7 +235,7 @@ function pintarMenu(){
 /* Lo llama firebase-auth.js al entrar. */
 window.HA_menu=function(user,admin){ ES_ADMIN=!!admin; pintarMenu(); };
 function salir(){ if(window.HA_salir) window.HA_salir(); }
-function marcarVista(v){ vista=v; if(LISTO) pintarMenu(); }
+function marcarVista(v){ vista=v; document.body.classList.toggle('vh-portada',v==='home'); app.removeAttribute('aria-busy'); if(LISTO) pintarMenu(); }
 
 function renderUserbox(){
   const b=document.getElementById('userbox'); if(!b) return;
@@ -614,6 +614,6 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-auth.js?v=22"></script>
+<script src="firebase-auth.js?v=23"></script>
 </body>
 </html>

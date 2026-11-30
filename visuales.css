@@ -167,15 +167,20 @@
 .mh .vh-tinta .vh-nodo.ok .pt{background:#D43380;border-color:#D43380}
 .mh .vh-tinta .vh-nodo .tx b{color:#fff}
 .mh .vh-tinta .vh-nodo .tx small{color:#CACACA}
+/* En el celular el ciclo pasa a lista vertical: número, nombre y subtítulo. La rueda queda solo en escritorio.
+   Misma entrada que la rueda: cada tronco aparece con opacidad y un desplazamiento corto, uno detrás de otro. */
 @media(max-width:760px){
-  .mh .vh-rueda{aspect-ratio:auto;width:100%}
-  .mh .vh-rueda-svg{position:relative;display:block;inset:auto;width:220px;height:220px;margin:0 auto}
-  .mh .vh-centro{inset:0 0 auto 0;height:220px}
-  .mh .vh-centro .vh-serif{font-size:32px}
-  .mh .vh-nodos{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:22px}
-  .mh .vh-nodo{position:static!important;width:auto;height:auto}
-  .mh .vh-nodo.izq>*,.mh .vh-nodo.der>*,.mh .vh-nodo.cen>*{position:static;flex-direction:row;text-align:left;white-space:normal;transform:translateY(8px)}
+  .mh .vh-rueda{aspect-ratio:auto;width:100%;margin-top:22px}
+  .mh .vh-rueda-svg,.mh .vh-centro{display:none}
+  .mh .vh-nodos{position:static;display:flex;flex-direction:column;inset:auto}
+  .mh .vh-nodo{position:static!important;width:auto;height:auto;border-top:1px solid var(--mh-line)}
+  .mh .vh-nodo:last-child{border-bottom:1px solid var(--mh-line)}
+  .mh .vh-tinta .vh-nodo{border-color:rgba(255,255,255,.16)}
+  .mh .vh-nodo.izq>*,.mh .vh-nodo.der>*,.mh .vh-nodo.cen>*{position:static;display:flex;box-sizing:border-box;width:100%;padding:12px 0;gap:16px;flex-direction:row;text-align:left;white-space:normal;transform:translateY(8px)}
   .mh .vh-nodo.izq .tx{align-items:flex-start}
+  .mh .vh-nodo .pt{width:40px;height:40px;font-size:17px}
+  .mh .vh-nodo .tx b{font-size:16px}
+  .mh .vh-nodo .tx small{font-size:14px}
 }
 
 /* escuelas */
@@ -286,3 +291,57 @@
   .vh-riel,.vh-tl ol::before{transform:none!important}
   .vh-anillo .der i{transform:rotate(var(--g1))!important}.vh-anillo .izq i{transform:rotate(var(--g2))!important}
 }
+
+/* ---------- Cabecera de la portada (ajuste del 30/11/2026) ----------
+   En la portada la barra de la Academy pasa a tinta y se funde con el bloque oscuro, con una línea magenta fina abajo.
+   Las pantallas interiores siguen con la barra magenta; Nexo y Cutaquig no cambian. */
+.mh.vh-portada[data-entorno=academy] header.top{background:#170F1E;box-shadow:inset 0 -2px 0 #D43380}
+.mh.vh-portada[data-entorno=academy] header.top nav.desk a:hover,.mh.vh-portada[data-entorno=academy] header.top nav.desk a[aria-current=page]{background:rgba(255,255,255,.12)}
+.mh.vh-portada[data-entorno=academy] header.top nav.desk a.home:hover{background:rgba(255,255,255,.12)}
+.mh.vh-portada[data-entorno=academy] header.top .userbox .ac-tag{background:rgba(255,255,255,.14)}
+.mh.vh-portada .vh-hero::before{display:none}
+
+/* ---------- Vista de carga ----------
+   Está en el HTML de index.html: se ve antes de que corra cualquier script. Repite la estructura de la portada
+   (bloque oscuro, camino de módulos) con bloques en gris suave y las mismas medidas, para que nada salte
+   cuando llega el contenido. Late suave con opacidad; con "reducir movimiento" queda quieta. */
+.mh .vh-carga .vh-sk{display:block;border-radius:8px;background:rgba(202,202,202,.45);animation:vh-late 1.6s ease-in-out infinite}
+.mh .vh-carga .vh-tinta .vh-sk{background:rgba(255,255,255,.12)}
+@keyframes vh-late{50%{opacity:.5}}
+.mh .vh-sk-hola{display:flex;flex-direction:column;align-items:flex-start}
+.mh .vh-sk-h1{width:min(100%,380px);height:82px;margin-bottom:22px}
+.mh .vh-sk-lead,.mh .vh-sk-cita{display:flex;flex-direction:column;justify-content:space-around;width:100%;max-width:444px;height:88px}
+.mh .vh-sk-lead .vh-sk,.mh .vh-sk-cita .vh-sk{height:14px}
+.mh .vh-sk-lead .vh-sk:last-child{width:62%}
+.mh .vh-carga .vh-sk-chip{width:202px;height:50px;border-radius:999px;margin:22px 0 40px}
+.mh .vh-sk-cita{height:167px;max-width:409px;padding-left:20px;box-sizing:border-box;border-left:2px solid rgba(255,255,255,.16)}
+.mh .vh-sk-cita .vh-sk{height:22px}
+.mh .vh-sk-cita .vh-sk:last-child{width:48%}
+.mh .vh-sk-next{display:flex;flex-direction:column;gap:16px;height:268px;box-sizing:border-box;padding:28px;border-radius:var(--mh-r-lg);background:#fff}
+.mh .vh-carga .vh-sk-next .vh-sk{background:rgba(202,202,202,.45)}
+.mh .vh-sk-k{width:120px;height:12px}
+.mh .vh-sk-h{width:80%;height:40px}
+.mh .vh-sk-l{width:100%;height:14px}
+.mh .vh-carga .vh-sk-b{width:140px;height:46px;border-radius:999px;margin-top:auto}
+.mh .vh-sk-sh{min-height:92px}
+.mh .vh-sk-sh>span{display:flex;flex-direction:column;gap:14px}
+.mh .vh-sk-h2{width:min(100%,520px);height:48px}
+.mh .vh-sk-pasos{list-style:none;margin:0;padding:0}
+.mh .vh-sk-paso{position:relative;display:grid;grid-template-columns:40px 72px minmax(0,1fr) 170px;gap:8px 24px;align-items:center;height:130px;padding:0 24px 0 0;box-sizing:border-box}
+.mh .vh-sk-paso .num{grid-column:2;justify-self:center;font-family:var(--mh-serif);font-style:italic;font-weight:500;font-size:56px;line-height:.8;color:#CACACA}
+.mh .vh-sk-tx{grid-column:3;display:flex;flex-direction:column;gap:10px}
+.mh .vh-sk-t{width:55%;height:18px}.mh .vh-sk-d{width:85%;height:13px}.mh .vh-sk-p{width:30%;height:11px}
+.mh .vh-carga .vh-sk-av{grid-column:4;justify-self:end;width:52px;height:52px;border-radius:50%}
+.mh .vh-carga .vh-riel{transform:none}
+@media(max-width:860px){
+  .mh .vh-sk-h1{height:45px}
+  .mh .vh-sk-lead{height:79px}
+  .mh .vh-sk-cita{height:142px}
+}
+@media(max-width:760px){
+  .mh .vh-sk-sh{min-height:155px}
+  .mh .vh-sk-paso{grid-template-columns:28px 44px minmax(0,1fr);gap:6px 12px;height:210px;align-items:start;padding:16px 14px 16px 0}
+  .mh .vh-sk-paso .num{font-size:40px;justify-self:start}
+  .mh .vh-carga .vh-sk-av{display:none}
+}
+@media(prefers-reduced-motion:reduce){.mh .vh-carga .vh-sk{animation:none}}
