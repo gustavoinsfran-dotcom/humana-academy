@@ -113,7 +113,9 @@
     h+='<button type="submit" class="mh-btn pri" id="fbBtn">'+(esLogin?'Entrar':'Crear mi cuenta')+'</button>'
       +'<div class="msg" id="fbMsg" role="alert" aria-live="assertive"></div></form></div>';
     h+='<button type="button" class="lnk" onclick="__fbReset()">'+(esLogin?'Olvidé mi contraseña':'Ya tengo cuenta pero no tengo contraseña')+'</button>';
-    h+='<p class="small">Sirven los correos @humanahc.com, @humanahc.com.ar e @infinitypharma.com.ar.</p></div></div></div>';
+    h+='<p class="small">Sirven los correos @humanahc.com, @humanahc.com.ar e @infinitypharma.com.ar.</p>';
+    if(window.HA_volverPortada) h+='<button type="button" class="lnk" id="fbPortada" onclick="HA_volverPortada()">Volver a la portada</button>';
+    h+='</div></div></div>';
     gate.innerHTML=h; showGate();
 
     var f=document.getElementById(esLogin?'fbEmail':'fbName'); if(f && !sinFoco && matchMedia('(min-width: 861px)').matches)setTimeout(function(){f.focus();},80);
@@ -229,6 +231,8 @@
   auth.onAuthStateChanged(function(user){
     curUser=user;
     if(user){
+      try{ localStorage.setItem('ha_sesion','1'); }catch(e){}
+      if(window.HA_conSesion) window.HA_conSesion();
       suppressOnb();
       var contenido = (window.HA_cargarContenido ? HA_cargarContenido(db) : Promise.resolve(null))
         .then(function(c){ if(c && window.HA_aplicarContenido) HA_aplicarContenido(c); });
@@ -236,8 +240,16 @@
         if(!uname){ renderNamePrompt(user); }
         else { enter(user); }
       });
-    } else { modo='login'; renderAuth(); }
+    } else {
+      try{ localStorage.removeItem('ha_sesion'); }catch(e){}
+      /* En el inicio, sin sesión se ve la portada pública (portada.js). El acceso se abre con "Ingresar". */
+      if(window.HA_publica && window.HA_publica()){ hideGate(); return; }
+      modo='login'; renderAuth();
+    }
   });
+  /* Portada pública: "Ingresar" abre el acceso; "Volver a la portada" lo cierra. */
+  window.HA_ingresar=function(){ if(curUser) return; modo='login'; renderAuth(); };
+  window.HA_cerrarAcceso=function(){ if(!curUser) hideGate(); };
 
   renderLoading();
 
@@ -252,7 +264,7 @@
 
   function isAdmin(u){ return !!(u && ADMINS.indexOf((u.email||'').toLowerCase())>=0); }
 
-  function salir(){ if(confirm('¿Querés cerrar sesión?')){ auth.signOut().then(function(){ location.reload(); }); } }
+  function salir(){ if(confirm('¿Querés cerrar sesión?')){ try{ localStorage.removeItem('ha_sesion'); }catch(e){} auth.signOut().then(function(){ location.reload(); }); } }
   window.HA_salir=salir;
   /* Las páginas con menú propio (el inicio) lo arman ellas: Inicio, Mi escuela, Certificados, Administración y Salir.
      En el resto (el archivo) solo se suma Salir. */

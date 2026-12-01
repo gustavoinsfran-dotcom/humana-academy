@@ -113,7 +113,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       sello: document.querySelectorAll('.vh-hero .vh-sello circle').length,
       actual: [...document.querySelectorAll('.vh-paso')].findIndex(p => p.classList.contains('actual')),
       fin: document.querySelectorAll('.vh-paso.fin').length,
-      nodos: [...document.querySelectorAll('.vh-nodo .tx b')].map(b => b.textContent.trim()),
+      nodos: [...document.querySelectorAll('#app .vh-nodo .tx b')].map(b => b.textContent.trim()),
       ok: document.querySelectorAll('.vh-nodo.ok').length,
       escuelas: document.querySelectorAll('.vh-esc .esc-ico svg').length,
       mia: (document.querySelector('.vh-esc.mia b') || {}).textContent,
@@ -157,10 +157,10 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     esperar(!r.fuera.length, 'La línea de tiempo tiene texto que no está en el caso: ' + r.fuera.join(' | '));
     /* Avanza con el scroll: arriba todavía no se ve, al bajar se completa. */
     await page.evaluate(() => scrollTo(0, 0));
-    const antes = await page.evaluate(() => document.querySelectorAll('.vh-tl-p.on').length);
+    const antes = await page.evaluate(() => document.querySelectorAll('#app .vh-tl-p.on').length);
     await page.evaluate(() => document.querySelector('.vh-tl').scrollIntoView({ block: 'end' }));
     await page.waitForTimeout(400);
-    const despues = await page.evaluate(() => document.querySelectorAll('.vh-tl-p.on').length);
+    const despues = await page.evaluate(() => document.querySelectorAll('#app .vh-tl-p.on').length);
     esperar(antes < 8 && despues === 8, 'La línea de tiempo no avanza con el scroll: ' + antes + ' → ' + despues);
     await foto(page, 'antonio');
     await axe(page, 'caso Antonio');
