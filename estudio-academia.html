@@ -110,7 +110,8 @@ function poner(o,ruta,v){ var p=ruta.split('.'), x=o; for(var i=0;i<p.length-1;i
 
 auth.onAuthStateChanged(function(u){
   yo=u;
-  if(!u || EDITORES.indexOf((u.email||'').toLowerCase())<0){ root.innerHTML=''; location.replace('index.html'); return; }
+  if(!u){ root.innerHTML=''; location.replace('index.html?volver=estudio-academia.html'); return; }
+  if(EDITORES.indexOf((u.email||'').toLowerCase())<0){ root.innerHTML=''; location.replace('index.html'); return; }
   document.getElementById('topbar').style.display='';
   cargar();
 });

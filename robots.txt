@@ -1,2 +1,13 @@
+# Solo la portada pública se indexa. El resto de la Academy pide sesión y lleva noindex.
 User-agent: *
+Allow: /$
+Allow: /index.html$
+Allow: /og-academy.png
+Allow: /img/equipo/
+Allow: /fonts/
+Allow: /*.css$
+Allow: /*.js$
+Allow: /mark.svg
 Disallow: /
+
+Sitemap: https://academy.humanahc.com.ar/sitemap.xml

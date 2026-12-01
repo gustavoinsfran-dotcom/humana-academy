@@ -37,6 +37,9 @@ async function contexto(persona, pantalla, extra) {
   });
   const estado = SEMILLA.estado(persona, extra && extra.db);
   const ls = Object.assign({ ha_onboarded: 'true', hn_onboarded: 'true', hc_onboarded: 'true', ha_ac_onboarded: 'true' }, (extra && extra.ls) || {});
+  /* Quien ya entró alguna vez tiene la pista "ha_sesion": el inicio va directo a la Academy, sin pasar por la portada pública.
+     extra.sinPista simula a alguien con sesión abierta que todavía no la tiene. */
+  if (persona && !(extra && extra.sinPista) && !('ha_sesion' in ls)) ls.ha_sesion = '1';
   await ctx.addInitScript(([estado, ls]) => {
     if (!sessionStorage.getItem('__sembrado')) {
       localStorage.clear();
@@ -132,15 +135,15 @@ const PAGINAS = [
   }
 
   /* ---------- Acceso ---------- */
-  await prueba('index.html sin sesión muestra el ingreso', async () => {
-    const { ctx, page } = await abrir(null, 'index.html');
+  await prueba('index.html#ingresar sin sesión muestra el ingreso', async () => {
+    const { ctx, page } = await abrir(null, 'index.html#ingresar');
     await listo(page, '#fbgate.on input[type=email]');
     await axe(page, 'ingreso');
     await sinErrores(page);
     await ctx.close();
   });
   await prueba('Ingreso con correo del grupo', async () => {
-    const { ctx, page } = await abrir(null, 'index.html', 'escritorio', { cuentas: true });
+    const { ctx, page } = await abrir(null, 'index.html#ingresar', 'escritorio', { cuentas: true });
     await listo(page, '#fbgate.on input[type=email]');
     await page.fill('input[type=email]', PERSONAS.alumna.email);
     await page.fill('input[type=password]', 'clave-prueba');
@@ -233,6 +236,10 @@ const PAGINAS = [
   /* ---------- Portada, menú y entornos (rediseño) ---------- */
   const portada = path.join(DIR, 'portada.pruebas.js');
   if (fs.existsSync(portada)) await require(portada)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
+  /* ---------- Portada pública (sin sesión) ---------- */
+  const publica = path.join(DIR, 'publica.pruebas.js');
+  if (fs.existsSync(publica)) await require(publica)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser, BASE });
 
   /* ---------- Capa visual y movimiento (rediseño visual) ---------- */
   const visuales = path.join(DIR, 'visuales.pruebas.js');
