@@ -29,8 +29,9 @@
       el.textContent = p === 'es' ? el.getAttribute('data-es') : el.getAttribute('data-ar');
     });
     var b = $('pub-pais'); if(b) b.textContent = p === 'es' ? 'Ver versión Argentina' : 'Ver versión España';
-    TARJ = p === 'es' ? TARJ_ES : TARJ_AR;
+    TARJ = p === 'es' ? TARJ_ES : TARJ_AR; window.HA_TARJ = TARJ;
     pintarTarjeta(false);
+    try{ document.dispatchEvent(new Event('ha-pais')); }catch(e){}
   }
 
   /* ---------- íconos ---------- */
@@ -85,6 +86,7 @@
   var QZ = {q:'¿Quién asigna el nivel H1–H4?', o:['El equipo clínico','El paciente','El cuidador'], c:0,
     f:'El nivel lo asigna el equipo clínico. Pacientes y cuidadores conocen sus implicaciones, pero no lo asignan.'};
   function pintarPregunta(){
+    if(!$('qz-cuerpo')) return;
     $('qz-n').textContent = 'Una pregunta';
     $('qz-bar').style.transform = 'scaleX(0)';
     $('qz-cuerpo').innerHTML = '<p class="qz-q" id="qz-q">' + QZ.q + '</p><div class="qz-ops" id="qz-ops" role="group" aria-labelledby="qz-q">'
@@ -134,9 +136,8 @@
   function armar(){
     if(armada) return; armada = true;
     iconos(); pestanas(); pintarPregunta(); equipo(); miniatura();
-    $('fc-voltear').addEventListener('click', voltear);
-    $('fc-sig').addEventListener('click', siguienteTarjeta);
-    $('qz-sig').addEventListener('click', siguientePregunta);
+    if($('fc-voltear')){ $('fc-voltear').addEventListener('click', voltear); $('fc-sig').addEventListener('click', siguienteTarjeta); }
+    if($('qz-sig')) $('qz-sig').addEventListener('click', siguientePregunta);
     $('pub-pais').addEventListener('click', function(e){ e.preventDefault(); if(window.HA_PAIS) HA_PAIS.cambiar(); pintarPais(); });
     pintarPais();
   }
