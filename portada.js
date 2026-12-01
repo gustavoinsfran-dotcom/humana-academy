@@ -29,7 +29,7 @@
       el.textContent = p === 'es' ? el.getAttribute('data-es') : el.getAttribute('data-ar');
     });
     var b = $('pub-pais'); if(b) b.textContent = p === 'es' ? 'Ver versión Argentina' : 'Ver versión España';
-    TARJ = p === 'es' ? TARJ_ES : TARJ_AR; QZ[2].f = p === 'es' ? QZ3_ES : QZ3_AR;
+    TARJ = p === 'es' ? TARJ_ES : TARJ_AR;
     pintarTarjeta(false);
   }
 
@@ -81,53 +81,28 @@
     });
   }
 
-  /* ---------- 5 · una pregunta por vez (frases de la Doctrina) ---------- */
-  var QZ3_AR = 'Activar emergencias, 107 (SAME) o 911, según la jurisdicción, sin esperar a la revisión ordinaria.';
-  var QZ3_ES = 'Activar emergencias, 112 en España, sin esperar a la revisión ordinaria.';
-  var QZ = [
-    {q:'¿Quién asigna el nivel de estratificación H1–H4?', o:['El equipo clínico','El paciente o su cuidador'], c:0,
-     f:'El nivel lo asigna el equipo clínico. Pacientes y cuidadores conocen lo que implica, pero no lo asignan.'},
-    {q:'Durante tres días, Antonio se cansa más, gana peso y necesita más almohadas. ¿Eso confirma una descompensación?', o:['Sí, alcanza para confirmarla','No: pide comunicación y valoración'], c:1,
-     f:'Un cambio pide comunicación y valoración, pero no confirma por sí solo un diagnóstico.'},
-    {q:'Ante signos de gravedad, ¿qué se hace?', o:['Se espera a la revisión ordinaria','Se activan emergencias sin esperar a la revisión ordinaria'], c:1, critica:true, f:QZ3_AR}
-  ];
-  var iQ = 0, bien = 0, critico = false;
+  /* ---------- 5 · una pregunta (texto de la Doctrina) ---------- */
+  var QZ = {q:'¿Quién asigna el nivel H1–H4?', o:['El equipo clínico','El paciente','El cuidador'], c:0,
+    f:'El nivel lo asigna el equipo clínico. Pacientes y cuidadores conocen sus implicaciones, pero no lo asignan.'};
   function pintarPregunta(){
-    var x = QZ[iQ];
-    $('qz-n').textContent = 'Pregunta ' + (iQ + 1) + ' de ' + QZ.length;
-    $('qz-bar').style.transform = 'scaleX(' + ((iQ + 1) / QZ.length).toFixed(3) + ')';
-    $('qz-cuerpo').innerHTML = (x.critica ? '<span class="qz-crit">Pregunta crítica de seguridad</span>' : '')
-      + '<p class="qz-q" id="qz-q">' + x.q + '</p><div class="qz-ops" id="qz-ops" role="group" aria-labelledby="qz-q">'
-      + x.o.map(function(o, i){ return '<button type="button" class="qz-op" data-i="' + i + '">' + o + '</button>'; }).join('') + '</div>';
+    $('qz-n').textContent = 'Una pregunta';
+    $('qz-bar').style.transform = 'scaleX(0)';
+    $('qz-cuerpo').innerHTML = '<p class="qz-q" id="qz-q">' + QZ.q + '</p><div class="qz-ops" id="qz-ops" role="group" aria-labelledby="qz-q">'
+      + QZ.o.map(function(o, i){ return '<button type="button" class="qz-op" data-i="' + i + '">' + o + '</button>'; }).join('') + '</div>';
     $('qz-fb').textContent = ''; $('qz-fb').className = 'qz-fb';
     $('qz-sig').hidden = true;
     $('qz-cuerpo').querySelectorAll('.qz-op').forEach(function(b){ b.addEventListener('click', function(){ responder(+b.getAttribute('data-i')); }); });
   }
   function responder(i){
-    var x = QZ[iQ], ok = i === x.c;
-    $('qz-cuerpo').querySelectorAll('.qz-op').forEach(function(b, j){ b.disabled = true; if(j === x.c) b.classList.add('bien'); else if(j === i) b.classList.add('mal'); });
-    if(ok) bien++; else if(x.critica) critico = true;
-    var fb = $('qz-fb');
-    if(!ok && x.critica){ fb.className = 'qz-fb crit'; fb.innerHTML = '<b>Error crítico de seguridad.</b> Aunque la nota alcance, no se aprueba. ' + x.f; }
-    else fb.innerHTML = '<b>' + (ok ? 'Correcto.' : 'No es así.') + '</b> ' + x.f;
-    var s = $('qz-sig'); s.hidden = false; s.textContent = iQ < QZ.length - 1 ? 'Siguiente pregunta' : 'Ver resultado'; s.focus();
+    var ok = i === QZ.c;
+    $('qz-cuerpo').querySelectorAll('.qz-op').forEach(function(b, j){ b.disabled = true; if(j === QZ.c) b.classList.add('bien'); else if(j === i) b.classList.add('mal'); });
+    $('qz-bar').style.transform = 'scaleX(1)';
+    $('qz-fb').innerHTML = '<b>' + (ok ? 'Correcto.' : 'No es así.') + '</b> ' + QZ.f;
+    var s = $('qz-sig'); s.hidden = false; s.textContent = 'Volver a empezar'; s.focus();
   }
   function siguientePregunta(){
     var c = $('qz-cuerpo');
-    if(iQ >= QZ.length){ iQ = 0; bien = 0; critico = false; pintarPregunta(); return; }
-    iQ++;
-    var hacer = function(){
-      if(iQ < QZ.length){ pintarPregunta(); }
-      else {
-        $('qz-n').textContent = 'Resultado de la demo';
-        c.innerHTML = '<p class="qz-q">Respondiste bien ' + bien + ' de ' + QZ.length + '.</p>';
-        var fb = $('qz-fb');
-        fb.className = 'qz-fb' + (critico ? ' crit' : '');
-        fb.innerHTML = critico ? '<b>No aprueba.</b> Hubo un error crítico de seguridad: aunque la nota alcance, no se aprueba.' : (bien === QZ.length ? '<b>Aprueba.</b> Sin errores críticos de seguridad.' : 'En la Academy, cada evaluación tiene su nota mínima y sus preguntas críticas.');
-        var s = $('qz-sig'); s.hidden = false; s.textContent = 'Volver a empezar';
-      }
-      c.classList.remove('cambia'); var q = c.querySelector('.qz-op'); if(q) q.focus();
-    };
+    var hacer = function(){ pintarPregunta(); c.classList.remove('cambia'); var q = c.querySelector('.qz-op'); if(q) q.focus(); };
     if(RM){ hacer(); return; }
     c.classList.add('cambia'); setTimeout(hacer, 220);
   }
