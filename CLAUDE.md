@@ -76,7 +76,7 @@ Regla: el contenido clínico lo define Karina. Claude no agrega, quita ni reinte
 
 **Pendiente hoy.** La rama `formacion-comercial` espera el OK de Karina. Suma la tarjeta en el inicio, el avance comercial en el panel, sw ha-v14 y metodo-pistas.css?v=2 en todas las páginas.
 
-**Revisión automática.** Una tarea programada corre la regresión todos los días a las 7:43 (hora de Argentina). Si encuentra errores, abre un pull request y avisa a Gus.
+**Revisión automática.** Una tarea programada corre la regresión todos los días a las 7:43 (hora de Argentina). Si encuentra errores, redacta las instrucciones del arreglo para Claude Code y avisa a Gus.
 
 ## 6. Pruebas
 
