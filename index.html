@@ -419,11 +419,18 @@ function videoHTML(d){
   if(d.video && window.HA_incrustar){ const v=HA_incrustar('video',d.video); if(v) return `<div class="vid">${v.html}</div>`; }
   return previa()?'<div class="ac-vacio" style="margin:0 0 26px">Lugar para el video de esta unidad. Lo carga la editora desde el Estudio.</div>':'';
 }
+/* A dónde vuelve cada documento: la escuela, el módulo o el inicio. */
+function volverDe(d){ return d.tipo==='unidad'?`abrir('escuela-${d.escuela}')`:d.modulo===0?'home()':`verModulo(${d.modulo})`; }
+/* Al terminar la lectura: volver sin tener que subir hasta la cabecera. */
+function salidaHTML(d){
+  const v=volverDe(d);
+  return `<div class="qa" id="salida">${v!=='home()'?`<button class="mh-btn sec" onclick="${v}">${IBK} ${d.tipo==='unidad'?'Volver a la escuela':'Volver al módulo'}</button>`:''}<button class="mh-btn pa" id="btnInicio" onclick="home()">Ir al inicio</button></div>`;
+}
 function pintarDoc(){
   const d=curDoc, es=escuelaActual();
   const tieneVers=d.versiones&&Object.keys(d.versiones).length;
   const v=A.version(d,es);
-  const volver=d.tipo==='unidad'?`abrir('escuela-${d.escuela}')`:d.modulo===0?'home()':`verModulo(${d.modulo})`;
+  const volver=volverDe(d);
   const mod=A.MODULOS[d.modulo];
   let cuerpo='';
   if(tieneVers && previa()){
@@ -485,13 +492,13 @@ function evaluacionHTML(d,v){
   const items=A.items(v);
   if(d.id==='modulo-0'&&!items.length){
     return `<section class="sec2" aria-labelledby="cmp"><h2 class="mh-kicker" id="cmp">Módulo 0</h2><div class="quiz"><p class="qi">${m0ok()?'Ya completaste el Módulo 0.':'Cuando termines de leer el núcleo, marcalo como leído. Se abre el resto de la Academy.'}</p>
-      <div class="qa"><button class="mh-btn pa" onclick="marcarLeido('modulo-0')" ${m0ok()?'disabled':''}>Leí el núcleo de la Doctrina</button></div></div></section>`;
+      <div class="qa"><button class="mh-btn pa" onclick="marcarLeido('modulo-0')" ${m0ok()?'disabled':''}>Leí el núcleo de la Doctrina</button></div>${m0ok()?salidaHTML(d):''}</div></section>`;
   }
   if(!items.length){
     /* Sin evaluación cargada: se completa al terminar la lectura. */
     const hecho=!!PROG.ok[d.id];
     return `<section class="sec2" aria-labelledby="cmp"><h2 class="mh-kicker" id="cmp">Tu avance</h2><div class="quiz"><p class="qi">${hecho?'Ya lo marcaste como leído.':'Cuando termines de leer, marcalo como leído. Suma a tu avance.'}</p>
-      <div class="qa"><button class="mh-btn pa" id="btnLeido" onclick="marcarLeido('${d.id}')" ${hecho?'disabled':''}>${hecho?'Leído':'Marcar como leído'}</button></div>
+      <div class="qa"><button class="mh-btn pa" id="btnLeido" onclick="marcarLeido('${d.id}')" ${hecho?'disabled':''}>${hecho?'Leído':'Marcar como leído'}</button></div>${hecho?salidaHTML(d):''}
       ${previa()?'<p class="qi" style="margin-top:14px">Evaluación pendiente: cinco preguntas de conocimiento y una simulación del caso. La escribe la Dirección Médica en el Estudio.</p>':''}</div></section>`;
   }
   const sim=v.simulacion&&v.simulacion.caso?`<div class="ac-sim"><b>Simulación del caso.</b> ${esc(L(v.simulacion.caso))}</div>`:'';
@@ -524,7 +531,7 @@ function corregir(){
   if(r.criticos.length){ c.classList.add('show'); c.innerHTML='<b>Error crítico de seguridad</b> en '+(r.criticos.length===1?'la pregunta ':'las preguntas ')+r.criticos.map(i=>i+1).join(', ')+'. Aunque la nota alcance, no se aprueba. Repasá el circuito de urgencias y los límites de tu perfil.'; }
   guardar(curDoc.id,r.nota,r.aprobado);
 }
-function marcarLeido(id){ guardar(id,100,true); toast(id==='modulo-0'?'Módulo 0 completado. Ya podés seguir con el resto.':'Marcado como leído'); pintarDoc(); }
+function marcarLeido(id){ guardar(id,100,true); toast(id==='modulo-0'?'Módulo 0 completado. Ya podés seguir con el resto.':'Marcado como leído'); pintarDoc(); const b=document.getElementById('btnInicio'); if(b) try{ b.focus({preventScroll:true}); }catch(e){} }
 function guardar(id,nota,aprobado){
   const prev=PROG.scores[id];
   if(prev==null||nota>prev) PROG.scores[id]=nota;
