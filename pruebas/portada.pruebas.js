@@ -103,7 +103,9 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await page.waitForTimeout(200);
     esperar(await page.isDisabled('#btnLeido'), 'El botón no queda marcado');
     esperar((await leerDB(page))['users/medico'].academia.ok['tronco-02'] === true, 'No se guardó la lectura');
-    await page.evaluate(() => home());
+    esperar(await page.isVisible('#btnInicio'), 'Después de marcar como leído no aparece Ir al inicio');
+    await page.click('#btnInicio');
+    await listo(page, '#app .reco');
     esperar(/1 de 9 completados/.test(await page.textContent('.reco')), 'El avance no se actualiza');
     await sinErrores(page);
     await ctx.close();
