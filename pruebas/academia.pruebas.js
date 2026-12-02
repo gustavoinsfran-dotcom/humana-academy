@@ -36,7 +36,7 @@ function enOrden(fuente, frase) {
   }
 }
 function normal(t) {
-  return t.replace(/Humana Intelligen(?!ce)/g, 'Humana Intelligence').replace(/\*\*|\\|`/g, '').replace(/[·•—\-–|›→()]/g, ' ').replace(/\s+/g, ' ').toLowerCase().trim();
+  return t.replace(/Intelligen(?!ce)/g, 'Intelligence').replace(/\*\*|\\|`/g, '').replace(/[·•—\-–|›→()]/g, ' ').replace(/\s+/g, ' ').toLowerCase().trim();
 }
 
 module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar }) {
@@ -60,7 +60,8 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     esperar(!faltan.length, faltan.length + ' frases no están en el original:\n  ' + faltan.slice(0, 12).join('\n  '));
   });
   await prueba('academia: todo el material sale publicado, completo y con gobernanza', async () => {
-    esperar(BORR.every(d => d.estado === 'publicado' && d.base === true), 'Hay contenido que no sale publicado');
+    esperar(BORR.every(d => (d.estado === 'publicado' || d.id === 'patologia-insuficiencia-cardiaca') && d.base === true), 'Hay contenido que no sale publicado');
+    esperar(BORR.filter(d => d.estado === 'archivado').map(d => d.id).join() === 'patologia-insuficiencia-cardiaca', 'Solo el piloto anterior de IC va archivado');
     esperar(BORR.every(d => d.gobernanza.revisor && d.gobernanza.version && d.gobernanza.fecha), 'Falta revisor, versión o fecha');
     const tipo = t => BORR.filter(d => d.tipo === t).length;
     esperar(tipo('tronco') === 9, 'No están los nueve troncos');
@@ -69,7 +70,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     const t = BORR.find(d => d.id === 'tronco-01');
     esperar(Object.keys(t.versiones).length === 6, 'El tronco 01 no tiene seis versiones');
     const ic = BORR.find(d => d.id === 'patologia-insuficiencia-cardiaca');
-    esperar(ic && Object.keys(ic.versiones).length === 6, 'El piloto IC no tiene seis versiones');
+    esperar(ic && Object.keys(ic.versiones).length === 6, 'El piloto IC archivado perdió sus seis versiones');
     const m0 = BORR.find(d => d.id === 'modulo-0');
     esperar(m0.secciones.length === 11, 'La Doctrina no tiene sus diez partes y la Carta Magna');
     esperar(BORR.every(d => d.gobernanza && d.gobernanza.autor), 'Falta la ficha de gobernanza');
@@ -186,22 +187,21 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await sinErrores(page);
     await ctx.close();
   });
-  await prueba('academia: un médico ve su versión del piloto de insuficiencia cardíaca', async () => {
+  await prueba('academia: un médico ve su parte del curso de insuficiencia cardíaca y el piloto anterior ya no', async () => {
     const db = {};
     db['users/medico'] = { academia: { ok: { 'modulo-0': true }, scores: {} } };
     const { ctx, page } = await abrir('medico', 'index.html', 'escritorio', { db });
     await listo(page, '.paso.m0');
-    await page.evaluate(() => abrir('patologia-insuficiencia-cardiaca'));
-    await listo(page, '.ac-ver');
-    const t = await page.textContent('.ac-ver');
-    esperar(/Para Médicos/.test(t) && /diagnósticas y terapéuticas/.test(t), 'No ve la versión de Médicos');
-    esperar(/atribuir la disnea a congestión/.test(await page.textContent('.ac-refl')), 'Faltan las preguntas para pensar');
-    esperar(!(await page.$('.ac-tabs')), 'Un alumno no debería ver las otras escuelas');
-    await foto(page, 'academia-ic-medico');
-    await axe(page, 'piloto IC');
+    esperar(await page.evaluate(() => doc('patologia-insuficiencia-cardiaca') === null), 'El piloto archivado sigue visible');
     await page.evaluate(() => abrir('escuela-medicos'));
     await listo(page, '.ac-lista');
     esperar(/visión 360°/.test(await page.textContent('#app')), 'No están las unidades del Índice');
+    await page.click('text=Curso de insuficiencia cardíaca para este perfil');
+    await listo(page, '.ic-curso');
+    esperar(/^Tu parte/.test(await page.textContent('#s_que-significa-para-cada-persona .ic-pf.mio')), 'No ve primero su parte');
+    esperar(!(await page.$('.ac-tabs')), 'Un alumno no debería ver las otras escuelas');
+    await foto(page, 'academia-ic-medico');
+    await axe(page, 'curso IC');
     await sinErrores(page);
     await ctx.close();
   });
@@ -212,11 +212,11 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       { q: 'Pregunta de prueba A', o: ['Uno', 'Dos'], c: 0, e: 'Prueba', critica: false },
       { q: 'Pregunta de prueba B', o: ['Uno', 'Dos'], c: 0, e: 'Prueba', critica: true }
     ];
-    const db = base('publicado', { 'patologia-insuficiencia-cardiaca': { quiz, umbral: 50 } });
+    const db = base('publicado', { 'tronco-01': { quiz, umbral: 50 } });
     db['users/medico'] = { academia: { ok: { 'modulo-0': true }, scores: {} } };
     const { ctx, page } = await abrir('medico', 'index.html', 'escritorio', { db });
     await listo(page, '.paso.m0');
-    await page.evaluate(() => abrir('patologia-insuficiencia-cardiaca'));
+    await page.evaluate(() => abrir('tronco-01'));
     await listo(page, '#quiz .opt');
     await page.click('#o_0_0'); await page.click('#o_1_1');
     await page.click('#btnCorr');
@@ -224,7 +224,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     esperar(/Error crítico/.test(await page.textContent('#crit')), 'No avisa el error crítico');
     esperar(/No aprobada/.test(await page.textContent('#score')), 'Aprobó con un error crítico');
     const u = (await leerDB(page))['users/medico'].academia;
-    esperar(u.scores['patologia-insuficiencia-cardiaca'] === 50 && !u.ok['patologia-insuficiencia-cardiaca'], 'Guardó como aprobada: ' + JSON.stringify(u));
+    esperar(u.scores['tronco-01'] === 50 && !u.ok['tronco-01'], 'Guardó como aprobada: ' + JSON.stringify(u));
     const r = await page.evaluate(() => [HA_AC.corregir([{ c: 0, critica: true }, { c: 1 }], { 0: 0, 1: 1 }, 60).aprobado, HA_AC.corregir([{ c: 0 }], {}, 60).aprobado]);
     esperar(r[0] === true && r[1] === false, 'HA_AC.corregir falla: ' + r);
     await axe(page, 'evaluación');
@@ -239,22 +239,22 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     db['users/alumna'] = { academia: { ok: { 'modulo-0': true }, scores: {} } };
     let { ctx, page } = await abrir('espana', 'index.html', 'escritorio', { db });
     await listo(page, '.paso.m0');
-    await page.evaluate(() => abrir('patologia-insuficiencia-cardiaca'));
+    await page.evaluate(() => abrir('curso-insuficiencia-cardiaca'));
     await listo(page, '.ac-sec');
     let t = await page.textContent('#app');
-    esperar(/112 en España/.test(t) && !/SAME/.test(t), 'España no ve el 112');
+    esperar(/se llama al 112 sin esperar/.test(t) && !/SAME/.test(t), 'España no ve el 112');
     esperar(await page.evaluate(() => document.documentElement.lang) === 'es-ES', 'lang no es es-ES');
     await ctx.close();
     ({ ctx, page } = await abrir('alumna', 'index.html', 'escritorio', { db }));
     await listo(page, '.paso.m0');
-    await page.evaluate(() => abrir('patologia-insuficiencia-cardiaca'));
+    await page.evaluate(() => abrir('curso-insuficiencia-cardiaca'));
     await listo(page, '.ac-sec');
     t = await page.textContent('#app');
     esperar(/107 \(SAME\) o 911/.test(t) && !/112/.test(t), 'Argentina no ve 107 (SAME) o 911');
-    esperar(/internación/.test(t), 'Argentina no ve "internación"');
+    esperar(/con papa y verduras/.test(t), 'Argentina no ve "papa"');
     await page.click('#paisbtn');
     await page.waitForTimeout(200);
-    esperar(/112 en España/.test(await page.textContent('#app')), 'El botón no cambia a España');
+    esperar(/se llama al 112 sin esperar/.test(await page.textContent('#app')), 'El botón no cambia a España');
     esperar(await page.evaluate(() => JSON.parse(localStorage.getItem('ha_pais'))) === 'es', 'No guarda ha_pais');
     await sinErrores(page);
     await ctx.close();
@@ -288,9 +288,10 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       await page.waitForFunction(() => document.querySelectorAll('aside .it').length > 50, null, { timeout: 8000 });
       let db = await leerDB(page);
       const ac = Object.keys(db).filter(k => /^academia\/[^/]+$/.test(k));
-      esperar(ac.length === 61, 'Importó ' + ac.length + ' documentos');
-      esperar(ac.every(k => db[k].estado === 'publicado' && db[k].base === true), 'Trajo algo que no está publicado');
-      await page.evaluate(() => abrirDoc('patologia-insuficiencia-cardiaca'));
+      esperar(ac.length === 62, 'Importó ' + ac.length + ' documentos');
+      esperar(ac.every(k => (db[k].estado === 'publicado' || k === 'academia/patologia-insuficiencia-cardiaca') && db[k].base === true), 'Trajo algo que no está publicado');
+      esperar(db['academia/patologia-insuficiencia-cardiaca'].estado === 'archivado', 'El piloto anterior no llega archivado al Estudio');
+      await page.evaluate(() => abrirDoc('curso-insuficiencia-cardiaca'));
       await listo(page, '#fT');
       await foto(page, 'estudio-academia-ic-' + pantalla);
       await sinDesborde(page);
@@ -303,7 +304,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       await page.check('.q .chk input');
       await page.click('.bar >> text=Volver a borrador');
       await page.waitForFunction(() => /borrador/.test(document.querySelector('main h1').textContent), null, { timeout: 6000 });
-      await page.evaluate(() => abrirDoc('patologia-insuficiencia-cardiaca'));
+      await page.evaluate(() => abrirDoc('curso-insuficiencia-cardiaca'));
       await listo(page, '#gR');
       await page.fill('#gR', '');
       await page.click('.bar >> text=Publicar');
@@ -313,15 +314,16 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       await page.click('.bar >> text=Publicar');
       await page.waitForFunction(() => /publicado/.test(document.querySelector('main h1').textContent), null, { timeout: 6000 });
       db = await leerDB(page);
-      const ic = db['academia/patologia-insuficiencia-cardiaca'];
+      const ic = db['academia/curso-insuficiencia-cardiaca'];
       esperar(ic.estado === 'publicado' && ic.quiz[0].critica === true && ic.quiz[0].c === 0, 'No guardó bien: ' + JSON.stringify(ic.quiz));
-      esperar(Object.keys(db).some(k => k.startsWith('academia/patologia-insuficiencia-cardiaca/versiones/')), 'No dejó versión anterior');
+      esperar(ic.curso === true && ic.evaluacion && ic.evaluacion.comunes.length === 3 && ic.secciones.filter(x => x.forma === 'leccion').length === 5 && ic.secciones.some(x => x.roles), 'Al guardar en el Estudio se pierde la forma del curso');
+      esperar(Object.keys(db).some(k => k.startsWith('academia/curso-insuficiencia-cardiaca/versiones/')), 'No dejó versión anterior');
       await page.click('.bar >> text=Volver a borrador');
       await page.waitForFunction(() => /borrador/.test(document.querySelector('main h1').textContent), null, { timeout: 6000 });
       await page.click('.bar >> text=Archivar');
       await page.waitForFunction(() => /archivado/.test(document.querySelector('main h1').textContent), null, { timeout: 6000 });
       db = await leerDB(page);
-      esperar(db['academia/patologia-insuficiencia-cardiaca'], 'Se borró en lugar de archivarse');
+      esperar(db['academia/curso-insuficiencia-cardiaca'], 'Se borró en lugar de archivarse');
       await sinErrores(page);
       await ctx.close();
     });

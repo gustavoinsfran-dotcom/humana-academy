@@ -229,7 +229,7 @@
   <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">1</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 1: </span>Tronco metodológico común</h3><p>Los nueve troncos: comprender, valorar, clasificar, planificar, observar, actuar, comunicar, comprobar y tecnología.</p><span class="vh-para">Todos, adaptado a cada perfil</span></div></li>
   <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">2</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 2: </span>Formación por perfil</h3><p>Seis escuelas: médicos, enfermería, fisioterapia y kinesiología, cuidadores, pacientes y familiares, coordinadores y responsables de unidades asistenciales.</p><span class="vh-para">Cada perfil, su escuela</span></div></li>
   <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">3</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 3: </span>Patologías</h3><p>Cardiovascular, respiratoria, neurológica, metabólica, fragilidad, dependencia, heridas complejas, paliativos y otras. Una ficha clínica maestra de diez apartados y seis versiones, una por escuela.</p><span class="vh-para">Todos, cada uno desde su responsabilidad</span></div></li>
-  <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">4</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 4: </span>Herramientas tecnológicas</h3><p>Historia clínica (Humana Uno), Humana Intelligence, app del paciente y del cuidador, comunicación, alertas y coordinación, Impacto Humana.</p><span class="vh-para">Según permisos de cada rol</span></div></li>
+  <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">4</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 4: </span>Herramientas tecnológicas</h3><p>Historia clínica (Humana Uno), Humana Intelligen, app del paciente y del cuidador, comunicación, alertas y coordinación, Impacto Humana.</p><span class="vh-para">Según permisos de cada rol</span></div></li>
   <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">5</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 5: </span>Aplicación práctica y evaluación</h3><p>Casos clínicos, detección de microcambios, simulación de situaciones asistenciales, uso de las herramientas y evaluación de competencias.</p><span class="vh-para">Todos</span></div></li>
  </ol></div>
 </div></section>
@@ -410,13 +410,13 @@
  <div>
   <span class="mh-kicker">Respaldo</span>
   <h2 id="res-t" class="pub-h2">Humana Health &amp; Care, <span class="vh-serif">desde 2011</span></h2>
-  <p class="pub-p">Hoy esa práctica está escrita como método Humana y se apoya en tecnología propia, Humana Intelligence.</p>
+  <p class="pub-p">Hoy esa práctica está escrita como método Humana y se apoya en tecnología propia, Humana Intelligen.</p>
   <blockquote class="pub-q">Humana dirige la atención clínica del paciente complejo a lo largo de toda su trayectoria (en casa, en consulta y en las transiciones hospitalarias), con un criterio común que conecta a todos los que intervienen en su cuidado.</blockquote>
  </div>
  <div>
   <ul class="sedes hv-obs" aria-label="Sedes"><li style="--i:0">Barcelona</li><li style="--i:1">Mallorca</li><li style="--i:2">A Coruña</li><li style="--i:3">Buenos Aires</li></ul>
   <p class="pub-herr-k">Herramientas Humana</p>
-  <ul class="pub-herr"><li>Humana Uno</li><li>Humana Intelligence</li><li>App paciente</li><li>App cuidador</li><li>Impacto Humana</li></ul>
+  <ul class="pub-herr"><li>Humana Uno</li><li>Humana Intelligen</li><li>App paciente</li><li>App cuidador</li><li>Impacto Humana</li></ul>
  </div>
 </div></section>
 
@@ -664,13 +664,13 @@ function verModulo(n){
     cuerpo=(intro?`<p><button class="mh-btn sec" onclick="abrir('programa-enfermedades')">Leer el programa por enfermedades${estadoTag(intro)}</button></p>`:'')
      +'<p style="color:var(--mh-mut);margin:16px 0 26px">Orden de desarrollo: insuficiencia cardíaca, EPOC, demencias, diabetes y fragilidad. Las demás se suman cuando la Dirección Médica valide su ficha.</p>'
      +A.AREAS.map(a=>`<div class="ac-area"><h3>${esc(a.t)}</h3><div class="ac-grid">${a.mods.map(m=>{ const d=doc(m.id);
-        return d?`<button type="button" class="ac-card" onclick="abrir('${m.id}')"><span class="t">${esc(m.t)}${estadoTag(d)}</span>${d.piloto?'<span><span class="ac-tag pil">Piloto</span></span>':''}${PROG.ok[m.id]?'<span><span class="ac-tag ok">Completado</span></span>':''}</button>`
+        return d?`<button type="button" class="ac-card" onclick="abrir('${m.id}')"><span class="t">${esc(m.t)}${estadoTag(d)}</span>${d.piloto?'<span><span class="ac-tag pil">Piloto</span></span>':''}${d.curso?'<span><span class="ac-tag pil">Curso completo</span></span>':''}${PROG.ok[m.id]?'<span><span class="ac-tag ok">Completado</span></span>':''}</button>`
                 :`<div class="ac-card prox"><span class="t">${esc(m.t)}</span><span class="w">Próximamente</span></div>`; }).join('')}</div></div>`).join('');
   } else {
     const ds=lista(d=>d.modulo===n);
     cuerpo=ds.length?'<div class="ac-grid">'+ds.map(d=>`<button type="button" class="ac-card" onclick="abrir('${d.id}')"><span class="t">${esc(L(d.t))}${estadoTag(d)}</span><span class="d">${esc(L(d.sub||''))}</span>${PROG.ok[d.id]?'<span><span class="ac-tag ok">Completado</span></span>':''}</button>`).join('')+'</div>'
       :'<div class="ac-vacio">Próximamente.</div>';
-    if(n===5){ const ic=doc('patologia-insuficiencia-cardiaca'); if(ic) cuerpo+=`<p style="margin-top:22px"><button class="mh-btn sec" onclick="abrir('patologia-insuficiencia-cardiaca')">Evaluación del piloto: insuficiencia cardíaca</button></p>`; }
+    if(n===5){ const ic=doc(A.CURSO_IC); if(ic) cuerpo+=`<p style="margin-top:22px"><button class="mh-btn sec" onclick="abrir('${A.CURSO_IC}');setTimeout(()=>HA_CURSO.ir('ic-ev'),80)">Evaluación del curso: insuficiencia cardíaca</button></p>`; }
   }
   app.innerHTML=cabeza('Módulo '+n+' · '+esc(m.para), esc(m.t), esc(m.d))+`<section class="blk"><div class="wrap">${cuerpo}</div></section>`;
   irA('Módulo '+n+': '+m.t);
@@ -706,7 +706,7 @@ function pintarDoc(){
   const volver=d.tipo==='unidad'?`abrir('escuela-${d.escuela}')`:d.modulo===0?'home()':`verModulo(${d.modulo})`;
   const mod=A.MODULOS[d.modulo];
   let cuerpo='';
-  if(tieneVers && previa()){
+  if((tieneVers||d.curso) && previa()){
     cuerpo+='<div class="ac-tabs" role="tablist" aria-label="Versión por escuela">'+A.ESCUELAS.map(e=>`<button type="button" role="tab" id="tab_${e.id}" aria-selected="${es===e.id}" onclick="cambiarEsc('${e.id}')">${esc(e.t)}</button>`).join('')+'</div>';
   }
   if(d.tipo==='doctrina'){
@@ -724,7 +724,7 @@ function pintarDoc(){
   if(d.tipo==='tronco'){
     cuerpo+='<h2 style="font-size:20px;margin:0 0 12px">Cómo se adapta a cada perfil</h2><ul class="ac-lista">'+A.ESCUELAS.map(e=>{ const x=d.versiones&&d.versiones[e.id]; return x?`<li><span class="n" aria-hidden="true">·</span><div><b>${esc(e.t)}</b><span>${esc(L(x.lead))}</span></div></li>`:''; }).join('')+'</ul>';
   }
-  cuerpo+=`<article class="content">${seccionesHTML(d.secciones,d.tipo==='doctrina')}</article>`;
+  cuerpo+=d.curso?`<article>${HA_CURSO.cuerpo(d,cursoCtx())}</article>`:`<article class="content">${seccionesHTML(d.secciones,d.tipo==='doctrina')}</article>`;
   if(d.tipo==='escuela') cuerpo+=escuelaHTML(d);
   if(v.reflexion&&v.reflexion.length) cuerpo+=`<section class="ac-refl" aria-labelledby="rf"><span class="mh-kicker" id="rf">Preguntas para pensar</span><ul>${v.reflexion.map(q=>`<li>${esc(L(q))}</li>`).join('')}</ul></section>`;
   cuerpo+=evaluacionHTML(d,v);
@@ -736,9 +736,12 @@ function pintarDoc(){
     :d.tipo==='escuela'?{clase:'vh-tinta vh-esc-head'}:null;
   app.innerHTML=cabeza(esc(kicker),titulo,esc(L(d.sub?d.sub:d.lead||'')),volver,op)+`<div class="wrap"><div class="reading">${cuerpo}</div></div>`;
   decorarDoc(d);
+  if(d.curso) HA_CURSO.decorar(app,d,cursoCtx());
   if(document.getElementById('quiz')) pintarQuiz(A.items(v));
   VH_animar(app);
 }
+/* Lo que necesita curso.js de esta página: país, limpieza del HTML, escuela que se mira y guardar el aprobado. */
+function cursoCtx(){ return {L:L, html:html, escuela:escuelaActual(), previa:previa(), ok:curDoc&&!!PROG.ok[curDoc.id], guardarOk:guardarOk}; }
 /* Figuras que se suman al texto sin tocarlo: el caso Antonio como línea de tiempo, al final de su sección. */
 function decorarDoc(d){
   app.querySelectorAll('.ac-sec').forEach(sec=>{
@@ -755,13 +758,14 @@ function escuelaHTML(d){
   h+='</section>';
   h+='<section class="ac-sec" style="margin-top:34px;padding-top:26px;border-top:1px solid var(--mh-line)"><h2 style="font-size:24px">Los nueve troncos para este perfil</h2><ul class="ac-lista">'
     +A.TRONCOS.map(t=>{ const x=doc(t.id); const v=x&&x.versiones&&x.versiones[id]; return v?`<li><span class="n" aria-hidden="true">${pad(t.n)}</span><button type="button" onclick="abrir('${t.id}')"><b>${esc(t.t)}</b><span>${esc(L(v.lead))}</span></button></li>`:''; }).join('')+'</ul></section>';
-  const ic=doc('patologia-insuficiencia-cardiaca');
-  if(ic&&ic.versiones&&ic.versiones[id]) h+=`<p style="margin-top:22px"><button class="mh-btn sec" onclick="ESC_VER='${id}';abrir('patologia-insuficiencia-cardiaca')">Piloto: insuficiencia cardíaca para este perfil</button></p>`;
+  const ic=doc(A.CURSO_IC);
+  if(ic) h+=`<p style="margin-top:22px"><button class="mh-btn sec" onclick="ESC_VER='${id}';abrir('${A.CURSO_IC}')">Curso de insuficiencia cardíaca para este perfil</button></p>`;
   return h;
 }
 
 /* ---------- evaluación: preguntas, simulación y errores críticos ---------- */
 function evaluacionHTML(d,v){
+  if(d.curso&&d.evaluacion) return HA_CURSO.evaluacion(d,cursoCtx());
   const items=A.items(v);
   if(d.id==='modulo-0'&&!items.length){
     return `<section class="sec2" aria-labelledby="cmp"><h2 class="mh-kicker" id="cmp">Módulo 0</h2><div class="quiz"><p class="qi">${m0ok()?'Ya completaste el Módulo 0.':'Cuando termines de leer el núcleo, marcalo como leído. Se abre el resto de la Academy.'}</p>
@@ -803,6 +807,12 @@ function corregir(){
   const c=document.getElementById('crit');
   if(r.criticos.length){ c.classList.add('show'); c.innerHTML='<b>Error crítico de seguridad</b> en '+(r.criticos.length===1?'la pregunta ':'las preguntas ')+r.criticos.map(i=>i+1).join(', ')+'. Aunque la nota alcance, no se aprueba. Repasá el circuito de urgencias y los límites de tu perfil.'; }
   guardar(curDoc.id,r.nota,r.aprobado);
+}
+/* Curso: solo se guarda que aprobó; nunca las respuestas escritas. */
+function guardarOk(id){
+  PROG.ok[id]=true;
+  if(!curUser||!db) return;
+  db.collection('users').doc(curUser.uid).set({academia:{ok:PROG.ok, updatedAt:firebase.firestore.FieldValue.serverTimestamp()}},{merge:true}).catch(function(){});
 }
 function marcarLeido(id){ guardar(id,100,true); toast(id==='modulo-0'?'Módulo 0 completado. Ya podés seguir con el resto.':'Marcado como leído'); pintarDoc(); }
 function guardar(id,nota,aprobado){
@@ -869,7 +879,10 @@ function leerAcademia(q){ return q.get().then(function(qs){ const a=[]; qs.forEa
 function cargarContenido(){
   const col=db.collection('academia');
   const qs=EDITORA?[leerAcademia(col)]:[leerAcademia(col.where('estado','==','publicado')), leerAcademia(col.where('base','==',true))];
-  return Promise.all([cargarBase()].concat(qs)).then(function(r){ DOCS={}; r.forEach(function(a){ a.forEach(function(d){ DOCS[d.id]=d; }); }); RAW=Object.values(DOCS); });
+  return Promise.all([cargarBase()].concat(qs)).then(function(r){ DOCS={}; r.forEach(function(a){ a.forEach(function(d){ DOCS[d.id]=d; }); });
+    /* Lo que un contenido nuevo reemplaza (campo "archiva") queda archivado, aunque la base tenga una copia publicada. No se borra. */
+    Object.values(DOCS).forEach(function(d){ const v=d.archiva&&DOCS[d.archiva]; if(v&&d.estado==='publicado'&&v.estado!=='archivado') DOCS[d.archiva]=Object.assign({},v,{estado:'archivado'}); });
+    RAW=Object.values(DOCS); });
 }
 function cargarUsuario(user){
   return db.collection('users').doc(user.uid).get().then(function(s){
@@ -891,6 +904,7 @@ function installApp(){if(!_deferredPrompt){toast('La app ya está instalada o tu
 window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.style.display='none';});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));var _rf=false,_teniaSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_rf||!_teniaSW)return;_rf=true;location.reload();});}
 </script>
+<script src="curso.js?v=1"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>

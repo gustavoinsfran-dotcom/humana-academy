@@ -245,6 +245,10 @@ const PAGINAS = [
   const visuales = path.join(DIR, 'visuales.pruebas.js');
   if (fs.existsSync(visuales)) await require(visuales)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
 
+  /* ---------- Curso de insuficiencia cardíaca (diciembre de 2026) ---------- */
+  const curso = path.join(DIR, 'curso.pruebas.js');
+  if (fs.existsSync(curso)) await require(curso)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
   await browser.close();
   const mal = resultados.filter(r => !r.ok);
   console.log(`\n${resultados.length - mal.length} de ${resultados.length} pruebas pasaron.` + (mal.length ? ` ${mal.length} fallaron:` : ''));
