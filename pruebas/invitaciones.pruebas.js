@@ -1,16 +1,17 @@
 /* Invitaciones a correos de fuera del grupo (cuidadores, pacientes, externos). Las llama regresion.js.
-   Mail invitado, mail sin invitación, escuela asignada desde la invitación, invitación usada, panel y reglas. */
+   Mail invitado, mail sin invitación, mail verificado, escuela asignada desde la invitación, invitación usada, panel y reglas. */
 const leerMock = page => page.evaluate(() => JSON.parse(localStorage.getItem('__mock')));
 
 const MAIL = 'marta.lopez@gmail.com';
 const INV = { nombre: 'Marta López', email: MAIL, escuela: 'cuidadores', estado: 'pendiente', creada: { __ts: Date.UTC(2026, 11, 1) }, creadaPor: 'gustavo.insfran@infinitypharma.com.ar' };
 
-/* Una persona invitada que ya creó su cuenta (invitación usada por su cuenta). */
-function conInvitada(SEMILLA, estadoInv, sesion) {
+/* Una persona invitada que ya creó su cuenta (invitación usada por su cuenta). verificado: false = mail sin confirmar. */
+function conInvitada(SEMILLA, estadoInv, sesion, verificado) {
   const e = SEMILLA.estado(null);
   e.db['users/ext1'] = { name: 'Marta López', email: MAIL, escuela: 'cuidadores', escuelaPor: 'invitacion', rol: 'invitado', scores: {} };
+  if (verificado !== false) e.db['users/ext1'].mailVerificado = true;
   e.db['invitaciones/' + MAIL] = Object.assign({}, INV, { estado: estadoInv || 'usada', usadaPor: 'ext1', usadaEl: { __ts: Date.UTC(2026, 11, 2) } });
-  e.cuentas[MAIL] = { uid: 'ext1', pass: 'clave-prueba' };
+  e.cuentas[MAIL] = { uid: 'ext1', pass: 'clave-prueba', verificado: verificado !== false };
   if (sesion) e.user = { uid: 'ext1', email: MAIL };
   return e;
 }
@@ -101,6 +102,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await listo(page, '#invLista');
     const filas = await page.$$eval('#invLista .inv-row', f => f.map(x => x.innerText.replace(/\s+/g, ' ')));
     esperar(filas.length === 2 && /Juan Paz.*Pacientes y familiares.*Pendiente/i.test(filas[0]) && /Marta López.*Cuidadores.*Usada/i.test(filas[1]), 'Filas: ' + filas.join(' | '));
+    esperar(/Mail sin verificar/.test(filas[0]) && /Mail verificado/.test(filas[1]), 'El panel no muestra si verificaron el mail: ' + filas.join(' | '));
     esperar(/Por invitación/.test(await page.textContent('#gadm')), 'La persona invitada no se marca en la lista de personas');
     await foto(page, 'invitaciones-panel');
     /* Reenviar: el mensaje de esa invitación */
@@ -142,18 +144,37 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
   });
 
   /* ---------- Registro ---------- */
-  await prueba('invitaciones: mail invitado crea su cuenta, entra con su escuela y la invitación queda usada', async () => {
+  await prueba('invitaciones: mail invitado crea su cuenta, confirma el mail, entra con su escuela y la invitación queda usada', async () => {
     const { ctx, page } = await abrir(null, 'index.html?crear=1#ingresar', 'celular', { db: { ['invitaciones/' + MAIL]: INV } });
     await page.waitForSelector('#fbForm');
     esperar(await page.getAttribute('#tbUp', 'aria-selected') === 'true', 'El enlace de la invitación no abre «Crear cuenta»');
     await page.waitForTimeout(700);
     await foto(page, 'invitaciones-alta');
     await crearCuenta(page, 'Marta López', MAIL);
+    /* Sin verificar: pantalla de confirmación, sin Academy, sin alta */
+    await listo(page, '#fbVerif', 8000);
+    esperar(/Te mandamos un mail a marta\.lopez@gmail\.com\. Abrí el enlace para activar tu acceso\./.test((await page.textContent('#fbVerif')).replace(/\s+/g, ' ')), 'Falta el aviso del mail de verificación');
+    let m0 = await leerMock(page);
+    esperar((m0.verificaciones || {})[MAIL] === 1, 'No se mandó el mail de verificación');
+    esperar(m0.db['invitaciones/' + MAIL].estado === 'pendiente' && !Object.keys(m0.db).some(k => k.startsWith('users/') && m0.db[k].email === MAIL), 'Hubo alta antes de verificar');
+    esperar(!(await page.$('#app .reco')) && await page.isVisible('#fbgate'), 'Entró a la Academy sin verificar');
+    await page.click('#fbReenviar');
+    await page.waitForFunction(() => /reenviamos/.test(document.getElementById('fbMsg').textContent));
+    esperar(((await leerMock(page)).verificaciones || {})[MAIL] === 2, 'Reenviar mail no lo manda');
+    await page.click('#fbYaVerif');
+    await page.waitForFunction(() => /Todavía no figura confirmado/.test(document.getElementById('fbMsg').textContent));
+    await page.waitForTimeout(700);
+    await foto(page, 'invitaciones-verificar');
+    await axe(page, 'pantalla de verificación');
+    await sinDesborde(page);
+    /* Abre el enlace del mail (simulado) y vuelve */
+    await page.evaluate(mail => { const s = JSON.parse(localStorage.getItem('__mock')); s.cuentas[mail].verificado = true; localStorage.setItem('__mock', JSON.stringify(s)); }, MAIL);
+    await page.click('#fbYaVerif');
     await listo(page, '#app .reco', 8000);
     const m = await leerMock(page);
     const uid = m.cuentas[MAIL] && m.cuentas[MAIL].uid;
     const u = m.db['users/' + uid], inv = m.db['invitaciones/' + MAIL];
-    esperar(u && u.escuela === 'cuidadores' && u.rol === 'invitado' && u.escuelaPor === 'invitacion', 'El usuario no quedó con la escuela de la invitación: ' + JSON.stringify(u));
+    esperar(u && u.escuela === 'cuidadores' && u.rol === 'invitado' && u.escuelaPor === 'invitacion' && u.mailVerificado === true && u.name === 'Marta López', 'El usuario no quedó con la escuela de la invitación: ' + JSON.stringify(u));
     esperar(inv.estado === 'usada' && inv.usadaPor === uid && inv.usadaEl, 'La invitación no quedó usada: ' + JSON.stringify(inv));
     esperar(/Tu escuela: Cuidadores/.test((await page.textContent('#app')).replace(/\s+/g, ' ')), 'La portada no muestra la escuela asignada');
     esperar(!(await page.$('#esp-t')) && !(await page.$('a[href="nexo.html"], a[href="cutaquig.html"]')), 'Una persona invitada ve Nexo o Cutaquig');
@@ -214,6 +235,29 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await listo(page, '#app .reco', 8000);
     esperar(/Cuidadores/.test(await page.textContent('#app')), 'No ve su escuela');
     await sinErrores(page);
+    await ctx.close();
+  });
+
+  await prueba('invitaciones: con el mail sin verificar, la persona invitada no entra hasta confirmarlo', async () => {
+    const { ctx, page } = await abrir('invitada', 'index.html', 'escritorio', { estado: conInvitada(SEMILLA, 'usada', true, false) });
+    await listo(page, '#fbVerif', 8000);
+    esperar(!(await page.$('#app .reco')), 'Entró sin verificar');
+    await page.waitForTimeout(100);
+    esperar(((await leerMock(page)).verificaciones || {})[MAIL] === 1, 'A una cuenta anterior sin verificar no le llega el mail');
+    const r = await page.evaluate(() => firebase.firestore().collection('academia').where('estado', '==', 'publicado').get().then(() => false, e => e.code === 'permission-denied'));
+    esperar(r, 'Sin verificar puede leer la Academy');
+    await page.evaluate(mail => { const s = JSON.parse(localStorage.getItem('__mock')); s.cuentas[mail].verificado = true; localStorage.setItem('__mock', JSON.stringify(s)); }, MAIL);
+    await page.click('#fbYaVerif');
+    await listo(page, '#app .reco', 8000);
+    esperar((await leerMock(page)).db['users/ext1'].mailVerificado === true, 'No quedó marcado el mail verificado');
+    await sinErrores(page);
+    await ctx.close();
+  });
+  await prueba('invitaciones: reglas, sin verificar no puede marcarse como verificada', async () => {
+    const { ctx, page } = await abrir('invitada', 'index.html', 'escritorio', { estado: conInvitada(SEMILLA, 'usada', true, false) });
+    await listo(page, '#fbVerif', 8000);
+    const neg = await page.evaluate(() => firebase.firestore().collection('users').doc('ext1').set({ mailVerificado: true }, { merge: true }).then(() => false, e => e.code === 'permission-denied'));
+    esperar(neg, 'Se pudo marcar como verificada sin verificar');
     await ctx.close();
   });
 

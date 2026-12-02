@@ -21,7 +21,9 @@
   function esEquipo(u){ return !!(u&&/@(humanahc\.com|humanahc\.com\.ar|infinitypharma\.com\.ar)$/i.test(u.email||'')); }
   /* Invitaciones (personas de fuera del grupo): invitaciones/{correo}. */
   function miInv(u){ return u&&u.email?leer().db['invitaciones/'+u.email.toLowerCase()]:null; }
-  function esInvitado(u){ var i=miInv(u); return !!(i&&i.estado==='usada'&&i.usadaPor===u.uid); }
+  /* Mail verificado: cuentas[correo].verificado (los correos de la semilla, verificados). */
+  function verificado(u){ var c=u&&u.email&&(leer().cuentas||{})[u.email.toLowerCase()]; return !!(c&&c.verificado!==false); }
+  function esInvitado(u){ var i=miInv(u); return !!(i&&i.estado==='usada'&&i.usadaPor===u.uid&&verificado(u)); }
   function S(){ return {__sentinel:'ts'}; }
   function U(arr){ return {__sentinel:'union',v:arr}; }
 
@@ -72,15 +74,16 @@
       if(!antes){
         if(esEquipo(u)) return !despues.clinicoAprobado && despues.escuela==null && despues.rol==null;
         var inv=miInv(u); /* alta invitada: escuela de la invitación, rol "invitado" y nada más (va en el mismo lote que la invitación) */
-        return !!(inv&&inv.estado==='pendiente'&&despues.escuela===inv.escuela&&despues.rol==='invitado'&&despues.email===u.email.toLowerCase()
-          &&Object.keys(despues).every(function(k){ return ['name','email','escuela','escuelaPor','rol','createdAt','updatedAt'].indexOf(k)>=0; }));
+        return !!(inv&&inv.estado==='pendiente'&&verificado(u)&&despues.mailVerificado===true&&despues.escuela===inv.escuela&&despues.rol==='invitado'&&despues.email===u.email.toLowerCase()
+          &&Object.keys(despues).every(function(k){ return ['name','email','escuela','escuelaPor','rol','mailVerificado','createdAt','updatedAt'].indexOf(k)>=0; }));
       }
+      if(!!despues.mailVerificado!==!!antes.mailVerificado && !verificado(u)) return false;
       return CAMPOS_ADMIN.every(function(k){ return JSON.stringify(antes[k])===JSON.stringify(despues[k]); });
     }
     if(p[0]==='invitaciones'){
       var ESC=['medicos','enfermeria','kinesiologia','cuidadores','pacientes','coordinacion'];
       if(esAdmin(u)) return despues.email===p[1] && !!despues.nombre && ESC.indexOf(despues.escuela)>=0 && ['pendiente','usada','desactivada'].indexOf(despues.estado)>=0 && (antes||despues.estado==='pendiente');
-      if(!u||!u.email||u.email.toLowerCase()!==p[1]||!antes||antes.estado!=='pendiente') return false;
+      if(!u||!u.email||u.email.toLowerCase()!==p[1]||!antes||antes.estado!=='pendiente'||!verificado(u)) return false;
       var cambian=Object.keys(Object.assign({},antes,despues)).filter(function(k){ return JSON.stringify(antes[k])!==JSON.stringify(despues[k]); });
       return cambian.every(function(k){ return ['estado','usadaPor','usadaEl'].indexOf(k)>=0; }) && despues.estado==='usada' && despues.usadaPor===u.uid && !!leer().db['users/'+u.uid];
     }
@@ -141,7 +144,11 @@
   Batch.prototype.commit=function(){ var copia=localStorage.getItem('__mock'); return this.ops.reduce(function(p,f){ return p.then(f); },Promise.resolve()).catch(function(e){ localStorage.setItem('__mock',copia); throw e; }); };
 
   var oyentes=[];
-  function usuarioActual(){ var u=leer().user; return u?{uid:u.uid,email:u.email,displayName:u.name||null,delete:borrarCuenta}:null; }
+  function usuarioActual(){ var u=leer().user; if(!u) return null;
+    return {uid:u.uid,email:u.email,displayName:u.name||null,emailVerified:verificado(u),delete:borrarCuenta,
+      sendEmailVerification:function(){ return tarde(function(){ var s=leer(); s.verificaciones=s.verificaciones||{}; s.verificaciones[u.email]=(s.verificaciones[u.email]||0)+1; guardar(s); }); },
+      reload:function(){ return tarde(function(){}); },
+      getIdToken:function(){ return tarde(function(){ return 'token'; }); }}; }
   /* user.delete(): la cuenta recién creada sin invitación se descarta. */
   function borrarCuenta(){ return tarde(function(){ var s=leer(); if(s.user){ delete (s.cuentas||{})[s.user.email]; s.user=null; guardar(s); } setTimeout(function(){ oyentes.forEach(function(f){ f(null); }); },0); }); }
   var authObj={
@@ -150,7 +157,7 @@
     setPersistence:function(){ return Promise.resolve(); },
     onAuthStateChanged:function(fn){ oyentes.push(fn); setTimeout(function(){ fn(usuarioActual()); },10); return function(){}; },
     signInWithEmailAndPassword:function(email,pass){ return tarde(function(){ var s=leer(), c=(s.cuentas||{})[email.toLowerCase()]; if(!c||c.pass!==pass){ var e=new Error('bad'); e.code='auth/invalid-credential'; throw e; } s.user={uid:c.uid,email:email.toLowerCase()}; guardar(s); oyentes.forEach(function(f){ f(usuarioActual()); }); return {user:usuarioActual()}; }); },
-    createUserWithEmailAndPassword:function(email,pass){ return tarde(function(){ var s=leer(); s.cuentas=s.cuentas||{}; if(s.cuentas[email.toLowerCase()]){ var e=new Error('x'); e.code='auth/email-already-in-use'; throw e; } var uid='u'+Math.random().toString(36).slice(2,9); s.cuentas[email.toLowerCase()]={uid:uid,pass:pass}; s.user={uid:uid,email:email.toLowerCase()}; guardar(s); setTimeout(function(){ oyentes.forEach(function(f){ f(usuarioActual()); }); },0); return {user:usuarioActual()}; }); },
+    createUserWithEmailAndPassword:function(email,pass){ return tarde(function(){ var s=leer(); s.cuentas=s.cuentas||{}; if(s.cuentas[email.toLowerCase()]){ var e=new Error('x'); e.code='auth/email-already-in-use'; throw e; } var uid='u'+Math.random().toString(36).slice(2,9); s.cuentas[email.toLowerCase()]={uid:uid,pass:pass,verificado:false}; s.user={uid:uid,email:email.toLowerCase()}; guardar(s); setTimeout(function(){ oyentes.forEach(function(f){ f(usuarioActual()); }); },0); return {user:usuarioActual()}; }); },
     sendPasswordResetEmail:function(){ return Promise.resolve(); },
     signOut:function(){ var s=leer(); s.user=null; guardar(s); oyentes.forEach(function(f){ f(null); }); return Promise.resolve(); }
   };
