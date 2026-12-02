@@ -1,0 +1,133 @@
+/* Humana Academy · curso de insuficiencia cardíaca. Paleta y tokens de metodo.css; solo opacidad y transform. */
+
+/* índice */
+.mh .ic-indice{background:var(--mh-surface);border:1px solid var(--mh-line);border-radius:var(--mh-r-lg);padding:20px 22px;margin:0 0 34px}
+.mh .ic-indice ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 18px}
+.mh .ic-indice a{display:block;padding:8px 0;color:var(--mh-ink-2);font-size:15px;line-height:1.4;text-decoration:none;border-bottom:1px solid var(--mh-line)}
+.mh .ic-indice a:hover{color:var(--mh-accent-ink)}
+
+/* lecciones */
+.mh .ic-leccion{margin:44px 0 0;padding:28px 0 0;border-top:2px solid var(--mh-ink)}
+.mh .ic-curso>section:first-child{margin-top:0}
+.mh .ic-lh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin:0 0 18px}
+.mh .ic-ln{font:500 italic 64px/0.9 var(--mh-serif);color:var(--mh-accent);min-width:40px}
+.mh .ic-lh .mh-kicker{color:var(--mh-accent-ink)}
+.mh .ic-lh h2{font-size:clamp(24px,3.4vw,32px);font-weight:400;letter-spacing:-.02em;line-height:1.15;margin:6px 0 0}
+.mh .ic-sub{margin-top:26px;padding-top:22px}
+.mh .ic-sub>h3{font-size:20px;margin:0 0 10px}
+.mh .content h4{font-size:17px;font-weight:700;margin:22px 0 8px;color:var(--mh-ink)}
+.mh .ic-suelta{margin-top:44px;padding-top:28px;border-top:2px solid var(--mh-ink)}
+.mh .ic-curso>.ic-suelta:first-child{border-top:0;padding-top:0}
+
+/* objetivo de la lección */
+.mh .ic-obj{background:var(--mh-ink);color:#fff;border-radius:var(--mh-r);padding:18px 22px;margin:0 0 24px}
+.mh .ic-obj .mh-kicker{color:#F2DCE7}
+.mh .content .ic-obj p{color:#fff;margin:6px 0 0;font-size:18px;line-height:1.6}
+
+/* referencias al pie */
+.mh .ic-refs{margin:26px 0 0;padding:12px 0 0;border-top:1px solid var(--mh-line)}
+.mh .content .ic-refs p,.mh .ic-refs p{font-size:13.5px;line-height:1.6;color:var(--mh-mut);margin:0 0 6px}
+.mh .content .ic-refs a{color:var(--mh-accent-ink);font-weight:400;text-decoration:underline;word-break:break-word}
+
+/* resaltado y "Lo esencial" */
+.mh mark.ic-urg{background:var(--mh-err-tint);color:var(--mh-err);font-weight:700;padding:1px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mh .ic-esencial{border:1.5px solid var(--mh-err);border-left-width:5px;border-radius:var(--mh-r);padding:16px 20px;margin:26px 0 0;background:#fff}
+.mh .ic-esencial .mh-kicker{color:var(--mh-err)}
+.mh .ic-esencial ul{margin:8px 0 0;padding-left:20px}
+.mh .content .ic-esencial li,.mh .ic-esencial li{font-size:16.5px;line-height:1.6;color:var(--mh-ink);font-weight:700;margin:0 0 4px}
+
+/* burbujas de diálogo */
+.mh .ic-bur{display:inline-block;max-width:100%;margin:6px 2px;padding:9px 14px;border-radius:18px 18px 18px 4px;background:var(--mh-accent-tint);color:var(--mh-ink);font-style:italic;line-height:1.5;vertical-align:baseline}
+.mh .ic-bur.tarea{border-radius:12px;background:var(--mh-blue-tint);font-style:normal;border-left:3px solid #28449B}
+
+/* perfiles */
+.mh .content ul.ic-perfiles{list-style:none;padding:0;display:grid;gap:10px}
+.mh .content .ic-pf{margin:0;padding:14px 16px;border:1px solid var(--mh-line);border-radius:var(--mh-r);background:var(--mh-surface)}
+.mh .content .ic-pf.mio{border-color:var(--mh-accent);border-width:1.5px;background:var(--mh-accent-tint)}
+.mh .ic-tuya{display:inline-block;font:700 11px/1 var(--mh-sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--mh-accent-ink);color:#fff;margin:0 8px 0 0;vertical-align:2px}
+.mh .content .ic-pf.otro{padding:0;background:var(--mh-surface-2);border-color:transparent}
+.mh .ic-pf-otro summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;font-weight:700;color:var(--mh-ink-2);font-size:16px;list-style:none}
+.mh .ic-pf-otro summary::-webkit-details-marker{display:none}
+.mh .ic-pf-otro summary::before{content:'+';display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:10px;border-radius:50%;border:1.5px solid var(--mh-line-2);font-weight:700;color:var(--mh-ink-2)}
+.mh .ic-pf-otro[open] summary::before{content:'–'}
+.mh .ic-pf-otro>div{padding:0 16px 14px;font-size:17px;line-height:1.7;color:var(--mh-ink-2)}
+
+/* tarjetas */
+.mh .content ul.ic-tarjetas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mh .content ul.ic-tarjetas li{margin:0;padding:16px 18px 16px;border:1px solid var(--mh-line);border-top:3px solid var(--mh-accent);border-radius:14px;background:var(--mh-surface);font-size:16px;line-height:1.6}
+.mh .content ul.ic-tarjetas li>strong:first-child{display:block;font-size:17px;margin:0 0 6px;color:var(--mh-ink)}
+
+/* caso de Carmen: mismo componente que Antonio */
+.mh .ic-tl .vh-tl-p .vh-tl-k{font-size:14px;margin:4px 0 6px}
+.mh .content .ic-tl h3.vh-tl-k{font-size:15px;font-weight:700;color:var(--mh-accent-ink);margin:10px 0 6px;letter-spacing:0}
+.mh .content .ic-tl .vh-tl-p p{margin:0 0 10px;font-size:16.5px;line-height:1.6}
+.mh .ic-tl .vh-tl-p.paso p{padding-top:0}
+.mh .ic-tl .vh-tl-p.paso.urg .vh-tl-h{background:var(--mh-err);border-color:var(--mh-err);color:#fff}
+.mh .content .ic-tl .vh-tl-p.urg h3.vh-tl-k{color:var(--mh-err)}
+.mh .ic-tl .vh-tl-p:target,.mh .ic-tl .vh-tl-p:focus-within{outline:none}
+
+/* simulación por roles */
+.mh .content ol.ic-sim{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px;counter-reset:none}
+.mh .content .ic-paso{margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:18px 20px;border:1px solid var(--mh-line);border-radius:var(--mh-r-lg);background:var(--mh-surface);opacity:0;transform:translateY(12px);transition:opacity .6s var(--mh-ease),transform .7s var(--mh-ease);transition-delay:calc(var(--i)*120ms)}
+.mh .ic-sim.on .ic-paso{opacity:1;transform:none}
+.mh .ic-pn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--mh-ink);color:#fff;font:500 italic 24px/1 var(--mh-serif)}
+.mh .content .ic-pc h3{margin:4px 0 8px;font-size:18px}
+.mh .content ul.ic-roles{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.mh .content .ic-rol{margin:0;padding:6px 11px;border-radius:999px;background:var(--mh-surface-3);color:var(--mh-ink-2);font-size:13.5px;font-weight:700;line-height:1.2}
+.mh .content .ic-rol.lidera{background:var(--mh-ink);color:#fff}
+.mh .content .ic-rol.mio{box-shadow:inset 0 0 0 2px var(--mh-accent)}
+.mh .ic-tu{font-weight:400;opacity:.85}
+.mh .content .ic-pc p{font-size:16.5px;line-height:1.65}
+
+/* ficha imprimible */
+.mh .ic-ficha{border:1.5px dashed var(--mh-line-2);border-radius:var(--mh-r-lg);padding:20px 22px;margin:22px 0;background:var(--mh-surface)}
+.mh .content .ic-ficha h3{margin-top:0}
+.mh .content .ic-ficha ul{list-style:none;padding:0}
+.mh .content .ic-ficha li{line-height:2.4}
+.mh .ic-blank{font:inherit;color:var(--mh-ink);border:0;border-bottom:1.5px solid var(--mh-ink-2);background:transparent;min-width:9em;width:12em;max-width:100%;padding:2px 4px;margin:0 4px}
+.mh .ic-blank:focus{outline:2px solid var(--mh-accent);outline-offset:2px;border-bottom-color:var(--mh-accent)}
+.mh .content .ic-nota{font-size:14px;color:var(--mh-mut);margin:6px 0 0}
+.mh .ic-ficha .qa{margin-top:12px}
+
+/* evaluación */
+.mh .ic-evt{font-size:clamp(22px,3vw,28px);font-weight:400;letter-spacing:-.02em;margin:6px 0 16px}
+.mh .ic-ev .ic-ya{background:var(--mh-ok-tint);color:var(--mh-ok);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 16px}
+.mh .ic-sit{background:var(--mh-blue-tint);border-radius:var(--mh-r);padding:16px 20px;margin:0 0 22px}
+.mh .ic-sit h3,.mh .ic-evh{font-size:17px;margin:0 0 6px}
+.mh .ic-evh{margin:26px 0 12px}
+.mh .ic-sit p{margin:0;font-size:16.5px;line-height:1.6;color:var(--mh-ink-2)}
+.mh ol.ic-qs{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.mh .ic-q textarea{display:block;width:100%;box-sizing:border-box;min-height:92px;font:16px/1.55 var(--mh-sans);color:var(--mh-ink);border:1.5px solid var(--mh-line-2);border-radius:12px;padding:12px 14px;background:#fff;resize:vertical}
+.mh .ic-q textarea:focus{outline:2px solid var(--mh-accent);outline-offset:1px;border-color:var(--mh-accent)}
+.mh .ic-q textarea[readonly]{background:var(--mh-surface-2)}
+.mh .ic-esp{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:var(--mh-surface-2)}
+.mh .ic-esp p{margin:6px 0 10px;font-size:16px;line-height:1.6;color:var(--mh-ink)}
+.mh fieldset.ic-coin,.mh fieldset.ic-elige{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.mh .ic-coin legend,.mh .ic-elige legend{font-weight:700;font-size:15px;color:var(--mh-ink);padding:0;margin:0 0 6px;width:100%}
+.mh .ic-coin label,.mh .ic-elige label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15.5px;cursor:pointer}
+.mh .ic-coin input,.mh .ic-elige input{width:20px;height:20px;accent-color:#B8407A}
+.mh .ic-rol-k{font-size:15px;color:var(--mh-ink-2);margin:0 0 10px}
+.mh .ic-punt{font-size:14px;color:var(--mh-ink-2);margin:8px 0 0}
+.mh .ic-hoja{margin:18px 0 0;border:1px solid var(--mh-line);border-radius:var(--mh-r);padding:0 18px;background:var(--mh-surface)}
+.mh .ic-hoja summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.mh .ic-hoja dt{font-weight:700;margin-top:8px}.mh .ic-hoja dd{margin:0 0 6px}
+.mh .ic-hoja ol,.mh .ic-hoja p,.mh .ic-hoja dl{font-size:15px;line-height:1.6;color:var(--mh-ink-2)}
+
+@media(max-width:640px){
+  .mh .ic-ln{font-size:48px;min-width:28px}
+  .mh .content .ic-paso{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px 14px}
+  .mh .ic-pn{width:40px;height:40px;font-size:19px}
+  .mh .ic-blank{width:100%;min-width:0;margin:2px 0 6px;display:block}
+  .mh .content .ic-ficha li{line-height:1.7;margin-bottom:10px}
+  .mh .ic-indice ol{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.mh .content .ic-paso{opacity:1!important;transform:none!important;transition:none!important}}
+/* Imprimir la ficha: solo la ficha, con lo que se escribió. */
+@media print{
+  html.ic-imprimir body *{visibility:hidden!important}
+  html.ic-imprimir #ic-ficha,html.ic-imprimir #ic-ficha *{visibility:visible!important}
+  html.ic-imprimir #ic-ficha{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}
+  html.ic-imprimir #ic-ficha .ic-ficha-pie{display:none}
+  html.ic-imprimir .ic-blank{border-bottom:1px solid #000;color:#000}
+  .mh .content .ic-paso{opacity:1!important;transform:none!important}
+}

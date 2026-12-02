@@ -35,7 +35,8 @@ async function contexto(persona, pantalla, extra) {
     if (/firebase-(auth|firestore)-compat\.js/.test(u)) return route.fulfill({ contentType: 'application/javascript', body: '' });
     return route.abort();
   });
-  const estado = SEMILLA.estado(persona, extra && extra.db);
+  /* extra.estado: base simulada armada a mano (por ejemplo, una persona invitada de fuera del grupo). */
+  const estado = (extra && extra.estado) || SEMILLA.estado(persona, extra && extra.db);
   const ls = Object.assign({ ha_onboarded: 'true', hn_onboarded: 'true', hc_onboarded: 'true', ha_ac_onboarded: 'true' }, (extra && extra.ls) || {});
   /* Quien ya entró alguna vez tiene la pista "ha_sesion": el inicio va directo a la Academy, sin pasar por la portada pública.
      extra.sinPista simula a alguien con sesión abierta que todavía no la tiene. */
@@ -244,6 +245,14 @@ const PAGINAS = [
   /* ---------- Capa visual y movimiento (rediseño visual) ---------- */
   const visuales = path.join(DIR, 'visuales.pruebas.js');
   if (fs.existsSync(visuales)) await require(visuales)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
+  /* ---------- Curso de insuficiencia cardíaca (diciembre de 2026) ---------- */
+  const curso = path.join(DIR, 'curso.pruebas.js');
+  if (fs.existsSync(curso)) await require(curso)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
+  /* ---------- Invitaciones a correos de fuera del grupo (diciembre de 2026) ---------- */
+  const invitaciones = path.join(DIR, 'invitaciones.pruebas.js');
+  if (fs.existsSync(invitaciones)) await require(invitaciones)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser, SEMILLA });
 
   await browser.close();
   const mal = resultados.filter(r => !r.ok);

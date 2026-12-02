@@ -2,7 +2,7 @@
 
 El texto se copia tal cual de los originales de esta carpeta. Solo se agrega:
 - marcas [[España|Argentina]] para la capa por país (léxico y datos locales, nunca contenido clínico);
-- "Humana Intelligence" donde la Doctrina escribe "Humana Intelligen" (decisión de la guía, sección 7).
+- "Humana Intelligen" en todo el material, como lo escribe Karina en la Doctrina y en el curso de insuficiencia cardíaca (pedido de Gus, 2/12/2026).
 La prueba pruebas/academia.pruebas.js verifica que cada frase exista en material-karina.md.
 
 Uso: python3 docs/karina/contenido.py
@@ -46,7 +46,7 @@ doctrina = [
  sec('d02', '02 · Por qué existe Humana · Dirección clínica domiciliaria',
   '<div class="quote">Humana dirige la atención clínica del paciente complejo a lo largo de toda su trayectoria (en casa, en consulta y en las transiciones hospitalarias), con un criterio común que conecta a todos los que intervienen en su cuidado.</div>'
   + p('La medicina sabe tratar enfermedades. Lo que falta es alguien que organice el conjunto cuando una persona vive con varias enfermedades, varios profesionales y una familia que cuida. Esa organización es un acto clínico, y es lo que hacemos.',
-      'Humana existe desde 2011. Nace de la práctica domiciliaria que la Dra. Karina Ojanguren inició en 2010. Hoy esa práctica está escrita como método Humana y se apoya en tecnología propia, Humana Intelligence.',
+      'Humana existe desde 2011. Nace de la práctica domiciliaria que la Dra. Karina Ojanguren inició en 2010. Hoy esa práctica está escrita como método Humana y se apoya en tecnología propia, Humana Intelligen.',
       '<strong>Pregunta central:</strong> ¿quién dirige el cuidado de esta persona entre una visita y la siguiente?'), parte='intro'),
  sec('d03', '03 · Principios · Ocho principios',
   p('Los cuatro primeros describen cómo cuidamos; los cuatro últimos, cómo funciona la organización que cuida.')
@@ -68,7 +68,7 @@ doctrina = [
      ['Proponer prioridades y siguientes pasos', 'Fijar el plan y firmarlo'],
      ['Preparar informes, resúmenes y documentación', 'Explicar la decisión y responder de ella'],
      ['Conservar y consultar el criterio escrito de Humana', 'Revisar y actualizar ese criterio']])
-  + '<h3>Tres reglas de uso</h3>' + ol('<strong>Señalar sin diagnosticar.</strong> Humana Intelligence emite alertas y señales de cambio para vigilar, siempre sujetas a validación clínica. No diagnostica ni prescribe.',
+  + '<h3>Tres reglas de uso</h3>' + ol('<strong>Señalar sin diagnosticar.</strong> Humana Intelligen emite alertas y señales de cambio para vigilar, siempre sujetas a validación clínica. No diagnostica ni prescribe.',
      '<strong>Cada propuesta tiene un revisor con nombre.</strong> Lo que la IA propone y se aplica queda registrado con quien lo aprobó.',
      '<strong>Adoptamos rápido lo que mejora una decisión.</strong> Una herramienta nueva entra si reduce errores, ahorra tiempo clínico o mejora la anticipación. Se retira si no lo demuestra.'), parte='consulta'),
  sec('d05', '05 · Líneas firmes · Lo que no se negocia',
@@ -109,7 +109,7 @@ doctrina = [
      ['1 · Tronco metodológico común', 'Cronicidad y complejidad · valoración integral · situación clínica y funcional basal · estratificación H1–H4 · plan de salud · microcambios · comunicación y coordinación · seguridad y evaluación de resultados', 'Todos, adaptado a cada perfil'],
      ['2 · Formación por perfil', 'Seis escuelas: médicos · enfermería · fisioterapia y kinesiología · cuidadores · pacientes y familiares · coordinadores y responsables de unidades asistenciales', 'Cada perfil, su escuela'],
      ['3 · Patologías', 'Cardiovascular, respiratoria, neurológica, metabólica, fragilidad, dependencia, heridas complejas, paliativos y otras. Prioridad: insuficiencia cardíaca, EPOC, demencias, diabetes y fragilidad', 'Todos, cada uno desde su responsabilidad'],
-     ['4 · Herramientas tecnológicas', 'Historia clínica (Humana Uno) · Humana Intelligence · app del paciente y del cuidador · comunicación, alertas y coordinación · Impacto Humana', 'Según permisos de cada rol'],
+     ['4 · Herramientas tecnológicas', 'Historia clínica (Humana Uno) · Humana Intelligen · app del paciente y del cuidador · comunicación, alertas y coordinación · Impacto Humana', 'Según permisos de cada rol'],
      ['5 · Aplicación práctica y evaluación', 'Casos clínicos, detección de microcambios, simulación de situaciones asistenciales, uso de las herramientas y evaluación de competencias', 'Todos']])
   + '<h3>Cómo se construye cada patología</h3>' + p('Se parte de una ficha clínica maestra validada por la Dirección Médica, con un índice único de diez apartados: definición · causas y evolución · síntomas · valoración · tratamientos y cuidados · criterios de estabilidad · microcambios y signos de deterioro · actuaciones por perfil y límites · comunicación y escalado · registro y resultados. De esa ficha salen seis versiones, una por escuela.')
   + '<h3>Cómo se enseña</h3>' + p('Cada unidad sigue cinco pasos: aprender (explicación breve), comprender (un caso común contado con el lenguaje de cada perfil), aplicar (ejercicio dentro de las competencias), registrar y comunicar (con las herramientas reales) y comprobar (evaluación).')
@@ -161,7 +161,7 @@ TRONCOS = [
  ('Actuar', 'Respuesta adecuada', ['Decisiones diagnósticas y terapéuticas', 'Intervenciones dentro de competencia', 'Adaptar intervención y derivar', 'Seguir instrucciones y pedir ayuda', 'Autocuidado y cuándo consultar', 'Activar circuitos y recursos'], 'responder dentro de las competencias y activar ayuda.'),
  ('Comunicar', 'Continuidad asistencial', ['Comunicación clínica interdisciplinar', 'Registro y transmisión estructurada', 'Comunicar evolución funcional', 'Explicar lo observado', 'Comunicar síntomas y dudas', 'Trazabilidad de comunicaciones'], 'transmitir información útil y a tiempo.'),
  ('Comprobar', 'Evolución y resultados', ['Evaluar respuesta y modificar tratamiento', 'Evaluar resultados de cuidados', 'Medir resultados funcionales', 'Observar si los cuidados ayudan', 'Reconocer avances y dificultades', 'Verificar ejecución y cerrar incidencias'], 'verificar resultados y actualizar el plan.'),
- ('Tecnología', 'Registro y coordinación', ['Humana Uno e Intelligence para decisiones', 'Registro, tareas y alertas', 'Registro funcional y resultados', 'App cuidador y tareas', 'App paciente y formación', 'Panel de coordinación y seguimiento'], 'utilizar las herramientas con seguridad y trazabilidad.'),
+ ('Tecnología', 'Registro y coordinación', ['Humana Uno e Intelligen para decisiones', 'Registro, tareas y alertas', 'Registro funcional y resultados', 'App cuidador y tareas', 'App paciente y formación', 'Panel de coordinación y seguimiento'], 'utilizar las herramientas con seguridad y trazabilidad.'),
 ]
 for i, (t, sub, vers, obj) in enumerate(TRONCOS, 1):
     docs.append({'id': 'tronco-%02d' % i, 'tipo': 'tronco', 'modulo': 1, 'orden': i, 'n': i, 't': t, 'sub': sub,
@@ -190,7 +190,7 @@ for k, (id, t, eje, prof) in enumerate(ESC, 1):
 import re
 INDICE = {'Médicos': 'medicos', 'Enfermería': 'enfermeria', 'Fisioterapia': 'kinesiologia', 'Cuidadores': 'cuidadores', 'Pacientes': 'pacientes'}
 AR_FISIO = lambda x: x.replace('la fisioterapia', 'la [[fisioterapia|kinesiología]]').replace('Plan de fisioterapia', 'Plan de [[fisioterapia|kinesiología]]')
-txt = open(os.path.join(AQUI, 'Indice_de_formacion.md'), encoding='utf-8').read()
+txt = open(os.path.join(AQUI, 'Indice_de_formacion.md'), encoding='utf-8').read().replace('Humana Intelligence', 'Humana Intelligen')
 intro = txt.split('## ')[0].strip().split('\n')[-1]
 for bloque in txt.split('## Escuela de ')[1:]:
     lineas = bloque.strip().split('\n')
@@ -239,7 +239,7 @@ docs.append({'id': 'programa-enfermedades', 'tipo': 'programa', 'modulo': 3, 'or
      + '<h3>Pacientes</h3>' + p('Entender qué síntomas vigilar, cómo seguir el tratamiento prescrito y a quién contactar ante cambios.')
      + '<h3>Coordinación</h3>' + p('Verificar recepción de alertas, asignación de responsable, cumplimiento de tareas y cierre documentado.')
      + '<h3>Ejercicio compartido</h3>' + p('Antonio presenta mayor disnea al caminar y aumento de edema respecto a su situación habitual. Cada alumno debe identificar qué información necesita, qué puede hacer dentro de sus competencias, a quién comunica y qué debe quedar registrado. No se presume que el cambio confirme por sí solo una descompensación cardíaca.')),
-   sec('tecnologia', '6. Integración tecnológica', p('Humana Uno: antecedentes, valoración, plan, intervenciones, evolución y resultado. Humana Intelligence: reglas, alertas, tareas y trazabilidad, sujetas a validación clínica y configuración operativa. App de paciente/cuidador: instrucciones, observaciones y comunicación. Humana Academy: contenidos y comprobación de competencias. Los permisos se asignan por rol y la tecnología no sustituye la decisión profesional.')),
+   sec('tecnologia', '6. Integración tecnológica', p('Humana Uno: antecedentes, valoración, plan, intervenciones, evolución y resultado. Humana Intelligen: reglas, alertas, tareas y trazabilidad, sujetas a validación clínica y configuración operativa. App de paciente/cuidador: instrucciones, observaciones y comunicación. Humana Academy: contenidos y comprobación de competencias. Los permisos se asignan por rol y la tecnología no sustituye la decisión profesional.')),
    sec('unidad', '7. Diseño de cada unidad docente', ul('Objetivos medibles y conocimientos previos', 'Explicación en lenguaje apropiado al perfil', 'Caso aplicado con línea basal y microcambios', 'Actividad práctica y uso de herramientas', 'Evaluación de competencias y criterios de superación', 'Bibliografía, fecha de revisión y responsable clínico')),
    sec('seguridad', '8. Gobernanza y seguridad clínica', p('Cada ficha maestra debe identificar autor, revisor clínico, versión, fecha y referencias actualizadas. Los umbrales de alerta, los algoritmos y las recomendaciones terapéuticas se definirán en protocolos específicos, considerando situación basal, comorbilidades y objetivos de cuidado. Los cuidadores y pacientes no reciben formación para diagnosticar ni modificar medicación de forma autónoma. Los contenidos formativos no sustituyen la valoración individual ni los protocolos de emergencias.')),
    sec('fase', '9. Próxima fase de producción', p('Validar el catálogo y la plantilla única; elaborar la ficha maestra de insuficiencia cardíaca; producir seis versiones con recursos visuales y preguntas; probarlas con profesionales y cuidadores; ajustar y replicar en EPOC, demencias, diabetes y fragilidad.')),
@@ -277,7 +277,7 @@ IC_ESC = {
    'Verificar identificación, prioridad conforme a protocolo, profesional responsable, plazos de respuesta y continuidad; comprobar cierre y pendientes.',
    'En Antonio: registrar aviso, activar circuito según gravedad, confirmar recepción por clínico y seguimiento de la incidencia.',
    ['¿Cómo [[evitas|evitás]] una alerta sin responsable?', '¿Qué evidencia demuestra que quedó cerrada?'],
-   'Humana Intelligence: tareas, alertas, asignación, tiempos y trazabilidad.'),
+   'Humana Intelligen: tareas, alertas, asignación, tiempos y trazabilidad.'),
 }
 IC_TIT = {'kinesiologia': 'Fisioterapia y kinesiología'}
 versiones = {}
@@ -312,14 +312,159 @@ docs.append({'id': 'patologia-insuficiencia-cardiaca', 'tipo': 'patologia', 'mod
   ], 'versiones': versiones, 'quiz': [], 'simulacion': None, 'reflexion': [], 'video': '', 'gobernanza': GOB_IC,
   'fuente': 'Humana_Academy_Modulo_01_Insuficiencia_Cardiaca.docx'})
 
+# ---------------------------------------------------------------- Módulo 3 · Curso de insuficiencia cardíaca (diciembre de 2026)
+# Se lee del original (python-docx) para que el texto quede tal cual. Solo se agregan:
+# marcas [[España|Argentina]] (léxico y datos locales) y enlaces en las referencias.
+# El piloto anterior (caso Antonio) queda archivado: no se borra.
+import re, html as _html
+CURSO_DOCX = 'Humana Academy Insuficiencia Cardiaca.docx'
+E112_CURSO = '[[112|107 (SAME) o 911]]'
+# Léxico Argentina, en este orden. Solo palabras y voseo de las instrucciones; nunca contenido clínico, dosis ni referencias.
+AR_CURSO = [
+  (r'\b112\b', E112_CURSO),
+  (r'\bpatata\b', '[[patata|papa]]'), (r'\btripa\b', '[[tripa|panza]]'),
+  (r'\btumbarse\b', '[[tumbarse|acostarse]]'), (r'\btumbada\b', '[[tumbada|acostada]]'), (r'\btumbado\b', '[[tumbado|acostado]]'),
+  # voseo en las instrucciones
+  (r'\bResponde\b', '[[Responde|Respondé]]'), (r'\bPuedes responder\b', '[[Puedes|Podés]] responder'),
+  (r'\bRedacta el aviso\b', '[[Redacta|Redactá]] el aviso'), (r'\bIncluye qué cambió\b', '[[Incluye|Incluí]] qué cambió'),
+  (r'\bSi tienes asignada\b', 'Si [[tienes|tenés]] asignada'), (r'\bno puedes hacerla\b', 'no [[puedes|podés]] hacerla'),
+  (r'\bSi indicas\b', 'Si [[indicas|indicás]]'), (r'\bno consigues\b', 'no [[consigues|conseguís]]'),
+  (r'¿A quién avisas y qué dejas', '¿A quién [[avisas|avisás]] y qué [[dejas|dejás]]'),
+  (r'\btoma la tensión\b', '[[toma|tomá]] la tensión'), (r'\bAnota\b', '[[Anota|Anotá]]'), (r'\bfíjate\b', '[[fíjate|fijate]]'),
+]
+def ar_curso(h):
+    partes = re.split(r'(<[^>]+>)', h)
+    out = []
+    for x in partes:
+        if x.startswith('<'): out.append(x); continue
+        for a, b in AR_CURSO: x = re.sub(a, b, x)
+        out.append(x)
+    return ''.join(out)
+RE_URL = re.compile(r'(https?://)?((?:[a-z0-9-]+\.)+(?:org|uk|gov|com)(?:/[^\s),]*)?)')
+def enlaces(h):
+    def f(m):
+        txt = m.group(0).rstrip('.'); resto = m.group(0)[len(txt):]
+        url = txt if txt.startswith('http') else 'https://' + txt
+        return '<a href="' + url + '">' + txt + '</a>' + resto
+    return RE_URL.sub(f, h)
+RE_REF = re.compile(r'^(Referencia|Referencias|Fuente|Fuentes)\b')
+
+def leer_curso():
+    import docx
+    d = docx.Document(os.path.join(AQUI, CURSO_DOCX))
+    pars = []
+    for p in d.paragraphs:
+        t = p.text.strip()
+        if not t: continue
+        neg = ''
+        for r in p.runs:
+            if r.bold or not r.text.strip(): neg += r.text
+            else: break
+        pars.append((p.style.name, t, neg.strip()))
+    return pars
+
+def curso_ic():
+    pars = leer_curso()
+    esc = lambda s: _html.escape(s, quote=False)
+    def ph(t, neg):
+        if neg and t.startswith(neg): return '<strong>' + esc(neg) + '</strong> ' + esc(t[len(neg):].strip())
+        return esc(t)
+    secs, ev = [], {'comunes': [], 'roles': []}
+    cur = None; leccion = None; lista = []; modo = 'curso'; sub = None
+    SUELTAS = ('Dos recorridos', 'La tos', 'Caso práctico', 'Práctica final', 'Simulación por roles')
+    def cerrar_lista():
+        nonlocal lista
+        if lista and cur is not None: cur['body'] += '<ul>' + ''.join('<li>' + x + '</li>' for x in lista) + '</ul>'
+        lista = []
+    def nueva(id, t, **kw):
+        nonlocal cur
+        cerrar_lista()
+        cur = sec(id, t, '', **kw); secs.append(cur)
+    for estilo, t, neg in pars:
+        if estilo in ('Title', 'Subtitle'): continue
+        if modo == 'curso' and estilo == 'Normal' and neg in ('Propósito del curso.', 'Humana es un equipo vivo.'):
+            nueva('proposito' if neg.startswith('Propósito') else 'equipo-vivo', neg[:-1]); cur['body'] = '<p>' + esc(t[len(neg):].strip()) + '</p>'; continue
+        m = re.match(r'^Lección (\d)\.', t)
+        if m:
+            leccion = int(m.group(1)); nueva('leccion-' + m.group(1), t, leccion=leccion, forma='leccion')
+            if leccion in (2, 4): cur['tarjetas'] = True
+            continue
+        if estilo == 'Heading 1' and t.startswith('Evaluación breve'): cerrar_lista(); modo = 'ev'; ev['t'] = t; cur = None; continue
+        if estilo == 'Heading 1' and t.startswith('Hoja de corrección'): modo = 'hoja'; ev['hojaT'] = t; continue
+        if modo == 'curso':
+            if estilo == 'Heading 1':
+                if t.startswith(SUELTAS): leccion = None
+                kw = {'leccion': leccion} if leccion else {}
+                if t.startswith('Caso práctico'): kw['forma'] = 'carmen'
+                if t.startswith('Simulación por roles'): kw['forma'] = 'simulacion'
+                if t.startswith('Práctica final'): kw['forma'] = 'practica'
+                nueva(A_slug(t), t, **kw); continue
+            if estilo == 'Heading 2': cerrar_lista(); cur['body'] += '<h3>' + esc(t) + '</h3>'; continue
+            if 'List' in estilo: lista.append(ph(t, neg)); continue
+            cerrar_lista()
+            h = ph(t, neg)
+            if RE_REF.match(t): h = enlaces(h)
+            cur['body'] += '<p>' + h + '</p>'; continue
+        if modo == 'ev':
+            if estilo == 'Heading 2': sub = t; ev.setdefault('subs', []).append(t); continue
+            if sub is None: ev['intro'] = t; continue
+            if sub == 'Situación': ev['situacion'] = t; continue
+            m = re.match(r'^(\d)\. (.*)$', t)
+            if m: ev['comunes'].append({'n': int(m.group(1)), 'q': m.group(2)}); continue
+            lab, q = t.split('. ', 1); ev['roles'].append({'t': lab, 'q': q}); continue
+        if modo == 'hoja':
+            if estilo == 'Heading 2': sub = t; ev.setdefault('hojaSubs', []).append(t); continue
+            if sub.startswith('Puntuación'): ev['puntuacion'] = t; continue
+            m = re.match(r'^(\d)\. (.*)$', t)
+            if m: ev['comunes'][int(m.group(1)) - 1]['esperada'] = m.group(2); continue
+            lab, r = t.split('. ', 1)
+            [x for x in ev['roles'] if x['t'] == lab][0]['esperada'] = r
+    cerrar_lista()
+    # Simulación: el rol de cada paso (quién actúa en el texto de cada paso, en orden).
+    ROLES_SIM = [['paciente', 'enfermeria'], ['medicina', 'enfermeria'], ['paciente', 'enfermeria', 'medicina', 'administrativo'], ['administrativo', 'medicina', 'enfermeria']]
+    for s in secs:
+        if s.get('forma') == 'simulacion': s['roles'] = ROLES_SIM
+        s['body'] = ar_curso(s['body'])
+    # Evaluación: qué pregunta de rol le toca a cada escuela; la 2 es crítica.
+    IDR = {'Paciente o cuidador': ('paciente', ['cuidadores', 'pacientes']), 'Enfermería': ('enfermeria', ['enfermeria']),
+           'Medicina': ('medicina', ['medicos']), 'Controlador administrativo': ('administrativo', ['coordinacion'])}
+    for r in ev['roles']: r['id'], r['escuelas'] = IDR[r['t']]
+    for c in ev['comunes']: c['critica'] = c['n'] == 2
+    ev.update({'aprueba': 3, 'critica': 2, 'repaso': 'carmen-escena-3'})
+    def marcar(o):
+        if isinstance(o, str): return ar_curso(o)
+        if isinstance(o, list): return [marcar(x) for x in o]
+        if isinstance(o, dict): return {k: (v if k in ('id', 'escuelas', 'repaso') else marcar(v)) for k, v in o.items()}
+        return o
+    ev = marcar(ev)
+    ev['rolT'] = ev['subs'][2]; ev['comunesT'] = ev['subs'][1]; ev['situacionT'] = ev['subs'][0]; del ev['subs']
+    ev['esperadasT'], ev['puntuacionT'] = ev['hojaSubs']; del ev['hojaSubs']
+    return secs, ev
+
+def A_slug(s):
+    import unicodedata
+    s = unicodedata.normalize('NFD', s.lower()); s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', s))[:48].rstrip('-')
+
+_secs_ic, _ev_ic = curso_ic()
+docs.append({'id': 'curso-insuficiencia-cardiaca', 'tipo': 'patologia', 'modulo': 3, 'orden': 1, 'area': 'Cardiovascular',
+  'curso': True, 'archiva': 'patologia-insuficiencia-cardiaca', 't': 'Insuficiencia cardíaca', 'sub': '', 'lead': '',
+  'secciones': _secs_ic, 'evaluacion': _ev_ic, 'quiz': [], 'simulacion': None, 'reflexion': [], 'video': '',
+  'gobernanza': {'autor': 'Dirección Médica · Dra. Karina Ojanguren', 'revisor': REVISOR, 'version': 'v1', 'fecha': '2026-12',
+                 'referencias': 'Humana Academy · Insuficiencia cardíaca (diciembre de 2026)', 'proximaRevision': ''},
+  'fuente': CURSO_DOCX})
+
+# Lo reemplazado no se borra: queda archivado (no se ve en la Academy; se consulta en el Estudio).
+ARCHIVADOS = {'patologia-insuficiencia-cardiaca'}
+
 # ---------------------------------------------------------------- Módulo 4 · Herramientas
 docs.append({'id': 'herramientas', 'tipo': 'programa', 'modulo': 4, 'orden': 0, 't': 'Herramientas tecnológicas',
   'sub': 'Ecosistema tecnológico', 'lead': 'La tecnología es un medio de continuidad asistencial, no un sustituto de la valoración profesional. El acceso y las acciones se delimitan por rol y autorización.',
   'secciones': [
-   sec('ecosistema', 'Ecosistema tecnológico', ul('<strong>Humana Uno</strong> · Historia clínica', '<strong>Humana Intelligence</strong> · Reglas, alertas y planes', '<strong>App paciente</strong> · Participación', '<strong>App cuidador</strong> · Tareas y señales', '<strong>Humana Academy</strong> · Formación')
+   sec('ecosistema', 'Ecosistema tecnológico', ul('<strong>Humana Uno</strong> · Historia clínica', '<strong>Humana Intelligen</strong> · Reglas, alertas y planes', '<strong>App paciente</strong> · Participación', '<strong>App cuidador</strong> · Tareas y señales', '<strong>Humana Academy</strong> · Formación')
      + p('La tecnología es un medio de continuidad asistencial, no un sustituto de la valoración profesional. El acceso y las acciones se delimitan por rol y autorización.'), grafico=True, fuente='Programa Integral Visual · 4. Ecosistema tecnológico'),
-   sec('integracion', 'Integración tecnológica', p('Humana Uno: antecedentes, valoración, plan, intervenciones, evolución y resultado. Humana Intelligence: reglas, alertas, tareas y trazabilidad, sujetas a validación clínica y configuración operativa. App de paciente/cuidador: instrucciones, observaciones y comunicación. Humana Academy: contenidos y comprobación de competencias. Los permisos se asignan por rol y la tecnología no sustituye la decisión profesional.'), fuente='Programa por Enfermedades · 6. Integración tecnológica'),
-   sec('doctrina', 'En la Doctrina Humana', p('Historia clínica (Humana Uno) · Humana Intelligence · app del paciente y del cuidador · comunicación, alertas y coordinación · Impacto Humana') + p('Los resultados que mide Impacto Humana actualizan el Manual Maestro y los contenidos de Humana Academy y, cuando corresponde, motivan una revisión de esta doctrina. Así se construye un sistema de aprendizaje continuo.'), fuente='Doctrina Humana · 08 y 09'),
+   sec('integracion', 'Integración tecnológica', p('Humana Uno: antecedentes, valoración, plan, intervenciones, evolución y resultado. Humana Intelligen: reglas, alertas, tareas y trazabilidad, sujetas a validación clínica y configuración operativa. App de paciente/cuidador: instrucciones, observaciones y comunicación. Humana Academy: contenidos y comprobación de competencias. Los permisos se asignan por rol y la tecnología no sustituye la decisión profesional.'), fuente='Programa por Enfermedades · 6. Integración tecnológica'),
+   sec('doctrina', 'En la Doctrina Humana', p('Historia clínica (Humana Uno) · Humana Intelligen · app del paciente y del cuidador · comunicación, alertas y coordinación · Impacto Humana') + p('Los resultados que mide Impacto Humana actualizan el Manual Maestro y los contenidos de Humana Academy y, cuando corresponde, motivan una revisión de esta doctrina. Así se construye un sistema de aprendizaje continuo.'), fuente='Doctrina Humana · 08 y 09'),
   ], 'quiz': [], 'simulacion': None, 'reflexion': [], 'video': '', 'gobernanza': gob('Programa Integral Visual · Programa por Enfermedades · Doctrina Humana (noviembre de 2026)'),
   'fuente': 'Programa Integral Visual · Programa por Enfermedades · Doctrina Humana'})
 
@@ -334,7 +479,7 @@ docs.append({'id': 'practica-antonio', 'tipo': 'practica', 'modulo': 5, 'orden':
   'fuente': 'Programa por Enfermedades · Programa Integral Visual · Módulo 01 IC'})
 
 for d in docs:
-    d['estado'] = 'publicado'
+    d['estado'] = 'archivado' if d['id'] in ARCHIVADOS else 'publicado'
     d['base'] = True
     d.setdefault('umbral', 60)
 

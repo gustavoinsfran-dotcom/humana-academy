@@ -8,6 +8,15 @@ const RAIZ = path.join(__dirname, '..');
 const DOCS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'academia-contenido.json'), 'utf8')).docs;
 const CSS = fs.readFileSync(path.join(RAIZ, 'visuales.css'), 'utf8');
 const AVANCE = { 'users/medico': { academia: { ok: { 'modulo-0': true, 'tronco-01': true, 'tronco-02': true }, scores: {} } } };
+/* El caso Antonio quedó en el piloto archivado (diciembre de 2026). Para probar su figura se simula la base de antes:
+   el piloto publicado y el curso nuevo en borrador. */
+const ANTES = (() => {
+  const db = Object.assign({}, AVANCE);
+  const v = JSON.parse(JSON.stringify(DOCS.find(d => d.id === 'patologia-insuficiencia-cardiaca'))); delete v.id; v.estado = 'publicado';
+  const c = JSON.parse(JSON.stringify(DOCS.find(d => d.id === 'curso-insuficiencia-cardiaca'))); delete c.id; c.estado = 'borrador';
+  db['academia/patologia-insuficiencia-cardiaca'] = v; db['academia/curso-insuficiencia-cardiaca'] = c;
+  return db;
+})();
 
 /* Elementos que la capa anima: con reducir movimiento tienen que estar quietos y visibles. */
 const ANIMADOS = '.vh-r, .vh-paso, .vh-paso .num, .vh-hola > *, .vh-hero .next, .vh-cita, .vh-arco, .vh-nodo > *, .vh-esc, .vh-esp .ent, .ac-lista.vh-unis li, .vh-tl-p, .vh-tl-ch li';
@@ -70,10 +79,11 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       await listo(page, '.mhead .vh-cita');
       mal = await quietos(page);
       esperar(!mal.length, 'Módulo 0 en movimiento:\n  ' + mal.slice(0, 6).join('\n  '));
-      await page.evaluate(() => { ESC_VER = 'medicos'; abrir('patologia-insuficiencia-cardiaca'); });
-      await listo(page, '.vh-tl');
+      await page.evaluate(() => abrir('curso-insuficiencia-cardiaca'));
+      await listo(page, '.ic-tl');
       mal = await quietos(page);
-      esperar(!mal.length, 'Caso Antonio en movimiento:\n  ' + mal.slice(0, 6).join('\n  '));
+      esperar(!mal.length, 'Caso de Carmen en movimiento:\n  ' + mal.slice(0, 6).join('\n  '));
+      esperar(await page.evaluate(() => [...document.querySelectorAll('.ic-paso')].every(e => getComputedStyle(e).opacity === '1' && getComputedStyle(e).transform === 'none')), 'La simulación se mueve con reducir movimiento');
       await foto(page, 'reducir-movimiento-' + pantalla);
       await sinErrores(page);
       await ctx.close();
@@ -89,7 +99,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       ['módulo 0', () => abrir('modulo-0'), '.mhead .vh-num0'],
       ['módulo 1', () => verModulo(1), '.vh-rueda'],
       ['mi escuela', () => verMiEscuela(), '.ac-lista.vh-unis'],
-      ['piloto', () => { ESC_VER = 'medicos'; abrir('patologia-insuficiencia-cardiaca'); }, '.vh-tl']
+      ['curso de insuficiencia cardíaca', () => abrir('curso-insuficiencia-cardiaca'), '.ic-tl']
     ];
     for (const [nombre, ir, sel] of pantallas) {
       await page.evaluate(ir);
@@ -142,8 +152,8 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
   });
 
   /* ---------- Caso Antonio ---------- */
-  await prueba('visuales: el caso Antonio en línea de tiempo usa solo el texto del caso', async () => {
-    const { ctx, page } = await abrir('medico', 'index.html', 'escritorio', { db: AVANCE });
+  await prueba('visuales: el caso Antonio en línea de tiempo usa solo el texto del caso (piloto archivado)', async () => {
+    const { ctx, page } = await abrir('medico', 'index.html', 'escritorio', { db: ANTES });
     await listo(page, '#app .reco');
     await page.evaluate(() => { ESC_VER = 'medicos'; abrir('patologia-insuficiencia-cardiaca'); });
     await listo(page, '.vh-tl');
@@ -171,11 +181,11 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
   /* ---------- Confirmación al aprobar ---------- */
   await prueba('visuales: al aprobar aparece la confirmación animada', async () => {
     const db = {};
-    DOCS.forEach(d => { const x = JSON.parse(JSON.stringify(d)); delete x.id; if (d.id === 'patologia-insuficiencia-cardiaca') { x.quiz = [{ q: 'Pregunta de prueba', o: ['Uno', 'Dos'], c: 0, e: 'Prueba' }]; x.umbral = 50; } db['academia/' + d.id] = x; });
+    DOCS.forEach(d => { const x = JSON.parse(JSON.stringify(d)); delete x.id; if (d.id === 'tronco-01') { x.quiz = [{ q: 'Pregunta de prueba', o: ['Uno', 'Dos'], c: 0, e: 'Prueba' }]; x.umbral = 50; } db['academia/' + d.id] = x; });
     Object.assign(db, AVANCE);
     const { ctx, page } = await abrir('medico', 'index.html', 'escritorio', { db });
     await listo(page, '#app .reco');
-    await page.evaluate(() => abrir('patologia-insuficiencia-cardiaca'));
+    await page.evaluate(() => abrir('tronco-01'));
     await listo(page, '#quiz .opt');
     await page.click('#o_0_0'); await page.click('#btnCorr');
     await listo(page, '#score.show .vh-okm');

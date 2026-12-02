@@ -17,6 +17,33 @@ service cloud.firestore {
           && request.auth.token.email.lower().matches('.*@(humanahc[.]com|humanahc[.]com[.]ar|infinitypharma[.]com[.]ar)$');
     }
 
+    // Personas de fuera del grupo: entran con una invitación. La invitación es un documento
+    // invitaciones/{correo en minúsculas} que crean los administradores.
+    function tieneMail() { return request.auth != null && request.auth.token.email != null; }
+    function miMail() { return request.auth.token.email.lower(); }
+    function rutaInvitacion() { return /databases/$(database)/documents/invitaciones/$(miMail()); }
+    // Invitada con acceso: su invitación está usada por esta misma cuenta (desactivada = sin acceso).
+    function isInvitado() {
+      return tieneMail() && exists(rutaInvitacion())
+          && get(rutaInvitacion()).data.estado == 'usada'
+          && get(rutaInvitacion()).data.usadaPor == request.auth.uid;
+    }
+    // Alta de una persona invitada: en la misma escritura su invitación pasa de pendiente a usada,
+    // y el usuario se crea con la escuela de la invitación y el rol "invitado". Nada más.
+    function altaInvitada(uid) {
+      let d = request.resource.data;
+      return tieneMail() && !isEquipo()
+          && exists(rutaInvitacion())
+          && get(rutaInvitacion()).data.estado == 'pendiente'
+          && getAfter(rutaInvitacion()).data.estado == 'usada'
+          && getAfter(rutaInvitacion()).data.usadaPor == uid
+          && d.keys().hasOnly(['name', 'email', 'escuela', 'escuelaPor', 'rol', 'createdAt', 'updatedAt'])
+          && d.email == miMail()
+          && d.escuela == get(rutaInvitacion()).data.escuela
+          && d.escuelaPor == 'invitacion'
+          && d.rol == 'invitado';
+    }
+
     // Campos que SOLO puede tocar un administrador.
     function noTocaCamposDeAdmin() {
       return request.resource.data.get('clinicoAprobado', false) == resource.data.get('clinicoAprobado', false)
@@ -29,14 +56,41 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
-      allow create: if isEquipo()
-                    && request.auth.uid == uid
-                    && request.resource.data.get('clinicoAprobado', false) == false
-                    && request.resource.data.get('escuela', '') == ''
-                    && request.resource.data.get('rol', 'equipo') == 'equipo';
+      allow create: if request.auth != null && request.auth.uid == uid && (
+                       (isEquipo()
+                        && request.resource.data.get('clinicoAprobado', false) == false
+                        && request.resource.data.get('escuela', '') == ''
+                        && request.resource.data.get('rol', 'equipo') == 'equipo')
+                    || altaInvitada(uid));
       allow update: if isAdmin()
                     || (request.auth != null && request.auth.uid == uid && noTocaCamposDeAdmin());
       allow delete: if false;
+    }
+
+    // Invitaciones. Las crean y administran solo los administradores (no se borran: se desactivan).
+    // Una persona solo puede leer la invitación de su propio correo, nunca la lista,
+    // y solo puede pasarla de pendiente a usada al crear su cuenta.
+    function invitacionValida(mail) {
+      let d = request.resource.data;
+      return d.email == mail
+          && d.nombre is string && d.nombre.size() > 0 && d.nombre.size() <= 120
+          && d.escuela in ['medicos', 'enfermeria', 'kinesiologia', 'cuidadores', 'pacientes', 'coordinacion']
+          && d.estado in ['pendiente', 'usada', 'desactivada'];
+    }
+    match /invitaciones/{mail} {
+      allow get: if isAdmin() || (tieneMail() && miMail() == mail);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && invitacionValida(mail) && request.resource.data.estado == 'pendiente';
+      allow update: if (isAdmin() && invitacionValida(mail))
+                    || (tieneMail() && miMail() == mail
+                        && resource.data.estado == 'pendiente'
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'usadaPor', 'usadaEl'])
+                        && request.resource.data.estado == 'usada'
+                        && request.resource.data.usadaPor == request.auth.uid
+                        && request.resource.data.usadaEl == request.time
+                        && !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+                        && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)));
+      allow delete: if false;   // nada se borra: se desactiva
     }
 
     // Módulos de la Academy. El equipo lee solo lo publicado; los borradores y el Estudio son solo de las editoras.
@@ -73,7 +127,8 @@ service cloud.firestore {
           && (d.estado != 'publicado' || (d.gobernanza.autor.size() > 0 && d.gobernanza.revisor.size() > 0));
     }
     match /academia/{id} {
-      allow read: if isEditor() || (isEquipo() && (resource.data.estado == 'publicado' || resource.data.base == true));
+      // Las personas invitadas leen lo mismo que el equipo en la Academy.
+      allow read: if isEditor() || ((isEquipo() || isInvitado()) && (resource.data.estado == 'publicado' || resource.data.base == true));
       allow create, update: if isEditor() && academiaValido();
       allow delete: if false;   // nada se borra: se archiva
       match /versiones/{v} {

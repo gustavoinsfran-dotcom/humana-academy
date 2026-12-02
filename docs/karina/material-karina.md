@@ -7,7 +7,8 @@ Originales:
 - Doctrina_Humana_nueva_edicion_borrador_v2.pdf (14 páginas)
 - Humana_Academy_Programa_Integral_Visual.docx
 - Humana_Academy_Programa_Por_Enfermedades.docx
-- Humana_Academy_Modulo_01_Insuficiencia_Cardiaca.docx
+- Humana_Academy_Modulo_01_Insuficiencia_Cardiaca.docx (piloto anterior, archivado en diciembre de 2026)
+- Humana Academy Insuficiencia Cardiaca.docx (curso completo, diciembre de 2026)
 
 - Indice_de_formacion.md (cinco escuelas, ocho unidades cada una; Coordinación asistencial todavía no tiene)
 
@@ -1180,3 +1181,303 @@ persona, por encima del episodio.
                   humanahealthcare.com · Palma · Barcelona · A Coruña
 
 ```
+
+# Humana Academy · Insuficiencia cardíaca (curso, diciembre de 2026)
+
+Archivo original: Humana Academy Insuficiencia Cardiaca.docx
+
+**Humana Academy**
+
+**Insuficiencia cardíaca**
+
+Propósito del curso. Aprender a compartir información desde el lugar de cada persona y convertirla en una actuación. Paciente y cuidador cuentan lo que sienten y observan. Enfermería verifica y documenta el cambio. Medicina lo interpreta y decide la conducta. La unidad administrativa comprueba que la respuesta y el seguimiento tienen responsable.
+
+Humana es un equipo vivo. Un dato del cuidador puede cambiar el plan durante el mismo episodio. Humana Intelligen conecta a quien observa con quien valora, decide y actúa. El equipo comprueba después qué efecto tuvo la intervención y comunica el siguiente paso a la familia.
+
+Lección 1. Qué significa y cómo puede cambiar con el tiempo
+
+Al terminar esta lección podrás explicar qué es la insuficiencia cardíaca, reconocer sus formas principales y relacionar lo que ocurre en el corazón con lo que la persona nota en su vida diaria.
+
+## Qué significa
+
+La insuficiencia cardíaca es un síndrome que aparece cuando una alteración del corazón hace que necesite presiones más altas para llenarse o que bombee un caudal insuficiente para las necesidades del organismo. Pueden coexistir ambos mecanismos. En palabras sencillas, al corazón le cuesta llenarse o impulsar la sangre con la eficacia que el cuerpo necesita. Esto puede manifestarse como falta de aire, menor tolerancia al esfuerzo o hinchazón.
+
+## Un esquema sencillo para medicina
+
+- Qué tipo tiene. La guía ESC 2026 distingue dos fenotipos según la fracción de eyección del ventrículo izquierdo (FEVI): reducida, por debajo del 50 %, y preservada, desde el 50 %. En esta última se requiere evidencia objetiva compatible con la alteración del llenado o presiones de llenado elevadas. En informes basados en la guía ESC anterior puede aparecer «ligeramente reducida» para el intervalo del 41 al 49 %.
+- Cómo está hoy. Estable, con deterioro progresivo o en un episodio agudo. La FEVI describe el fenotipo. La comparación con la situación habitual ayuda a entender la trayectoria clínica.
+- Qué más condiciona su evolución. La función renal puede estar alterada desde el inicio o cambiar en el seguimiento. La congestión venosa y, en algunos casos, la reducción de la perfusión pueden afectar al riñón. A su vez, la disfunción renal puede dificultar el manejo del sodio y del agua.
+Referencia clínica: Guía ESC 2026 de insuficiencia cardíaca, apartados 3 y 5. https://doi.org/10.1093/eurheartj/ehag100
+
+## Qué significa para cada persona
+
+- Medicina. Integra el diagnóstico, el fenotipo, la trayectoria y la función renal. Ante una nueva limitación al esfuerzo, aclara si existe disnea y valora el cambio en el conjunto del cuadro.
+- Enfermería. Traduce el diagnóstico en una valoración de lo que sucede en casa. Explora qué actividad se ha vuelto más difícil, cuándo cambió y qué siente la persona. Registra el cambio respecto a su estado habitual.
+- Paciente y cuidador. Lo pueden explicar con su rutina: «Antes iba al baño de un tirón. Desde ayer tengo que parar dos veces. Cuando paro, noto que me falta el aire». El paciente cuenta lo que siente y el cuidador aporta lo que observó.
+- Unidad administrativa hospitalaria. Aprende qué implica el diagnóstico para la continuidad: comprobar que al alta se ha asignado el seguimiento y que los cambios comunicados llegan al equipo previsto en el circuito.
+## Cómo cambia con el tiempo
+
+Puede haber periodos de estabilidad, cambios graduales y episodios de empeoramiento, con recuperación variable. En casa, un cambio puede aparecer primero en la forma de caminar, en cómo aprietan los zapatos o en la necesidad de incorporarse al acostarse porque falta el aire. El equipo relaciona esas observaciones con el estado habitual y la evolución clínica.
+
+## Ejemplo del curso. Qué queremos decir con disnea
+
+Disnea significa sensación de falta de aire. Cuando alguien dice «me canso», preguntamos qué siente, con qué actividad aparece, desde cuándo y qué podía hacer antes. La distancia orienta si se compara con su capacidad habitual.
+
+- Al caminar o hacer un esfuerzo. «Me falta el aire después de caminar un kilómetro». Si antes caminaba dos kilómetros al mismo paso sin pararse, hay un cambio. Si siempre ocurría en ese punto, la información tiene otro significado.
+- Con actividades cotidianas. «Ahora me falta el aire al vestirme o al ir al baño». Importa precisar qué actividad provoca el síntoma y cuánto tarda en recuperarse al parar.
+- Al tumbarse o durante la noche. «Me falta el aire tumbada y mejora cuando me siento» orienta a ortopnea. «Me desperté con falta de aire y tuve que sentarme» describe un episodio nocturno que el equipo debe valorar.
+- Sentado o al hablar. «Estoy sentado y tengo que parar a respirar en mitad de una frase». Si la falta de aire es intensa y la persona apenas puede hablar por ella, se llama al 112 sin esperar respuesta por el canal habitual.
+### Del relato a la actuación
+
+La familia describe lo que vio y cuándo empezó. Enfermería aclara el síntoma y su evolución. Medicina valora la gravedad y la causa, que puede ser cardíaca o de otro origen, y decide la actuación y la reevaluación. La unidad administrativa verifica la continuidad cuando corresponde al circuito ordinario.
+
+Fuentes: NHS, Shortness of breath (nhs.uk/symptoms/shortness-of-breath). American Heart Association, Heart Failure Signs and Symptoms (heart.org).
+
+## Dos recorridos prácticos después de las lecciones de base
+
+- Del hospital a casa. Reconstruir cómo sale la persona del hospital, qué plan lleva y quién asume el primer contacto.
+- La vida en casa entre episodios. Conocer cómo está la persona cuando se encuentra estable y practicar cómo observar, comunicar y valorar lo que va cambiando.
+## Lección 2. Tratamiento y vida diaria
+
+Al terminar, cada participante podrá explicar para qué sirve la medicación, qué conviene vigilar y cómo se comunica un cambio para que el equipo pueda valorarlo.
+
+### Para qué sirve cada grupo de medicamentos
+
+- Aliviar la congestión. Los diuréticos de asa, como la furosemida, ayudan a eliminar el exceso de líquido. Enfermería comprueba la evolución del peso, la hinchazón y la respiración, así como la aparición de mareo. El equipo pauta los controles de tensión, función renal y electrolitos según el caso.
+- Proteger el corazón a largo plazo. En la insuficiencia cardíaca con disfunción sistólica, la base del tratamiento puede incluir cuatro familias: ARNI, IECA o ARA-II como alternativas dentro de una misma familia terapéutica, un betabloqueante, un antagonista del receptor mineralocorticoide y un inhibidor de SGLT2. La selección depende del fenotipo, la tensión, el pulso, la función renal, el potasio y la tolerancia. Los inhibidores de SGLT2 también tienen un papel en la insuficiencia cardíaca con fracción de eyección preservada.
+- Controlar la frecuencia o el ritmo. Algunos betabloqueantes ayudan a controlar la frecuencia, además de su papel en determinados pacientes con insuficiencia cardíaca. Los antiarrítmicos se reservan para indicaciones concretas. Según el fármaco, se revisan el pulso, el electrocardiograma, las interacciones y los controles específicos.
+- Prevenir trombos y embolias. Los anticoagulantes se indican cuando existe un motivo específico, como fibrilación auricular con riesgo embólico suficiente. El seguimiento incluye la toma regular, los signos de sangrado, las interacciones y, según el fármaco, la función renal o el INR.
+### Estilo de vida acordado con el paciente
+
+Practicar actividad adaptada a la capacidad de la persona, valorar rehabilitación cardíaca cuando esté indicada, evitar el exceso de sal y acordar de forma individual la ingesta de líquidos. Si el plan incluye pesarse, hacerlo en condiciones comparables ayuda a interpretar los cambios junto con la respiración, la hinchazón y la actividad habitual.
+
+Referencias clínicas: ESC, guía de insuficiencia cardíaca 2026 (doi.org/10.1093/eurheartj/ehag100) y NICE NG106 (nice.org.uk/guidance/ng106).
+
+## Cómo lo enseña y lo vigila el equipo Humana
+
+- Medicina. Revisa la pauta vigente y la indicación de cada medicamento. Ante un cambio, decide si procede mantenerla, ajustar algún fármaco o ampliar la valoración. Deja por escrito la actuación, los controles y cuándo reevaluar.
+- Enfermería. Comprueba qué toma realmente la persona y si hubo omisiones, duplicidades o dificultades. Explica para qué sirve cada medicamento, qué vigilar y a quién avisar. Comprueba la comprensión pidiendo al paciente o al cuidador que lo explique con sus palabras.
+- Paciente y cuidador. Aprenden el nombre, para qué sirve y cuándo se toma cada medicamento de su propia pauta. Por ejemplo: «Esta pastilla me ayuda a eliminar líquido. Si los zapatos me empiezan a apretar y me cuesta más llegar al baño, se lo cuento al equipo». Los cambios de dosis siguen la indicación médica o un plan individual explícito.
+- Unidad administrativa hospitalaria. Comprueba que la pauta actualizada llegó al equipo responsable, que los controles quedaron asignados y que las incidencias se trasladaron por el circuito acordado.
+### Caso para practicar. ¿Hay que revisar el diurético?
+
+Una paciente que llevaba semanas estable dice: «Desde ayer me aprietan los zapatos y tengo que parar más al andar». Su cuidador añade que ha tomado la medicación habitual. Enfermería compara el cambio con su estado previo, verifica la pauta y recoge los datos previstos en el plan. Si la valoración apoya congestión y un ajuste es apropiado, medicina puede indicar un cambio temporal del diurético, con un control de la respuesta y de la función renal y los electrolitos cuando proceda.
+
+Comprobación del aprendizaje. La familia explica qué observó y a quién avisaría. Enfermería registra qué verificó. Medicina deja constancia de la decisión y del plazo de reevaluación. La unidad administrativa comprueba que la revisión quedó asignada.
+
+## Lección 3. Comer, moverse y hacer seguimiento
+
+Al terminar, cada participante podrá proponer una comida y una actividad adaptadas a la persona, reconocer cambios en su rutina y explicar para qué sirve el próximo control.
+
+### Comer para mantener fuerza y músculo
+
+- Asegurar un aporte suficiente de proteína y energía. Ofrecer alimentos como huevo, pescado, pollo, yogur natural o legumbres según preferencias y tolerancia. Si come poco, probar porciones pequeñas y nutritivas. Si hay fragilidad, pérdida de peso o enfermedad renal, individualizar el aporte con el equipo.
+- Elegir alimentos con menos sal. Por ejemplo, tortilla con verduras o pescado fresco con patata y verduras, condimentados con limón o hierbas. Reservar para ocasiones puntuales los embutidos, caldos de cubito, sopas instantáneas y platos preparados ricos en sal. Acordar la ingesta de líquidos y consultar antes de usar sustitutos de sal con potasio.
+### Moverse desde lo que la persona puede hacer
+
+Cuando la persona está estable, el plan puede empezar por paseos cortos en casa, levantarse de una silla con apoyo o mover las piernas sentado. El equipo adapta el ejercicio a la capacidad, los síntomas y el riesgo de caídas. Si una actividad habitual empieza a costar más, interesa comunicar qué cambió y desde cuándo.
+
+### Cómo se enseña desde cada perfil
+
+- Medicina. Valora nutrición, fragilidad, capacidad funcional, congestión y función renal. Define qué objetivos son adecuados y cuándo revisarlos.
+- Enfermería. Pregunta qué come realmente la persona, cuánto se mueve y qué le cuesta. Practica con ella un cambio asumible y comprueba que pueda explicarlo con sus palabras.
+- Paciente y cuidador. Eligen una comida y un movimiento que encajen en su día. Por ejemplo: «Hoy comeré tortilla con verduras y caminaré hasta el pasillo según mi plan». Comunican cambios como «lleva tres días dejando la mitad del plato» o «ahora se para antes de llegar al pasillo».
+## Seguimiento médico y analíticas
+
+La revisión clínica y la analítica tienen su propio calendario. La estratificación de Humana ayuda a organizar la intensidad del seguimiento. Medicina decide qué análisis solicitar y cuándo, según la estabilidad, la función renal, los tratamientos, los cambios recientes y los resultados previos.
+
+- Mensual. Puede plantearse si existe mayor vulnerabilidad o una fase de estabilización que requiera controles frecuentes, una vez atendidas las necesidades de control inmediato.
+- Cada dos o tres meses. Puede plantearse en pacientes con estabilidad relativa que siguen necesitando vigilancia por su evolución, medicación o comorbilidades.
+- Semestral. Puede encajar en pacientes con estabilidad mantenida y controles previos adecuados, si el tratamiento y la función renal permiten ese intervalo.
+- Controles adelantados. Un empeoramiento o un cambio de tratamiento puede requerir valoración antes de la cita prevista. Tras el inicio o aumento de IECA, ARA-II, ARNI o antagonistas mineralocorticoides, NICE indica revisar función renal y electrolitos en una a dos semanas, con la frecuencia ajustada a la situación clínica.
+En el plan quedan escritos los controles previstos, como creatinina, filtrado estimado, sodio y potasio según la pauta, quién revisará el resultado y cuándo se comunicará la decisión.
+
+- Unidad administrativa hospitalaria. Verifica que la extracción y la revisión tengan fecha y responsable, que el resultado llegue al equipo y que la persona sepa cuándo tendrá respuesta.
+### Ejercicio del curso
+
+Una paciente deja parte de la comida y camina menos desde hace varios días. Paciente y cuidador describen qué ha cambiado. Enfermería compara la ingesta y la movilidad con la rutina previa. Medicina decide si debe adelantar la revisión o la analítica. La unidad administrativa comprueba que el control queda asignado.
+
+Referencias: NICE NG106, apartados 1.6 a 1.8 (nice.org.uk/guidance/ng106). KDIGO 2024, apartado 3.3.1 (kdigo.org/guidelines/ckd-evaluation-and-management).
+
+## Lección 4. Qué observar y medir en casa
+
+La congestión puede verse en los tobillos, extenderse por las piernas o manifestarse como aumento del volumen abdominal. También puede haber congestión pulmonar sin hinchazón visible. Por eso la familia describe los cambios que ve y los que la persona siente, y el equipo los interpreta en conjunto.
+
+- Respiración y sueño. «Me falta el aire con menos esfuerzo», «necesito más almohadas» o «me desperté ahogada y tuve que sentarme». También interesa si aparece tos nocturna o disnea al hablar o en reposo.
+- Hinchazón y peso. «La hinchazón ya sube por ambas piernas» o «me aprieta la ropa en la tripa». Si el plan incluye pesarse, registrar el peso en condiciones comparables y comunicar el cambio respecto a lo habitual.
+- Fuerza y apetito. «Camina menos», «se cansa al vestirse», «se llena con poca comida» o «tiene menos apetito». Indicar desde cuándo y qué actividades ha dejado de hacer.
+- Orina. «Orina menos que de costumbre» o «se levanta más veces a orinar». La frecuencia y el volumen son datos distintos. La cantidad de orina se interpreta junto con la ingesta, la pauta de diurético, la función renal y el estado clínico.
+- Pulso, mareo y desmayo. «Al levantarse de la cama se marea», «nota el corazón acelerado» o «perdió el conocimiento». Anotar la postura, la hora, los síntomas y, si está indicado, la tensión y el pulso. Un desmayo requiere valoración urgente. Si no recupera la consciencia con rapidez o presenta falta de aire intensa o dolor torácico, llamar al 112.
+### Cómo estimar cuánto orina
+
+Medir durante el periodo indicado por el equipo. Registrar hora, cantidad y método. Si alguna micción no se pudo medir, anotarlo.
+
+- Con sonda. Registrar los mililitros recogidos al vaciar la bolsa según las indicaciones de enfermería, manteniendo el circuito cerrado.
+- Sin sonda. Usar una jarra graduada, un orinal medidor o un colector para el inodoro. Leer el volumen en mililitros y sumar solo las micciones recogidas.
+- Con absorbente. Si el equipo lo indica, pesar el absorbente usado y restar el peso de uno seco del mismo modelo. Cuando solo contiene orina, 1 g de diferencia equivale aproximadamente a 1 mL. Con heces o fugas, marcar la medición como incompleta.
+## De la observación a la actuación
+
+- Enfermería. Tensión y frecuencia cardíaca. Registra tensión, frecuencia y regularidad del pulso, postura y síntomas. Ante mareo al incorporarse, si la persona puede ponerse de pie con seguridad, puede realizar la prueba ortostática: medir tensión y pulso tras cinco minutos tumbado y repetir al minuto y a los tres minutos de pie. Una caída de al menos 20 mmHg de sistólica o 10 mmHg de diastólica orienta a hipotensión ortostática. También se registran los síntomas, aunque la caída sea menor.
+- Medicina. Interpretación y pauta. Valora los datos en conjunto. Un pulso bajo puede relacionarse con medicación que enlentece la frecuencia o con un trastorno de conducción. Un pulso rápido o irregular puede requerir valorar una arritmia u otra causa. Si hay congestión y es apropiado, medicina puede indicar un ajuste temporal de la furosemida oral, con duración, controles y reevaluación por escrito.
+- Medicina y enfermería. Tratamiento parenteral. Si se necesita un diurético por vía parenteral, medicina decide la indicación, la vía y el lugar de atención. En pacientes seleccionados, enfermería de Humana puede administrarlo en domicilio conforme a la orden médica y al circuito asistencial, con vigilancia de respuesta, tensión, diuresis, función renal y electrolitos según el plan, y acceso a escalado si empeora.
+- Paciente y cuidador. Entender la orden. El equipo explica qué cambia en la pauta, durante cuánto tiempo, cuándo se revisa y por qué canal avisar. La familia comprueba que lo entendió repitiéndolo con sus propias palabras y comunica lo observado durante el seguimiento.
+- Unidad administrativa. Confirma que la intervención y los controles tienen fecha y responsable, y que la reevaluación queda asignada.
+### Ejercicio del curso
+
+«Hoy la hinchazón le sube por las piernas, anoche tuvo que sentarse para respirar y esta mañana ha orinado menos». La familia practica transmitir los hechos y su evolución. Enfermería comprueba y registra los datos. Medicina decide la urgencia, el lugar de atención y si procede ajustar la pauta. El equipo confirma cuándo y cómo se comprobará la respuesta.
+
+Referencias: American Heart Association, signos de insuficiencia cardíaca (heart.org). CDC STEADI, medición ortostática (cdc.gov/steadi). NICE CG187 (nice.org.uk/guidance/cg187). Girerd y cols., manejo ambulatorio del empeoramiento (pmc.ncbi.nlm.nih.gov/articles/PMC9325366).
+
+## Lección 5. Humana Intelligen y las tareas de seguimiento
+
+Humana Intelligen vincula el plan asistencial con lo que se observa en casa. Medicina y enfermería definen las tareas de cada paciente. La herramienta las hace llegar a quien debe realizarlas y dirige el resultado al profesional responsable de revisarlo.
+
+### Cómo se define una tarea
+
+Cada tarea indica qué observar o medir, quién lo hará, cuándo y durante cuánto tiempo, cómo registrar el resultado y quién lo revisará. Si aparece un cambio que requiere aviso, la tarea remite al canal y al plazo previstos en el plan individual.
+
+- Tensión y pulso. «Durante el periodo indicado, toma la tensión y el pulso por la mañana y por la noche. Anota la hora y si hubo mareo u otro síntoma». En otros planes, la tarea puede ser una sola toma al día. La frecuencia se decide para cada persona.
+- Respiración en una actividad habitual. «Al acompañarle del dormitorio al baño, fíjate si tiene que parar más veces que de costumbre o si dice que le falta el aire. Anota qué cambió y desde cuándo». Se observa una actividad que la persona ya realiza habitualmente.
+### Del dato a la decisión
+
+- Paciente y cuidador. Realizan la tarea asignada y registran el resultado. Si no pudieron hacerla, dejan constancia. Por ejemplo: «Hoy paró dos veces para ir al baño y dijo que le faltaba el aire. Ayer hizo el recorrido sin parar».
+- Enfermería y medicina. Enfermería contrasta el dato con la situación habitual y aclara lo que falte. Medicina valora los cambios que requieren una decisión clínica. El equipo registra la actuación y, cuando procede, asigna una nueva tarea para comprobar la evolución.
+- Unidad administrativa. Comprueba que las tareas pendientes de revisión tengan responsable y que el siguiente control quede asignado cuando corresponda.
+Ejercicio. Redactar una tarea de tensión y pulso y otra de observación de la respiración. Simular qué registra el cuidador, quién recibe el dato y cómo queda documentada la respuesta del equipo.
+
+## La tos en la insuficiencia cardíaca
+
+Cuando aumenta la presión en los vasos del pulmón por la insuficiencia cardíaca, puede acumularse líquido en el tejido pulmonar. Esa congestión puede provocar tos y falta de aire. A veces se nota más al tumbarse o durante la noche, incluso con los tobillos como siempre.
+
+### Cómo se enseña a cada perfil
+
+- Paciente y cuidador. «Desde ayer tose al acostarse. Anoche se sentó porque también le faltaba el aire». Contar desde cuándo, si ocurre al tumbarse o en otros momentos, si hay flema o fiebre y si se acompaña de falta de aire.
+- Enfermería. Reconstruye cuándo empezó, cómo ha cambiado y qué relación tiene con la postura, el esfuerzo o el sueño. Pregunta por expectoración, fiebre, cambios de peso o hinchazón y cambios recientes en la medicación. Registra las constantes según el plan y traslada el hallazgo.
+- Medicina. Valora si el conjunto orienta a congestión, infección respiratoria, un efecto farmacológico u otra causa. Un IECA como el ramipril puede provocar tos seca persistente. El contexto y la valoración clínica orientan la conducta y el plazo de revisión.
+- Humana Intelligen y unidad administrativa. La tarea puede pedir que se anote a qué hora empezó la tos, en qué postura y si hubo falta de aire. Humana Intelligen dirige el dato al profesional asignado y la unidad comprueba que la revisión tenga responsable dentro del circuito acordado.
+Fuentes: NHS, insuficiencia cardíaca (nhs.uk/conditions/heart-failure) y efectos adversos del ramipril (nhs.uk/medicines/ramipril/side-effects-of-ramipril).
+
+## Caso práctico. Cuando a Carmen le falta el aire
+
+Caso simulado. Carmen tiene insuficiencia cardíaca y lleva varias semanas estable. Camina del dormitorio al baño sin parar y duerme con una almohada. Su hija tiene asignada en Humana Intelligen una tarea de observación de la respiración durante ese recorrido habitual.
+
+### Primera escena. Algo ha cambiado
+
+Esta mañana, Carmen se para dos veces para ir al baño. Dice: «Me falta el aire». Su hija cuenta que anoche necesitó sentarse en la cama para respirar mejor.
+
+Ejercicio. ¿Qué registra la hija? ¿Qué necesita verificar enfermería? ¿Qué información faltaría para que medicina decida con qué urgencia debe valorarla?
+
+### Segunda escena. Aparece un dato nuevo
+
+Durante el contacto, Carmen cuenta que también tiene tos nueva y sensación de fiebre. ¿Cómo cambia la valoración? ¿Qué datos buscaría el equipo para considerar congestión pulmonar, una infección respiratoria o la coexistencia de ambas?
+
+### Tercera escena. Cambia la urgencia
+
+Mientras está sentada, la falta de aire se hace intensa y apenas puede terminar una frase. Pregunta para todos los perfiles: ¿qué debe ocurrir ahora?
+
+### Guía para corregir el ejercicio
+
+La hija comunica qué cambió, cuándo y respecto a qué situación habitual. Enfermería aclara la evolución, la respiración en reposo y los síntomas asociados, y recoge las constantes si es posible sin demorar la atención. Medicina valora la urgencia y la causa. Si la dificultad respiratoria es intensa y Carmen apenas puede hablar, se llama al 112 de inmediato. El registro en Humana Intelligen puede completarse después.
+
+Cierre. Cuando Carmen vuelve a casa, la unidad administrativa confirma quién asume el seguimiento. El equipo asistencial revisa la pauta y asigna las tareas que correspondan para observar la evolución. La familia explica con sus palabras qué vigilará y a quién avisará.
+
+Referencia para la señal de emergencia: NHS, Shortness of breath (nhs.uk/symptoms/shortness-of-breath).
+
+## Práctica final. Comprobar la respuesta
+
+### 1. Carmen orina más, pero sigue sin poder dormir tumbada
+
+Tras volver a casa y después de una nueva valoración, Carmen recibe una indicación médica de ajuste temporal del diurético. Al día siguiente, su hija registra en Humana Intelligen: «Ha orinado más y tiene las piernas menos hinchadas, pero anoche volvió a sentarse para respirar».
+
+Ejercicio. Paciente y cuidador describen qué mejoró y qué persiste. Enfermería compara ambas observaciones con el estado previo y comunica la evolución. Medicina decide si adelanta la valoración o modifica el plan. La unidad administrativa verifica que la reevaluación tiene responsable, plazo y resultado documentado.
+
+Criterio de corrección. La respuesta identifica la dificultad respiratoria que persiste, documenta quién la revisará y explica a la familia cómo se comprobará la evolución.
+
+### 2. Ficha «Cómo estoy cuando estoy bien»
+
+Completar con la persona en una visita de seguimiento. Usar actividades concretas y palabras que ella reconozca.
+
+- Camino hasta __________ y suelo parar __________.
+- Duermo con __________ almohadas y habitualmente me despierto por __________.
+- Mis piernas suelen estar __________. Para vestirme o ir al baño necesito __________.
+- Si esto cambia, lo comunicaré a __________ por __________, según mi plan.
+### 3. Vuelta a casa con dos listas de medicación
+
+El informe de alta y el pastillero de casa muestran pautas distintas. La familia señala qué instrucciones difieren y cuenta qué se ha tomado. Enfermería contrasta las listas con la toma real. Medicina confirma la pauta vigente. El paciente o cuidador la explica con sus propias palabras y la unidad administrativa comprueba que la versión actualizada llegó al equipo responsable.
+
+Criterio de corrección. Al cerrar el ejercicio, los participantes pueden identificar la pauta confirmada, quién resolvió la discrepancia y cuándo se revisará su aplicación.
+
+## Simulación por roles. Un equipo vivo en acción
+
+Objetivo. Practicar cómo se recibe un aviso, se toma una decisión, se ejecuta una orden y se comprueba la respuesta. Repartir los papeles de paciente y cuidador, enfermería, medicina y apoyo administrativo.
+
+### 1. El cuidador registra y enfermería recibe
+
+«Carmen se despertó con falta de aire. Hoy se paró dos veces para ir al baño y ayer hizo el recorrido sin parar». El cuidador registra el cambio en Humana Intelligen. Enfermería confirma que ha recibido el aviso, aclara cómo está Carmen en ese momento y traslada su valoración a medicina por el canal previsto. En la simulación se anota quién asume el aviso y cuándo.
+
+### 2. Medicina decide y enfermería actúa
+
+Para esta rama del ejercicio, el facilitador confirma que Carmen ha sido valorada, está en condiciones de recibir tratamiento en casa y que el equipo puede vigilarla. Medicina puede indicar, por ejemplo, furosemida endovenosa. La orden deja constancia de la pauta, la vía, los controles y el plazo de reevaluación. Enfermería verifica la orden, administra el tratamiento según el circuito y registra la actuación. La intervención puede realizarse durante el mismo episodio si la valoración y la disponibilidad del equipo lo permiten.
+
+### 3. La respuesta vuelve al equipo
+
+La hija comunica: «Ha orinado más y tiene las piernas menos hinchadas, pero sigue necesitando sentarse para respirar por la noche». Enfermería compara la evolución con la situación previa y comunica la respuesta parcial. Medicina decide si adelanta la valoración o modifica el plan. La unidad administrativa comprueba que la revisión quedó asignada y que la familia conoce el siguiente contacto.
+
+### 4. El controlador coordina la siguiente tarea
+
+En Humana Intelligen, el registro del cuidador, la valoración de enfermería, la decisión médica, la ejecución y la reevaluación forman una cadena de tareas del mismo episodio. Cada tarea tiene un responsable y un plazo. El resultado de una tarea permite abrir la siguiente.
+
+Medicina fija qué hay que revisar, quién debe hacerlo y en qué plazo. Por ejemplo, puede pedir que enfermería vuelva a ver a Carmen esa tarde o al día siguiente, según su evolución. El controlador administrativo confirma la visita con el profesional y la familia, comprueba que se realiza en el plazo indicado y verifica que el resultado vuelve al equipo asistencial. Si no puede organizarla a tiempo, avisa al equipo para que este decida cómo proceder.
+
+Para la simulación, el facilitador da una orden con un plazo concreto. El controlador confirma la próxima visita y explica cómo actuaría si quedara pendiente. Enfermería registra el resultado y medicina decide si el episodio puede cerrarse o necesita otra actuación.
+
+Cierre del ejercicio. Cada participante explica qué recibió, qué hizo y a quién pasó la información. La familia dice con sus palabras qué se hizo, qué queda por vigilar y quién volverá a valorar a Carmen.
+
+## Evaluación breve. El seguimiento de Carmen
+
+Duración orientativa: 10 minutos. Responde las tres preguntas comunes y la pregunta de tu rol. Puedes responder por escrito o en voz alta.
+
+### Situación
+
+Carmen caminaba hasta el baño sin parar. Hoy ha parado dos veces y dice que le falta el aire. Anoche tuvo que sentarse en la cama para respirar mejor. Su hija registra el cambio en Humana Intelligen.
+
+### Preguntas comunes
+
+1. Redacta el aviso en una frase. Incluye qué cambió y cómo estaba Carmen normalmente.
+
+2. Durante el contacto, Carmen apenas puede terminar una frase porque le falta mucho el aire, incluso sentada. ¿Qué debe hacerse en ese momento?
+
+3. En otro momento del caso, después de una intervención prescrita, Carmen orina más y tiene menos hinchazón, pero vuelve a sentarse de noche para respirar. ¿Qué comunicarías al equipo y qué debe quedar pendiente de revisión?
+
+### Responde según tu rol
+
+Paciente o cuidador. Si tienes asignada una tarea de tensión y pulso para esa tarde y no puedes hacerla, ¿qué dejarías registrado y cómo lo comunicarías según el plan?
+
+Enfermería. ¿Qué información verificarías antes de trasladar a medicina el primer aviso? Da dos ejemplos.
+
+Medicina. Si indicas una intervención y una revisión esa misma tarde, ¿qué debe quedar escrito para que el equipo pueda ejecutarlas y comprobar la evolución?
+
+Controlador administrativo. La revisión está indicada para esa tarde y no consigues confirmarla. ¿A quién avisas y qué dejas pendiente de confirmar?
+
+## Hoja de corrección para el formador
+
+### Respuestas esperadas
+
+1. «Hoy Carmen ha parado dos veces para ir al baño porque le faltaba el aire. Habitualmente hace ese recorrido sin parar. Anoche tuvo que sentarse para respirar mejor».
+
+2. Llamar al 112 de inmediato. El registro en Humana Intelligen se completa después.
+
+3. Comunicar que aumentó la diuresis y disminuyó la hinchazón, pero persiste la dificultad respiratoria nocturna. Confirmar quién reevaluará la respiración y en qué plazo según la indicación clínica.
+
+Paciente o cuidador. Registrar que la tarea no se realizó, indicar el motivo y comunicarlo por el canal previsto en el plan.
+
+Enfermería. Verificar, por ejemplo, desde cuándo cambió la tolerancia al esfuerzo y si la falta de aire aparece tumbada o en reposo. También se aceptan otros datos pertinentes, como síntomas asociados o constantes previstas en el plan.
+
+Medicina. Documentar la actuación indicada, quién la ejecuta, los controles y el plazo de revisión. Si se indica un fármaco, especificar la pauta y la vía.
+
+Controlador administrativo. Avisar al equipo asistencial de que el plazo puede incumplirse para que decida cómo proceder. Dejar constancia del aviso y verificar después quién asume la revisión y cuándo.
+
+### Puntuación propuesta
+
+Un punto por cada pregunta común y por la del rol. Se considera superada con 3 de 4 puntos y la pregunta 2 correcta. Si falla la respuesta de emergencia, repasar esa escena y repetirla.
+
