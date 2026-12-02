@@ -22,9 +22,11 @@ service cloud.firestore {
     function tieneMail() { return request.auth != null && request.auth.token.email != null; }
     function miMail() { return request.auth.token.email.lower(); }
     function rutaInvitacion() { return /databases/$(database)/documents/invitaciones/$(miMail()); }
-    // Invitada con acceso: su invitación está usada por esta misma cuenta (desactivada = sin acceso).
+    // Las personas invitadas tienen que haber confirmado su mail (enlace de verificación de Firebase).
+    function mailVerificado() { return request.auth.token.email_verified == true; }
+    // Invitada con acceso: mail verificado y su invitación usada por esta misma cuenta (desactivada = sin acceso).
     function isInvitado() {
-      return tieneMail() && exists(rutaInvitacion())
+      return tieneMail() && mailVerificado() && exists(rutaInvitacion())
           && get(rutaInvitacion()).data.estado == 'usada'
           && get(rutaInvitacion()).data.usadaPor == request.auth.uid;
     }
@@ -32,12 +34,13 @@ service cloud.firestore {
     // y el usuario se crea con la escuela de la invitación y el rol "invitado". Nada más.
     function altaInvitada(uid) {
       let d = request.resource.data;
-      return tieneMail() && !isEquipo()
+      return tieneMail() && !isEquipo() && mailVerificado()
           && exists(rutaInvitacion())
           && get(rutaInvitacion()).data.estado == 'pendiente'
           && getAfter(rutaInvitacion()).data.estado == 'usada'
           && getAfter(rutaInvitacion()).data.usadaPor == uid
-          && d.keys().hasOnly(['name', 'email', 'escuela', 'escuelaPor', 'rol', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['name', 'email', 'escuela', 'escuelaPor', 'rol', 'mailVerificado', 'createdAt', 'updatedAt'])
+          && d.mailVerificado == true
           && d.email == miMail()
           && d.escuela == get(rutaInvitacion()).data.escuela
           && d.escuelaPor == 'invitacion'
@@ -63,7 +66,9 @@ service cloud.firestore {
                         && request.resource.data.get('rol', 'equipo') == 'equipo')
                     || altaInvitada(uid));
       allow update: if isAdmin()
-                    || (request.auth != null && request.auth.uid == uid && noTocaCamposDeAdmin());
+                    || (request.auth != null && request.auth.uid == uid && noTocaCamposDeAdmin()
+                        // "mailVerificado" solo lo puede marcar quien de verdad verificó su mail.
+                        && (request.resource.data.get('mailVerificado', false) == resource.data.get('mailVerificado', false) || mailVerificado()));
       allow delete: if false;
     }
 
@@ -82,7 +87,7 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isAdmin() && invitacionValida(mail) && request.resource.data.estado == 'pendiente';
       allow update: if (isAdmin() && invitacionValida(mail))
-                    || (tieneMail() && miMail() == mail
+                    || (tieneMail() && miMail() == mail && mailVerificado()
                         && resource.data.estado == 'pendiente'
                         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'usadaPor', 'usadaEl'])
                         && request.resource.data.estado == 'usada'
