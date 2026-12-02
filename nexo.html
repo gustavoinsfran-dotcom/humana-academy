@@ -239,7 +239,7 @@ try{
  firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
  try{auth.languageCode='es';}catch(e){}
  try{auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
- auth.onAuthStateChanged(function(user){curUser=user;if(user){loadProgress(user).then(function(){hideGate();home();if(location.hash==='#cert')openCert();if(!STORE.get("hn_onboarded",false))setTimeout(startNexoOnboarding,600);});}else{renderLogin();}});
+ auth.onAuthStateChanged(function(user){var u=user;/* uso interno: las personas invitadas de fuera del grupo van a la Academy */ if(u&&!/@(humanahc\.com|humanahc\.com\.ar|infinitypharma\.com\.ar)$/i.test(u.email||'')){location.replace('index.html');return;}curUser=user;if(user){loadProgress(user).then(function(){hideGate();home();if(location.hash==='#cert')openCert();if(!STORE.get("hn_onboarded",false))setTimeout(startNexoOnboarding,600);});}else{renderLogin();}});
  renderLoading();
 }catch(e){ home(); }
 if("serviceWorker" in navigator){var _rf=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_rf)return;_rf=true;location.reload();});}

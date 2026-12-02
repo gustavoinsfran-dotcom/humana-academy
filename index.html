@@ -541,7 +541,10 @@ function siguiente(){
 }
 function _sc(k){ return STORE.get(k,{})||{}; }
 function _hechos(sc,ids){ return ids.filter(n=>sc[n]!=null&&sc[n]>=60).length; }
+/* Las formaciones específicas (Nexo, Cutaquig) son de uso interno: las personas invitadas de fuera del grupo no las ven. */
+function invitado(){ return U.rol==='invitado'; }
 function formaciones(){
+  if(invitado()) return [];
   const nx=window.HA_nexo||_sc('hn_s'), cq=window.HA_cutaquig||_sc('cq_s');
   return [
     {id:'nexo', t:'Humana Nexo', k:'Programa', d:'El Programa de Asistencia al Paciente: qué es, cómo funciona y tu rol.', url:'nexo.html', tot:5, hechos:_hechos(nx,[1,2,3,4,5]), u:'lecciones'},
@@ -608,10 +611,10 @@ function home(){
     <div><h2 id="esc-t" class="vh-h2s">Seis <span class="vh-serif">escuelas</span></h2><p class="vh-sub">Compartir el itinerario no significa compartir atribuciones clínicas.</p><ul class="vh-escs hv-obs">${escs}</ul></div>
     <div><h2 class="vh-h2s">El ciclo de <span class="vh-serif">los nueve troncos</span></h2>${rueda}</div>
    </div></div></section>
-   <section class="vh-blk" aria-labelledby="esp-t"><div class="wrap">
+   ${esp?`<section class="vh-blk" aria-labelledby="esp-t"><div class="wrap">
     <div class="vh-sh"><div><span class="mh-kicker">Formaciones específicas</span><h2 id="esp-t">Programas y <span class="vh-serif">productos</span></h2></div><p>Cada una con su recorrido y su avance.</p></div>
     <div class="esp vh-esp hv-obs">${esp}</div>
-   </div></section>`;
+   </div></section>`:''}`;
   irA('');
 }
 function avisoM0(){ toast('Primero completá el Módulo 0: Doctrina Humana'); }
@@ -827,9 +830,9 @@ function guardar(id,nota,aprobado){
 function verCertificados(){
   if(!LISTO) return;
   rehacer=verCertificados; marcarVista('cert');
-  const nx=formaciones()[0], nxOk=nx.hechos>=nx.tot;
+  const nx=formaciones()[0], nxOk=nx&&nx.hechos>=nx.tot;
   const ant=_hechos(scores||{},ARCH_IDS), antOk=ant>=ARCH_IDS.length;
-  let h=`<div class="tarj"><span class="cab">${ICO('nexo','env-ico nexo')}<span><span class="mh-kicker">Programa</span><h2>Humana Nexo</h2></span></span>
+  let h=!nx?'':`<div class="tarj"><span class="cab">${ICO('nexo','env-ico nexo')}<span><span class="mh-kicker">Programa</span><h2>Humana Nexo</h2></span></span>
      <p>${nxOk?'Obtenido. Podés descargarlo cuando quieras.':`Se habilita al completar las ${nx.tot} lecciones. Llevás ${nx.hechos}.`}</p>
      <div class="acts"><a class="mh-btn ${nxOk?'pa':'sec'}" href="nexo.html#cert">${nxOk?'Ver certificado':'Ir a Nexo'}</a></div></div>`;
   if(ant>0){
@@ -837,7 +840,7 @@ function verCertificados(){
      <p>${antOk?'Obtenido. Se conserva aunque el programa esté archivado.':`Avanzaste ${ant} de ${ARCH_IDS.length} módulos. El programa está archivado: podés terminarlo desde el archivo.`}</p>
      <div class="acts"><a class="mh-btn ${antOk?'pa':'sec'}" href="archivo.html#certificado">${antOk?'Ver certificado':'Abrir el archivo'}</a></div></div>`;
   }
-  app.innerHTML=cabeza('Tus logros','Certificados','Los certificados que obtuviste y los que tenés en curso.')+`<section class="blk"><div class="wrap"><div class="cards2">${h}</div></div></section>`;
+  app.innerHTML=cabeza('Tus logros','Certificados','Los certificados que obtuviste y los que tenés en curso.')+`<section class="blk"><div class="wrap">${h?`<div class="cards2">${h}</div>`:'<div class="ac-vacio">Todavía no tenés certificados.</div>'}</div></section>`;
   irA('Certificados');
 }
 
@@ -908,6 +911,6 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-auth.js?v=24"></script>
+<script src="firebase-auth.js?v=25"></script>
 </body>
 </html>
