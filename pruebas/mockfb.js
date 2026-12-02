@@ -19,6 +19,9 @@
   function err(code){ var e=new Error('Missing or insufficient permissions.'); e.code=code||'permission-denied'; return e; }
   function esAdmin(u){ return !!(u&&ADMINS.indexOf((u.email||'').toLowerCase())>=0); }
   function esEquipo(u){ return !!(u&&/@(humanahc\.com|humanahc\.com\.ar|infinitypharma\.com\.ar)$/i.test(u.email||'')); }
+  /* Invitaciones (personas de fuera del grupo): invitaciones/{correo}. */
+  function miInv(u){ return u&&u.email?leer().db['invitaciones/'+u.email.toLowerCase()]:null; }
+  function esInvitado(u){ var i=miInv(u); return !!(i&&i.estado==='usada'&&i.usadaPor===u.uid); }
   function S(){ return {__sentinel:'ts'}; }
   function U(arr){ return {__sentinel:'union',v:arr}; }
 
@@ -56,7 +59,8 @@
     var p=path.split('/');
     if(p[0]==='users') return !!u && (u.uid===p[1]||esAdmin(u));
     if(p[0]==='modulos'&&p.length===2) return esAdmin(u) || (esEquipo(u)&&data&&data.estado==='publicado');
-    if(p[0]==='academia'&&p.length===2) return esAdmin(u) || (esEquipo(u)&&data&&(data.estado==='publicado'||data.base===true));
+    if(p[0]==='academia'&&p.length===2) return esAdmin(u) || ((esEquipo(u)||esInvitado(u))&&data&&(data.estado==='publicado'||data.base===true));
+    if(p[0]==='invitaciones') return esAdmin(u) || !!(u&&u.email&&u.email.toLowerCase()===p[1]);
     if(p.length===4) return esAdmin(u);
     return false;
   }
@@ -65,8 +69,20 @@
     if(p[0]==='users'){
       if(esAdmin(u)) return true;
       if(!u||u.uid!==p[1]) return false;
-      if(!antes) return esEquipo(u) && !despues.clinicoAprobado && despues.escuela==null && despues.rol==null;
+      if(!antes){
+        if(esEquipo(u)) return !despues.clinicoAprobado && despues.escuela==null && despues.rol==null;
+        var inv=miInv(u); /* alta invitada: escuela de la invitación, rol "invitado" y nada más (va en el mismo lote que la invitación) */
+        return !!(inv&&inv.estado==='pendiente'&&despues.escuela===inv.escuela&&despues.rol==='invitado'&&despues.email===u.email.toLowerCase()
+          &&Object.keys(despues).every(function(k){ return ['name','email','escuela','escuelaPor','rol','createdAt','updatedAt'].indexOf(k)>=0; }));
+      }
       return CAMPOS_ADMIN.every(function(k){ return JSON.stringify(antes[k])===JSON.stringify(despues[k]); });
+    }
+    if(p[0]==='invitaciones'){
+      var ESC=['medicos','enfermeria','kinesiologia','cuidadores','pacientes','coordinacion'];
+      if(esAdmin(u)) return despues.email===p[1] && !!despues.nombre && ESC.indexOf(despues.escuela)>=0 && ['pendiente','usada','desactivada'].indexOf(despues.estado)>=0 && (antes||despues.estado==='pendiente');
+      if(!u||!u.email||u.email.toLowerCase()!==p[1]||!antes||antes.estado!=='pendiente') return false;
+      var cambian=Object.keys(Object.assign({},antes,despues)).filter(function(k){ return JSON.stringify(antes[k])!==JSON.stringify(despues[k]); });
+      return cambian.every(function(k){ return ['estado','usadaPor','usadaEl'].indexOf(k)>=0; }) && despues.estado==='usada' && despues.usadaPor===u.uid && !!leer().db['users/'+u.uid];
     }
     if(p[0]==='modulos'||p[0]==='academia'){
       if(!esAdmin(u)) return false;
@@ -106,9 +122,9 @@
       // Como en Firestore: una consulta falla entera si podría devolver algo que no se puede leer.
       var u=s.user, p0=self.path.split('/')[0];
       var aseguraPublicado=self._f.some(function(f){ return f[0]==='estado'&&f[1]==='=='&&f[2]==='publicado'; });
-      if(p0==='users' && !esAdmin(u)) throw err();
+      if((p0==='users'||p0==='invitaciones') && !esAdmin(u)) throw err();
       var aseguraBase=p0==='academia'&&self._f.some(function(f){ return f[0]==='base'&&f[1]==='=='&&f[2]===true; });
-      if((p0==='modulos'||p0==='academia') && prof===2 && !esAdmin(u) && !(esEquipo(u)&&(aseguraPublicado||aseguraBase))) throw err();
+      if((p0==='modulos'||p0==='academia') && prof===2 && !esAdmin(u) && !((esEquipo(u)||(p0==='academia'&&esInvitado(u)))&&(aseguraPublicado||aseguraBase))) throw err();
       if(prof===4 && !esAdmin(u)) throw err();
       if(self._o){ var k=self._o[0], dir=self._o[1]==='desc'?-1:1; docs.sort(function(a,b){ var x=a[1][k], y=b[1][k]; x=x&&x.__ts||x; y=y&&y.__ts||y; return (x>y?1:x<y?-1:0)*dir; }); }
       if(self._l) docs=docs.slice(0,self._l);
@@ -125,7 +141,9 @@
   Batch.prototype.commit=function(){ var copia=localStorage.getItem('__mock'); return this.ops.reduce(function(p,f){ return p.then(f); },Promise.resolve()).catch(function(e){ localStorage.setItem('__mock',copia); throw e; }); };
 
   var oyentes=[];
-  function usuarioActual(){ var u=leer().user; return u?{uid:u.uid,email:u.email,displayName:u.name||null}:null; }
+  function usuarioActual(){ var u=leer().user; return u?{uid:u.uid,email:u.email,displayName:u.name||null,delete:borrarCuenta}:null; }
+  /* user.delete(): la cuenta recién creada sin invitación se descarta. */
+  function borrarCuenta(){ return tarde(function(){ var s=leer(); if(s.user){ delete (s.cuentas||{})[s.user.email]; s.user=null; guardar(s); } setTimeout(function(){ oyentes.forEach(function(f){ f(null); }); },0); }); }
   var authObj={
     languageCode:'es',
     get currentUser(){ return usuarioActual(); },
