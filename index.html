@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="visuales.css?v=2">
 <link rel="stylesheet" href="portada.css?v=2">
 <link rel="stylesheet" href="portada-vivo.css?v=1">
+<link rel="stylesheet" href="certificado.css?v=1">
 <style>
 .ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .ac-card{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--mh-surface);border:1px solid var(--mh-line);border-radius:var(--mh-r-lg);padding:22px;cursor:pointer;font:inherit;color:inherit;min-height:150px;transition:border-color .2s,box-shadow .2s}
@@ -247,31 +248,38 @@
 </div></section>
 
 <!-- 4 · Seis escuelas -->
-<section class="vh-blk vh-tinta pub-escs" id="escuelas" aria-labelledby="esc-t">
-<svg class="vh-sello" viewBox="-330 -330 660 660" aria-hidden="true" focusable="false"><circle cx="0" cy="0" r="92" style="--i:4" class="vh-r"/><circle cx="0" cy="0" r="144" style="--i:3" class="vh-r"/><circle cx="0" cy="0" r="196" style="--i:2" class="vh-r"/><circle cx="0" cy="0" r="248" style="--i:1" class="vh-r"/><circle cx="0" cy="0" r="300" style="--i:0" class="vh-r"/></svg>
+<section class="vh-blk vh-tinta pub-escs esc3s" id="escuelas" aria-labelledby="esc-t">
 <div class="wrap">
  <div class="vh-sh"><div><span class="mh-kicker">Formación por perfil</span><h2 id="esc-t">Seis <span class="vh-serif">escuelas</span></h2></div><p>Las escuelas comparten el mismo recorrido y trabajan sobre casos comunes. Cada una lo explica con su propio lenguaje.</p></div>
- <ul class="pub-escs-g hv-obs">
-  <li class="pub-esc" style="--i:0"><span class="pub-eico" data-ico="medicos" aria-hidden="true"></span><span class="pub-eje">Decisiones clínicas</span><h3>Médicos</h3>
-   <p class="pub-para"><b>Para quién</b> Médicos</p>
-   <details class="pub-unis"><summary><b>Qué aprende</b> <span>8 unidades</span></summary><ol><li>Qué es Humana y qué responsabilidad asume</li><li>La visión 360° de la persona</li><li>Primera valoración y situación basal</li><li>Estratificación y plan de seguimiento</li><li>Microcambios y decisiones clínicas</li><li>Evolución y resultado</li><li>Herramientas Humana</li><li>Aplicación por enfermedades</li></ol></details></li>
-  <li class="pub-esc" style="--i:1"><span class="pub-eico" data-ico="enfermeria" aria-hidden="true"></span><span class="pub-eje">Cuidados y seguimiento</span><h3>Enfermería</h3>
-   <p class="pub-para"><b>Para quién</b> Enfermería</p>
-   <details class="pub-unis"><summary><b>Qué aprende</b> <span>8 unidades</span></summary><ol><li>Qué es Humana y cuál es el papel de enfermería</li><li>La visión 360° desde los cuidados</li><li>Valoración enfermera y situación habitual</li><li>Plan de cuidados y visita domiciliaria</li><li>Microcambios, actuación y comunicación</li><li>Evaluación de los cuidados</li><li>Herramientas Humana</li><li>Aplicación por enfermedades</li></ol></details></li>
-  <li class="pub-esc" style="--i:2"><span class="pub-eico" data-ico="kinesiologia" aria-hidden="true"></span><span class="pub-eje">Funcionalidad</span><h3>Fisioterapia / Kinesiología</h3>
-   <p class="pub-para"><b>Para quién</b> Fisioterapia y kinesiología</p>
-   <details class="pub-unis"><summary><b>Qué aprende</b> <span>8 unidades</span></summary><ol><li data-es="Qué es Humana y cómo se integra la fisioterapia">Qué es Humana y cómo se integra la kinesiología</li><li>La visión 360° desde la movilidad</li><li>Valoración funcional en casa</li><li data-es="Plan de fisioterapia">Plan de kinesiología</li><li>Cambios durante el seguimiento</li><li>Resultados que importan en casa</li><li>Herramientas Humana</li><li>Aplicación a situaciones frecuentes</li></ol></details></li>
-  <li class="pub-esc" style="--i:3"><span class="pub-eico" data-ico="cuidadores" aria-hidden="true"></span><span class="pub-eje">Observación cotidiana</span><h3>Cuidadores</h3>
-   <p class="pub-para"><b>Para quién</b> Cuidadores</p>
-   <details class="pub-unis"><summary><b>Qué aprende</b> <span>8 unidades</span></summary><ol><li>Quiénes somos y cómo trabajamos juntos</li><li>Conocer a la persona que cuido</li><li>Cómo es un día habitual en casa</li><li>El plan de cuidados en la práctica</li><li>Darse cuenta de que algo ha cambiado</li><li>Pedir ayuda y entender qué pasa después</li><li>La app y los contactos del equipo</li><li>Cuidar en situaciones frecuentes</li></ol></details></li>
-  <li class="pub-esc" style="--i:4"><span class="pub-eico" data-ico="pacientes" aria-hidden="true"></span><span class="pub-eje">Autocuidado</span><h3>Pacientes y familiares</h3>
-   <p class="pub-para"><b>Para quién</b> Pacientes y familiares</p>
-   <details class="pub-unis"><summary><b>Qué aprende</b> <span>8 unidades</span></summary><ol><li>Bienvenida a Humana</li><li>Mi vida y lo que me importa</li><li>Conocer cómo estoy habitualmente</li><li>Mi plan en casa</li><li>Cuando algo cambia</li><li>Cómo va mi seguimiento</li><li>Mis herramientas y contactos</li><li>Entender mi enfermedad</li></ol></details></li>
-  <li class="pub-esc" style="--i:5"><span class="pub-eico" data-ico="coordinacion" aria-hidden="true"></span><span class="pub-eje">Circuitos y recursos</span><h3>Coordinación asistencial</h3>
-   <p class="pub-para"><b>Para quién</b> Coordinadores y responsables de unidades asistenciales</p>
-   <details class="pub-unis"><summary><b>Qué aprende</b> <span>9 troncos</span></summary><ol><li>Identificar necesidades asistenciales y organizativas</li><li>Recoger y verificar información</li><li>Aplicar operativamente el nivel asignado</li><li>Programar tareas, agendas y recursos</li><li>Recibir y escalar alertas</li><li>Activar circuitos y recursos</li><li>Trazabilidad de comunicaciones</li><li>Verificar ejecución y cerrar incidencias</li><li>Panel de coordinación y seguimiento</li></ol></details></li>
+ <ul class="esc3-g">
+  <li class="esc3 e-medicos" style="--i:0">
+   <div class="esc3-f"><span class="esc3-ico" data-ico="medicos" aria-hidden="true"></span><span class="esc3-eje">Decisiones clínicas</span><h3>Médicos</h3><button type="button" class="esc3-b" aria-expanded="false" aria-controls="esc3-medicos">Qué aprende <span aria-hidden="true">+</span></button></div>
+   <div class="esc3-d" id="esc3-medicos"><p class="esc3-para"><b>Para quién</b> Médicos</p><p class="esc3-k"><b>Qué aprende</b> <span>8 unidades</span></p><ol><li>Qué es Humana y qué responsabilidad asume</li><li>La visión 360° de la persona</li><li>Primera valoración y situación basal</li><li>Estratificación y plan de seguimiento</li><li>Microcambios y decisiones clínicas</li><li>Evolución y resultado</li><li>Herramientas Humana</li><li>Aplicación por enfermedades</li></ol></div>
+  </li>
+  <li class="esc3 e-enfermeria" style="--i:1">
+   <div class="esc3-f"><span class="esc3-ico" data-ico="enfermeria" aria-hidden="true"></span><span class="esc3-eje">Cuidados y seguimiento</span><h3>Enfermería</h3><button type="button" class="esc3-b" aria-expanded="false" aria-controls="esc3-enfermeria">Qué aprende <span aria-hidden="true">+</span></button></div>
+   <div class="esc3-d" id="esc3-enfermeria"><p class="esc3-para"><b>Para quién</b> Enfermería</p><p class="esc3-k"><b>Qué aprende</b> <span>8 unidades</span></p><ol><li>Qué es Humana y cuál es el papel de enfermería</li><li>La visión 360° desde los cuidados</li><li>Valoración enfermera y situación habitual</li><li>Plan de cuidados y visita domiciliaria</li><li>Microcambios, actuación y comunicación</li><li>Evaluación de los cuidados</li><li>Herramientas Humana</li><li>Aplicación por enfermedades</li></ol></div>
+  </li>
+  <li class="esc3 e-kinesiologia" style="--i:2">
+   <div class="esc3-f"><span class="esc3-ico" data-ico="kinesiologia" aria-hidden="true"></span><span class="esc3-eje">Funcionalidad</span><h3>Fisioterapia / Kinesiología</h3><button type="button" class="esc3-b" aria-expanded="false" aria-controls="esc3-kinesiologia">Qué aprende <span aria-hidden="true">+</span></button></div>
+   <div class="esc3-d" id="esc3-kinesiologia"><p class="esc3-para"><b>Para quién</b> Fisioterapia y kinesiología</p><p class="esc3-k"><b>Qué aprende</b> <span>8 unidades</span></p><ol><li data-es="Qué es Humana y cómo se integra la fisioterapia">Qué es Humana y cómo se integra la kinesiología</li><li>La visión 360° desde la movilidad</li><li>Valoración funcional en casa</li><li data-es="Plan de fisioterapia">Plan de kinesiología</li><li>Cambios durante el seguimiento</li><li>Resultados que importan en casa</li><li>Herramientas Humana</li><li>Aplicación a situaciones frecuentes</li></ol></div>
+  </li>
+  <li class="esc3 e-cuidadores" style="--i:3">
+   <div class="esc3-f"><span class="esc3-ico" data-ico="cuidadores" aria-hidden="true"></span><span class="esc3-eje">Observación cotidiana</span><h3>Cuidadores</h3><button type="button" class="esc3-b" aria-expanded="false" aria-controls="esc3-cuidadores">Qué aprende <span aria-hidden="true">+</span></button></div>
+   <div class="esc3-d" id="esc3-cuidadores"><p class="esc3-para"><b>Para quién</b> Cuidadores</p><p class="esc3-k"><b>Qué aprende</b> <span>8 unidades</span></p><ol><li>Quiénes somos y cómo trabajamos juntos</li><li>Conocer a la persona que cuido</li><li>Cómo es un día habitual en casa</li><li>El plan de cuidados en la práctica</li><li>Darse cuenta de que algo ha cambiado</li><li>Pedir ayuda y entender qué pasa después</li><li>La app y los contactos del equipo</li><li>Cuidar en situaciones frecuentes</li></ol></div>
+  </li>
+  <li class="esc3 e-pacientes" style="--i:4">
+   <div class="esc3-f"><span class="esc3-ico" data-ico="pacientes" aria-hidden="true"></span><span class="esc3-eje">Autocuidado</span><h3>Pacientes y familiares</h3><button type="button" class="esc3-b" aria-expanded="false" aria-controls="esc3-pacientes">Qué aprende <span aria-hidden="true">+</span></button></div>
+   <div class="esc3-d" id="esc3-pacientes"><p class="esc3-para"><b>Para quién</b> Pacientes y familiares</p><p class="esc3-k"><b>Qué aprende</b> <span>8 unidades</span></p><ol><li>Bienvenida a Humana</li><li>Mi vida y lo que me importa</li><li>Conocer cómo estoy habitualmente</li><li>Mi plan en casa</li><li>Cuando algo cambia</li><li>Cómo va mi seguimiento</li><li>Mis herramientas y contactos</li><li>Entender mi enfermedad</li></ol></div>
+  </li>
+  <li class="esc3 e-coordinacion" style="--i:5">
+   <div class="esc3-f"><span class="esc3-ico" data-ico="coordinacion" aria-hidden="true"></span><span class="esc3-eje">Circuitos y recursos</span><h3>Coordinación asistencial</h3><button type="button" class="esc3-b" aria-expanded="false" aria-controls="esc3-coordinacion">Qué aprende <span aria-hidden="true">+</span></button></div>
+   <div class="esc3-d" id="esc3-coordinacion"><p class="esc3-para"><b>Para quién</b> Coordinadores y responsables de unidades asistenciales</p><p class="esc3-k"><b>Qué aprende</b> <span>9 troncos</span></p><ol><li>Identificar necesidades asistenciales y organizativas</li><li>Recoger y verificar información</li><li>Aplicar operativamente el nivel asignado</li><li>Programar tareas, agendas y recursos</li><li>Recibir y escalar alertas</li><li>Activar circuitos y recursos</li><li>Trazabilidad de comunicaciones</li><li>Verificar ejecución y cerrar incidencias</li><li>Panel de coordinación y seguimiento</li></ol></div>
+  </li>
  </ul>
 </div></section>
+<!-- franja: los nueve troncos, en movimiento lento -->
+<div class="troncos-f" role="region" aria-label="Los nueve troncos comunes"><div class="troncos-in"><ul class="troncos-l"><li>Comprender</li><li>Valorar</li><li>Clasificar</li><li>Planificar</li><li>Observar</li><li>Actuar</li><li>Comunicar</li><li>Comprobar</li><li>Tecnología</li></ul><ul class="troncos-l" aria-hidden="true"><li>Comprender</li><li>Valorar</li><li>Clasificar</li><li>Planificar</li><li>Observar</li><li>Actuar</li><li>Comunicar</li><li>Comprobar</li><li>Tecnología</li></ul></div></div>
 
 <!-- 5 · Cómo se aprende: la sección queda fija y los cinco pasos cambian la demo del dispositivo (portada-vivo.js). -->
 <section class="pub-pasos2" id="como-se-aprende" aria-labelledby="pas-t"><div class="p2-pista">
@@ -380,17 +388,18 @@
 </div></section>
 
 <!-- 6b · Quién está detrás -->
-<section class="vh-blk vh-tinta pub-quien" id="quien" aria-labelledby="qui-t">
-<div class="wrap pub-quien-g">
- <div class="pub-quien-p hv-obs">
-  <figure class="persona grande"><span class="persona-marco"><picture><source type="image/webp" srcset="img/equipo/karina-200.webp 1x, img/equipo/karina-400.webp 2x"><img src="img/equipo/karina-200.jpg" srcset="img/equipo/karina-200.jpg 1x, img/equipo/karina-400.jpg 2x" width="200" height="200" alt="Dra. Karina Ojanguren, Dirección Médica de Humana" loading="lazy" decoding="async"></picture></span>
-   <figcaption><b>Dra. Karina Ojanguren</b><span>Dirección Médica · Humana Health &amp; Care</span></figcaption></figure>
- </div>
- <div class="pub-quien-tx">
+<section class="vh-blk vh-tinta pub-quien kq" id="quien" aria-labelledby="qui-t">
+<div class="wrap kq-g">
+ <figure class="kq-foto hv-obs">
+  <svg class="kq-anillos" viewBox="-330 -330 660 660" aria-hidden="true" focusable="false"><circle r="170" style="--i:0"/><circle r="205" style="--i:1"/><circle r="240" style="--i:2"/><circle r="275" style="--i:3"/><circle r="310" style="--i:4"/></svg>
+  <span class="kq-marco"><picture><source type="image/webp" srcset="img/equipo/karina-200.webp 200w, img/equipo/karina-400.webp 400w" sizes="(max-width: 860px) 240px, 320px"><img src="img/equipo/karina-400.jpg" srcset="img/equipo/karina-200.jpg 200w, img/equipo/karina-400.jpg 400w" sizes="(max-width: 860px) 240px, 320px" width="320" height="320" alt="Dra. Karina Ojanguren, Dirección Médica de Humana" loading="lazy" decoding="async"></picture></span>
+ </figure>
+ <div class="kq-tx">
   <span class="mh-kicker">Quién está detrás</span>
-  <h2 id="qui-t" class="pub-h2">Una práctica clínica <span class="vh-serif">escrita como método</span></h2>
-  <p class="pub-p pub-quien-f">Humana existe desde 2011. Nace de la práctica domiciliaria que la Dra. Karina Ojanguren inició en 2010.</p>
-  <figure class="pub-pc pub-quien-c hv-obs"><blockquote><span class="vh-cita-k">Pregunta central</span> <span class="vh-serif">¿Quién dirige el cuidado de esta persona entre una visita y la siguiente?</span></blockquote><figcaption>Doctrina Humana</figcaption></figure>
+  <h2 id="qui-t" class="kq-nom">Dra. Karina <em>Ojanguren</em></h2>
+  <p class="kq-rol">Dirección Médica · Humana Health &amp; Care</p>
+  <p class="kq-f pub-quien-f">Humana existe desde 2011. Nace de la práctica domiciliaria que la Dra. Karina Ojanguren inició en 2010.</p>
+  <figure class="kq-cita hv-obs"><blockquote><span class="vh-cita-k">Pregunta central</span> <span class="vh-serif">¿Quién dirige el cuidado de esta persona entre una visita y la siguiente?</span></blockquote><figcaption>Doctrina Humana</figcaption></figure>
  </div>
 </div></section>
 
@@ -419,24 +428,24 @@
 </div></section>
 
 <!-- 8 · Certificado -->
-<section class="vh-blk pub-cert" id="certificado" aria-labelledby="cer-t"><div class="wrap pub-2c">
+<section class="vh-blk pub-cert cert3" id="certificado" aria-labelledby="cer-t"><div class="wrap pub-2c">
  <div>
   <span class="mh-kicker">Certificado</span>
   <h2 id="cer-t" class="pub-h2">Tu recorrido, <span class="vh-serif">certificado</span></h2>
   <p class="pub-p">Con el nombre de cada persona, los módulos del recorrido y la fecha. Se imprime o se guarda en PDF.</p>
  </div>
- <figure class="cert-prev hv-obs" aria-label="Vista previa del certificado">
+ <figure class="cert3-esc hv-obs" aria-label="Vista previa del certificado de Humana Academy">
   <span class="cert-tag">Vista previa</span>
-  <div class="cert-c"><div class="cert-in">
-   <svg class="cert-sello" viewBox="-330 -330 660 660" aria-hidden="true" focusable="false"><circle r="144"/><circle r="196"/><circle r="248"/><circle r="300"/></svg>
-   <span class="cert-l">Certificado de finalización</span>
-   <p class="cert-h"><b>Humana</b> Academy</p>
-   <p class="cert-s">Se otorga el presente certificado a</p>
-   <p class="cert-n">Nombre y Apellido</p>
-   <p class="cert-m">Doctrina Humana · Tronco metodológico común · Formación por perfil · Patologías · Herramientas tecnológicas · Aplicación práctica y evaluación</p>
-   <p class="cert-m">Humana Health &amp; Care · Fecha de emisión</p>
-   <span class="mh-logo cert-logo" aria-hidden="true"><i>m</i>étodo<b>Humana</b></span>
-  </div></div>
+  <div class="hcert">
+   <svg class="hcert-sello" viewBox="-330 -330 660 660" aria-hidden="true" focusable="false"><circle r="92" style="--i:0"/><circle r="144" style="--i:1"/><circle r="196" style="--i:2"/><circle r="248" style="--i:3"/><circle r="300" style="--i:4"/></svg>
+   <div class="hcert-cab"><span class="hcert-k">Certificado</span><span class="mh-logo" aria-hidden="true"><i>m</i>étodo<b>Humana</b></span></div>
+   <p class="hcert-h"><b>Humana</b> Academy</p>
+   <p class="hcert-s">Se otorga a</p>
+   <p class="hcert-n"><span>Nombre y Apellido</span></p>
+   <p class="hcert-s">por completar</p>
+   <ol class="hcert-mods"><li><span>0</span>Doctrina Humana</li><li><span>1</span>Tronco metodológico común</li><li><span>2</span>Formación por perfil</li><li><span>3</span>Patologías</li><li><span>4</span>Herramientas tecnológicas</li><li><span>5</span>Aplicación práctica y evaluación</li></ol>
+   <div class="hcert-pie"><span><b>Fecha de emisión</b>Día de mes de año</span><span><b>Contenido validado</b>Dirección Médica · Humana Health &amp; Care</span></div>
+  </div>
  </figure>
 </div></section>
 
@@ -857,7 +866,11 @@ function verCertificados(){
   rehacer=verCertificados; marcarVista('cert');
   const nx=formaciones()[0], nxOk=nx.hechos>=nx.tot;
   const ant=_hechos(scores||{},ARCH_IDS), antOk=ant>=ARCH_IDS.length;
-  let h=`<div class="tarj"><span class="cab">${ICO('nexo','env-ico nexo')}<span><span class="mh-kicker">Programa</span><h2>Humana Nexo</h2></span></span>
+  const hm=modsCert(), acOk=hm.length>0;
+  let h=`<div class="tarj"><span class="cab">${ICO('academy','env-ico academy')}<span><span class="mh-kicker">Formación</span><h2>Humana Academy</h2></span></span>
+     <p>${acOk?`Tu certificado lleva ${hm.length===1?'el módulo que completaste':'los '+hm.length+' módulos que completaste'}. Se actualiza a medida que avanzás.`:'Se habilita al completar el Módulo 0, Doctrina Humana.'}</p>
+     <div class="acts"><button class="mh-btn ${acOk?'pa':'sec'}" id="cert-academia" onclick="${acOk?'verCertAcademia()':'home()'}">${acOk?'Ver certificado':'Ir al inicio'}</button></div></div>`;
+  h+=`<div class="tarj"><span class="cab">${ICO('nexo','env-ico nexo')}<span><span class="mh-kicker">Programa</span><h2>Humana Nexo</h2></span></span>
      <p>${nxOk?'Obtenido. Podés descargarlo cuando quieras.':`Se habilita al completar las ${nx.tot} lecciones. Llevás ${nx.hechos}.`}</p>
      <div class="acts"><a class="mh-btn ${nxOk?'pa':'sec'}" href="nexo.html#cert">${nxOk?'Ver certificado':'Ir a Nexo'}</a></div></div>`;
   if(ant>0){
@@ -889,6 +902,29 @@ function verAdministracion(){
   irA('Administración');
 }
 function fijarVista(alumna){ VISTA_ALUMNA=!!alumna; renderUserbox(); verAdministracion(); toast(alumna?'Viendo como alumna':'Viendo borradores'); const b=document.getElementById(alumna?'adm-alumna':'adm-borradores'); if(b) b.focus(); }
+
+/* ---------- Certificado de Humana Academy: los módulos completados, con el nombre y la fecha ---------- */
+function modsCert(){ return A.MODULOS.filter(m=>m.n===0?m0ok():avance(m.n).fin); }
+function fechaHoy(){ try{ return new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } }
+function verCertAcademia(){
+  if(!LISTO) return;
+  const ms=modsCert(); if(!ms.length){ verCertificados(); return; }
+  rehacer=verCertAcademia; marcarVista('cert');
+  const nombre=U.name||(curUser&&curUser.displayName)||'';
+  const cert=`<div class="hcert" id="hcert">
+    <svg class="hcert-sello" viewBox="-330 -330 660 660" aria-hidden="true" focusable="false"><circle r="92"/><circle r="144"/><circle r="196"/><circle r="248"/><circle r="300"/></svg>
+    <div class="hcert-cab"><span class="hcert-k">Certificado</span><span class="mh-logo" aria-hidden="true"><i>m</i>étodo<b>Humana</b></span></div>
+    <p class="hcert-h"><b>Humana</b> Academy</p>
+    <p class="hcert-s">Se otorga a</p>
+    <p class="hcert-n"><span>${esc(nombre)}</span></p>
+    <p class="hcert-s">por completar</p>
+    <ol class="hcert-mods">${ms.map(m=>`<li><span>${m.n}</span>${esc(m.t)}</li>`).join('')}</ol>
+    <div class="hcert-pie"><span><b>Fecha de emisión</b>${esc(fechaHoy())}</span><span><b>Contenido validado</b>Dirección Médica · Humana Health &amp; Care</span></div>
+  </div>`;
+  app.innerHTML=cabeza('Tus logros','Tu certificado','Humana Academy · los módulos que completaste.','verCertificados()')
+    +`<section class="blk"><div class="wrap hcert-vista"><div class="hcert-acts"><button class="mh-btn pa" onclick="window.print()">Imprimir o guardar en PDF</button></div>${cert}</div></section>`;
+  irA('Tu certificado');
+}
 
 /* ---------- rutas por enlace (#certificados, #administracion, #escuela) ---------- */
 let _hash=location.hash.replace('#','');

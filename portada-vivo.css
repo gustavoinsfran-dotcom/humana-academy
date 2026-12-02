@@ -129,8 +129,9 @@
 .p2-lista{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .p2-lista::before,.p2-lista::after{content:'';position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:#E4C9D6}
 .p2-lista::after{background:#D43380;transform-origin:top;transform:scaleY(var(--p2,0))}
-.p2-lista li{position:relative;opacity:.5;transition:opacity .4s ease}
-.p2-lista li.on{opacity:1}
+.p2-lista li{position:relative}
+.p2-lista li:not(.on) .p2-t,.p2-lista li:not(.on) p{color:#686070}
+.p2-lista li:not(.on) .p2-t{font-weight:400}
 .p2-b{display:flex;align-items:center;gap:16px;width:100%;min-height:48px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:#170F1E}
 .p2-n{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;flex-shrink:0;border:1.5px solid #D43380;background:#F8ECF2;font:500 italic 22px/1 var(--mh-serif);color:#9A2F63;transition:transform .4s var(--mh-ease)}
 .p2-lista li.on .p2-n{background:#D43380;color:#fff;transform:scale(1.08)}
@@ -250,4 +251,118 @@
   .app-cam .vh-anillo .h i{transition:none!important}
   .disp-flota{animation:none}
   .app-cursor{display:none}
+}
+
+/* el mouse encima pausa la demo; un clic o un toque la adelanta */
+.tocable .pant{cursor:pointer}
+
+/* ---------- bloques de color: tinta, blanco y tinte magenta, alternados ---------- */
+.pub #que-es,.pub #evaluacion,.pub #validado{background:#fff}
+.pub #como-funciona,.pub #certificado{background:#F8ECF2}
+.pub .pub-como .vh-hito{background:#F8ECF2}
+/* al entrar en una sección, su color aparece desde el de la anterior (un velo que se desvanece) */
+.pub .blq{position:relative}
+.pub .blq>:not(.vh-sello):not(svg){position:relative;z-index:1}
+.pub .blq::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--prev,transparent);opacity:0;transition:opacity 1s var(--mh-ease)}
+.pub .blq.pre::after{opacity:1;transition:none}
+
+/* ---------- botones con micro-movimiento ---------- */
+.pub .mh-btn{transition:background .2s var(--mh-ease),color .2s,border-color .2s,transform .25s var(--mh-ease),box-shadow .25s var(--mh-ease)}
+.pub .mh-btn:hover{transform:translateY(-2px)}
+.pub .mh-btn.pri:hover{box-shadow:0 12px 24px -12px rgba(212,51,128,.8)}
+.pub .mh-btn:active{transform:translateY(0) scale(.97)}
+
+/* ---------- cursor que reacciona en lo que se puede tocar (solo con mouse) ---------- */
+.ha-cursor{position:fixed;left:0;top:0;z-index:9999;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid #D43380;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0) scale(.35);transition:opacity .25s ease;will-change:transform}
+.ha-cursor.vivo{opacity:.9}
+.ha-cursor.sobre{opacity:.55}
+html:not(.ha-publica) .ha-cursor{display:none}
+
+/* ---------- cómo funciona: los números de módulo se dibujan ---------- */
+.pub .pub-como .vh-paso .num{position:relative;font-size:clamp(52px,5vw,68px);color:#D43380;transform:translateY(22px);transition:opacity .9s var(--mh-ease) .15s,transform 1s var(--mh-ease) .1s}
+.pub .pub-como .vh-paso .num::after{content:'';position:absolute;left:10%;right:10%;bottom:-10px;height:2px;background:#D43380;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--mh-ease) .5s}
+.pub .pub-como .vh-paso.on .num{transform:none}
+.pub .pub-como .vh-paso.on .num::after{transform:none}
+
+/* ---------- seis escuelas: color por escuela, el detalle se revela ---------- */
+.pub .esc3s .vh-sh p{color:#CACACA}.pub .esc3s .vh-sh h2{color:#fff}
+.esc3-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.esc3{--bg:#fff;--fg:#170F1E;--sub:#686070;--ic:#D43380;--icf:#fff;position:relative;overflow:hidden;min-height:330px;border-radius:24px;background:var(--bg);color:var(--fg);opacity:0;transform:translateY(24px);transition:opacity .7s var(--mh-ease),transform .8s var(--mh-ease);transition-delay:calc(var(--i) * .08s)}
+.esc3s.visto .esc3{opacity:1;transform:none}
+.e-medicos{--bg:#28449B;--fg:#fff;--sub:#E4DDE8;--ic:#fff;--icf:#28449B}
+.e-enfermeria{--bg:#9A2F63;--fg:#fff;--sub:#F8ECF2;--ic:#fff;--icf:#9A2F63}
+.e-kinesiologia{--bg:#fff}
+.e-cuidadores{--bg:#CACACA;--sub:#433B48;--ic:#170F1E;--icf:#fff}
+.e-pacientes{--bg:#F2DCE7;--sub:#5A3A4B;--ic:#9A2F63}
+.e-coordinacion{--bg:#170F1E;--fg:#fff;--sub:#CACACA;--ic:#D43380;box-shadow:inset 0 0 0 1.5px #D43380}
+.esc3-f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:26px;transition:transform .6s var(--mh-ease),opacity .4s ease}
+.esc3-ico{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--ic);color:var(--icf);margin-bottom:auto;transition:transform .5s var(--mh-ease)}
+.esc3-ico svg{width:38px;height:38px}
+.esc3-eje{margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.pub .esc3 h3{margin:6px 0 16px;font-size:26px;font-weight:400;letter-spacing:-.03em;line-height:1.1;color:var(--fg)}
+.esc3-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:var(--fg);font:700 14px/1 var(--mh-sans);cursor:pointer;transition:transform .25s var(--mh-ease)}
+.esc3-b span{font-size:18px;line-height:1;transition:transform .3s var(--mh-ease)}
+.esc3-b:hover{transform:translateY(-2px)}
+.esc3-d{position:absolute;inset:0;overflow:auto;padding:24px 26px;background:var(--bg);color:var(--fg);opacity:0;transform:translateY(16%);transition:opacity .4s ease,transform .6s var(--mh-ease);visibility:hidden}
+.esc3-para{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:var(--fg)}
+.esc3-para b,.esc3-k b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.esc3-k{margin:0 0 6px}.esc3-k span{font-size:13px;color:var(--sub)}
+.esc3-d ol{margin:0;padding:0 0 0 20px;font-size:13.5px;line-height:1.45}
+.esc3-d li{margin:0 0 3px}
+.esc3-d li::marker{color:var(--sub);font-family:var(--mh-serif);font-style:italic}
+.pub .esc3 p{color:var(--fg)}
+@media (hover:hover){.esc3:hover .esc3-f{opacity:0;transform:translateY(-12%)}.esc3:hover .esc3-d{opacity:1;transform:none;visibility:visible}.esc3:hover .esc3-ico{transform:scale(1.08)}}
+.esc3.abierta .esc3-f{opacity:0;transform:translateY(-12%);visibility:hidden}
+.esc3.abierta .esc3-d{opacity:1;transform:none;visibility:visible}
+.esc3-d .esc3-cerrar{margin-top:12px}
+.esc3:focus-within{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:960px){.esc3-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* celular: carrusel con desplazamiento horizontal dentro de la sección */
+@media(max-width:620px){
+  .esc3-g{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none}
+  .esc3-g::-webkit-scrollbar{display:none}
+  .esc3{flex:0 0 82%;scroll-snap-align:start;min-height:360px}
+}
+
+/* ---------- franja de los nueve troncos ---------- */
+.troncos-f{overflow:hidden;background:#D43380;padding:22px 0}
+.troncos-in{display:flex;width:max-content;animation:troncos 48s linear infinite}
+.troncos-l{display:flex;list-style:none;margin:0;padding:0}
+.troncos-l li{display:flex;align-items:center;gap:28px;padding-right:28px;font:500 italic clamp(30px,4vw,48px)/1.1 var(--mh-serif);color:#fff;white-space:nowrap}
+.troncos-l li::after{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #fff;opacity:.7}
+.troncos-f:hover .troncos-in{animation-play-state:paused}
+@keyframes troncos{to{transform:translateX(-50%)}}
+
+/* ---------- Karina, la cara de la Academy ---------- */
+.pub .kq{padding:104px 0}
+.kq-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.kq-foto{position:relative;margin:0;display:grid;place-items:center;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.pub .kq-foto.hv-obs.hv-obs.hv-obs{opacity:1;transform:none}
+.kq-anillos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kq-anillos circle{fill:none;stroke:#fff;stroke-opacity:.22;stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(.7);opacity:0;transition:transform 1.6s var(--mh-ease),opacity 1.2s ease;transition-delay:calc(var(--i) * .14s)}
+.kq-anillos circle:first-child{stroke:#D43380;stroke-opacity:.9;stroke-width:2}
+.kq-foto.on .kq-anillos circle{transform:none;opacity:1;animation:kq-resp 7s ease-in-out infinite;animation-delay:calc(1.8s + var(--i) * .5s)}
+@keyframes kq-resp{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.kq-marco{position:relative;display:block;width:57%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#170F1E;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transform:scale(.86);opacity:0;transition:transform 1.3s var(--mh-ease) .2s,opacity 1s ease .2s}
+.kq-foto.on .kq-marco{transform:none;opacity:1}
+.kq-marco img{display:block;width:100%;height:100%;object-fit:cover}
+.kq-tx .mh-kicker{color:#F2C4DA}
+.pub .kq-nom{margin:12px 0 8px;font-size:clamp(44px,6vw,84px);font-weight:400;line-height:.98;letter-spacing:-.045em;color:#fff}
+.kq-nom em{display:block;font-family:var(--mh-serif);font-style:italic;font-weight:500;letter-spacing:-.03em;color:#D43380}
+.pub .kq-rol{margin:0 0 26px;font-size:16px;font-weight:700;letter-spacing:.02em;color:#F2C4DA}
+.pub .kq-f{margin:0 0 30px;max-width:44ch;font-size:clamp(19px,1.8vw,23px);line-height:1.45;color:#fff}
+.kq-cita{margin:0;padding-left:20px;border-left:2px solid #D43380;max-width:46ch}
+.kq-cita blockquote{margin:0;font-size:clamp(20px,2vw,26px);line-height:1.25;color:#fff}
+.kq-cita .vh-cita-k{display:block;font-family:var(--mh-sans);font-size:14px;font-weight:700;margin-bottom:8px;color:#F2C4DA}
+.kq-cita .vh-serif{color:#fff}
+.kq-cita figcaption{margin-top:10px;font-size:13.5px;color:#CACACA}
+@media(max-width:860px){.pub .kq{padding:64px 0}.kq-g{grid-template-columns:1fr;gap:28px}.kq-foto{max-width:380px}}
+
+@media (prefers-reduced-motion: reduce){
+  .troncos-in{animation:none}
+  .troncos-f{overflow-x:auto}
+  .kq-anillos circle,.kq-marco,.esc3,.esc3-f,.esc3-d,.pub .pub-como .vh-paso .num,.pub .pub-como .vh-paso .num::after{transition:none!important;animation:none!important}
+  .kq-anillos circle,.kq-marco{transform:none!important;opacity:1!important}
+  .esc3{opacity:1;transform:none}
+  .ha-cursor{display:none}
 }

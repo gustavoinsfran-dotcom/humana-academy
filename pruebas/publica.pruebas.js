@@ -16,16 +16,18 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       esperar(await page.evaluate(() => document.documentElement.classList.contains('ha-publica')), 'No queda en modo portada');
       esperar(!(await visible(page, '#app')), 'La Academy se ve sin sesión');
       esperar(!(await page.$('#fbgate.on')), 'Se abre el acceso sin pedirlo');
-      esperar(/Humana\s*Academy/.test(await page.textContent('#pub-h1')), 'Falta el título');
+      esperar(/Una misma\s*doctrina\.\s*Nueve troncos comunes y seis escuelas\./.test(await page.textContent('#pub-h1')), 'El título no es el principio rector');
+      esperar(/Humana Academy/.test(await page.textContent('.pub-hero .mh-kicker')), 'Falta Humana Academy arriba del título');
+      esperar(JSON.stringify(await page.$$eval('.pub-cifras .cnt', b => b.map(x => x.getAttribute('data-n')))) === '["6","9","40"]', 'Las cifras no son 6, 9 y 40');
       for (const id of SECCIONES) esperar(!!(await page.$('#publica #' + id)), 'Falta la sección ' + id);
-      esperar(/¿Quién dirige el cuidado de esta persona entre una visita y la siguiente\?/.test(await page.textContent('.pub-hero')), 'Falta la pregunta central en el hero');
+      esperar(/¿Quién dirige el cuidado de esta persona entre una visita y la siguiente\?/.test(await page.textContent('#quien')), 'Falta la pregunta central');
       const acc = await page.$$eval('.pub-acc a', as => as.map(a => [a.textContent.trim(), a.getAttribute('href')]));
       esperar(JSON.stringify(acc.map(a => a[0])) === JSON.stringify(['Ingresar', 'Hablemos']), 'Arriba a la derecha: ' + acc.map(a => a[0]).join(', '));
       esperar(acc[1][1] === MAIL, 'Hablemos no abre el correo con el asunto: ' + acc[1][1]);
       esperar(await page.getAttribute('#instituciones a.mh-btn', 'href') === MAIL, 'El botón de instituciones no abre el correo');
       esperar(!(await page.$('#publica form, #publica input')), 'La portada no lleva formularios');
-      esperar((await page.$$('#escuelas .pub-esc')).length === 6, 'No son seis escuelas');
-      esperar((await page.$$('#escuelas .pub-eico svg')).length === 6, 'Faltan los íconos de las escuelas');
+      esperar((await page.$$('#escuelas .esc3')).length === 6, 'No son seis escuelas');
+      esperar((await page.$$('#escuelas .esc3-ico svg')).length === 6, 'Faltan los íconos de las escuelas');
       const txt = await page.textContent('#publica');
       esperar(!/\d+\s*(alumn|estudiant|egresad)|testimonio|\$\s?\d|precio/i.test(txt), 'Hay cifras de alumnos, testimonios o precios');
       esperar(/107 \(SAME\) o 911/.test(txt) && /¿Querés/.test(txt), 'Sin la versión Argentina por defecto');
@@ -144,7 +146,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await listo(page, '#publica #pub-h1');
     let t = await page.textContent('#publica');
     esperar(/¿Quieres formar/.test(t) && /llamar al 112/.test(t), 'España no ve su versión');
-    esperar(/Fisioterapia/.test(await page.textContent('#pt-kinesiologia')), 'La pestaña no dice Fisioterapia');
+    esperar(/Fisioterapia/.test(await page.textContent('.ap2-escs')), 'La demo no dice Fisioterapia');
     await page.click('#pub-pais');
     t = await page.textContent('#publica');
     esperar(/¿Querés formar/.test(t) && /107 \(SAME\)/.test(t), 'El botón no pasa a la versión Argentina');
@@ -152,32 +154,170 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await ctx.close();
   });
 
-  await prueba('portada pública: demos de tarjetas, perfiles y una pregunta por vez', async () => {
+  await prueba('portada pública: hero vivo (recorrido, anillos y pregunta), pausa y avance', async () => {
+    const { ctx, page } = await abrir(null, 'index.html');
+    await listo(page, '#publica #pub-h1');
+    await page.waitForTimeout(400);
+    esperar(await page.$eval('.hero-disp .esc-ini', e => e.classList.contains('vis')), 'El hero no arranca en el recorrido');
+    const k = await page.$eval('.hero-disp .disp', d => parseFloat(getComputedStyle(d).getPropertyValue('--k')));
+    esperar(k > .5 && k <= 1.2, 'El dispositivo no se escala: ' + k);
+    /* el mouse encima pausa */
+    await page.hover('.hero-disp .pant');
+    const a = await page.$eval('.hero-disp .pant', p => p.innerHTML);
+    await page.waitForTimeout(2600);
+    esperar(a === await page.$eval('.hero-disp .pant', p => p.innerHTML), 'Con el mouse encima la demo no se pausa');
+    /* cada clic adelanta un paso: recorrido, anillos y la pregunta que responde "Correcto" */
+    for (let i = 0; i < 8 && !(await page.$('.hero-disp .esc-qz.s3')); i++) { await page.click('.hero-disp .pant'); await page.waitForTimeout(120); }
+    esperar(await page.$$eval('.hero-disp .app-cam li.ll', l => l.length) >= 3, 'Los anillos del recorrido no se llenan');
+    esperar(await page.$('.hero-disp .esc-qz.vis.s3'), 'La pregunta no responde');
+    esperar(/Correcto\./.test(await page.textContent('.hero-disp .app-fb')), 'Falta "Correcto"');
+    esperar(await page.$$eval('.hero-disp .app-ops li', l => l.map(x => x.textContent.trim()).join('|')) === 'El equipo clínico|El paciente|El cuidador', 'Las opciones no son las de la Doctrina');
+    await sinErrores(page);
+    await ctx.close();
+  });
+
+  for (const pantalla of ['escritorio', 'celular']) {
+    await prueba(`portada pública: "Cómo se aprende" queda fija y cada paso cambia la demo (${pantalla})`, async () => {
+      const { ctx, page } = await abrir(null, 'index.html', pantalla);
+      await listo(page, '#publica #pub-h1');
+      const g = await page.evaluate(() => {
+        const pi = document.querySelector('.p2-pista'), f = document.querySelector('.p2-fijo');
+        return { top: pi.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(f).top), rango: pi.offsetHeight - f.offsetHeight, fijo: parseFloat(getComputedStyle(f).top) };
+      });
+      const esperado = ['esc-fc', 'esc-tl', 'esc-ap', 'esc-reg', 'esc-cb'];
+      for (let i = 0; i < 5; i++) {
+        await page.evaluate(y => scrollTo(0, y), Math.round(g.top + g.rango * (i + .5) / 5));
+        await page.waitForTimeout(450);
+        const st = await page.evaluate(() => ({
+          on: [...document.querySelectorAll('.p2-lista > li')].findIndex(l => l.classList.contains('on')),
+          cur: [...document.querySelectorAll('.p2-b')].findIndex(b => b.getAttribute('aria-current') === 'step'),
+          vis: [...document.querySelectorAll('.p2-disp .esc.vis')].map(e => e.className.split(' ')[1]),
+          top: Math.round(document.querySelector('.p2-fijo').getBoundingClientRect().top)
+        }));
+        esperar(st.on === i && st.cur === i, `Paso ${i + 1}: queda marcado el ${st.on + 1}`);
+        esperar(st.vis.length === 1 && st.vis[0] === esperado[i], `Paso ${i + 1}: la demo es ${st.vis.join(',')}`);
+        esperar(Math.abs(st.top - g.fijo) <= 1, `Paso ${i + 1}: la sección no queda fija (top ${st.top})`);
+        if (i === 0) await foto(page, 'publica-pasos-' + pantalla);
+      }
+      /* la demo de Comprobar termina en el certificado nuevo */
+      for (let i = 0; i < 6 && !(await page.$('.p2-disp .esc-cb.s4')); i++) { await page.click('.p2-disp .pant'); await page.waitForTimeout(120); }
+      esperar(await page.$('.p2-disp .esc-cb.s4'), 'Comprobar no llega al certificado');
+      /* los botones de los pasos llevan al paso */
+      await page.click('.p2-b[data-p="2"]');
+      await page.waitForTimeout(1400);
+      esperar(await page.$eval('#paso-aplicar', l => l.classList.contains('on')), 'El botón de Aplicar no lleva a Aplicar');
+      esperar(/Antonio explica qué ha cambiado/.test(await page.textContent('.ap2-pans')), 'Falta el ejercicio de Pacientes');
+      await sinDesborde(page);
+      await axe(page, 'cómo se aprende ' + pantalla);
+      await sinErrores(page);
+      await ctx.close();
+    });
+  }
+
+  await prueba('portada pública: seis escuelas con color, el detalle se revela y se cierra', async () => {
+    const { ctx, page } = await abrir(null, 'index.html');
+    await listo(page, '#publica #pub-h1');
+    await page.$eval('#escuelas', el => el.scrollIntoView());
+    await page.waitForTimeout(900);
+    esperar(await page.$eval('#escuelas', s => s.classList.contains('visto')), 'Las escuelas no entran al verse');
+    const fondos = await page.$$eval('.esc3', l => l.map(x => getComputedStyle(x).backgroundColor));
+    esperar(new Set(fondos).size === 6, 'Las escuelas no tienen un color cada una');
+    await page.hover('.e-enfermeria');
+    await page.waitForTimeout(700);
+    esperar(await page.$eval('.e-enfermeria .esc3-d', d => getComputedStyle(d).opacity === '1'), 'Con el mouse encima no se ve "Qué aprende"');
+    await page.mouse.move(5, 5);
+    await page.focus('.e-medicos .esc3-b');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(700);
+    esperar(await page.getAttribute('.e-medicos .esc3-b', 'aria-expanded') === 'true', 'El botón no se marca abierto');
+    esperar(await page.evaluate(() => document.activeElement.classList.contains('esc3-cerrar')), 'El foco no pasa a Volver');
+    esperar(/Para quién/.test(await page.textContent('.e-medicos .esc3-d')) && /Qué es Humana/.test(await page.textContent('.e-medicos .esc3-d')), 'Falta Para quién o Qué aprende');
+    await page.keyboard.press('Escape');
+    esperar(await page.getAttribute('.e-medicos .esc3-b', 'aria-expanded') === 'false', 'Escape no cierra');
+    esperar(await page.evaluate(() => document.activeElement.classList.contains('esc3-b')), 'El foco no vuelve al botón');
+    /* franja de los nueve troncos */
+    const tr = await page.$$eval('.troncos-l:first-child li', l => l.map(x => x.textContent).join(' · '));
+    esperar(tr === 'Comprender · Valorar · Clasificar · Planificar · Observar · Actuar · Comunicar · Comprobar · Tecnología', 'Franja: ' + tr);
+    esperar(await page.getAttribute('.troncos-l:nth-child(2)', 'aria-hidden') === 'true', 'La copia de la franja no está oculta para lectores');
+    await ctx.close();
+  });
+
+  await prueba('portada pública: en el celular las escuelas son un carrusel, sin desborde', async () => {
     const { ctx, page } = await abrir(null, 'index.html', 'celular');
     await listo(page, '#publica #pub-h1');
-    await page.click('#fc-voltear');
-    esperar(await page.getAttribute('#fc-voltear', 'aria-pressed') === 'true', 'La tarjeta no se da vuelta');
-    esperar(await page.getAttribute('.fc-dorso', 'aria-hidden') === 'false', 'El dorso queda oculto para lectores');
-    await page.click('#fc-sig');
-    await page.waitForTimeout(400);
-    esperar(/Situación basal/.test(await page.textContent('#fc-t')), 'No pasa al siguiente concepto');
-    esperar(await page.getAttribute('#fc-voltear', 'aria-pressed') === 'false', 'El concepto nuevo no empieza de frente');
-    await page.click('#pt-cuidadores');
-    esperar(await visible(page, '#pp-cuidadores') && !(await visible(page, '#pp-medicos')), 'Las pestañas no cambian');
-    await page.focus('#pt-cuidadores'); await page.keyboard.press('ArrowRight');
-    esperar(await page.evaluate(() => document.activeElement.id) === 'pt-pacientes', 'Las flechas no recorren las pestañas');
-    esperar(!(await visible(page, '#qz-sig')), 'Siguiente se ve antes de responder');
-    esperar(await page.$$eval('#qz-ops .qz-op', b => b.map(x => x.textContent).join('|')) === 'El equipo clínico|El paciente|El cuidador', 'El quiz no trae las tres opciones de la Doctrina');
-    await page.click('#qz-ops .qz-op >> nth=1');
-    esperar(/No es así/.test(await page.textContent('#qz-fb')), 'No corrige la respuesta incorrecta');
-    await page.click('#qz-sig'); await page.waitForTimeout(350);
-    esperar(!(await visible(page, '#qz-sig')), 'Volver a empezar no reinicia');
-    await page.click('#qz-ops .qz-op >> nth=0');
-    esperar(/Correcto/.test(await page.textContent('#qz-fb')), 'No marca correcta la del equipo clínico');
+    await page.$eval('#escuelas', el => el.scrollIntoView());
+    await page.waitForTimeout(800);
+    esperar(await page.$eval('.esc3-g', g => g.scrollWidth > g.clientWidth + 100 && getComputedStyle(g).overflowX === 'auto'), 'Las escuelas no se deslizan');
+    await page.click('.e-cuidadores .esc3-b').catch(async () => { await page.$eval('.e-cuidadores', c => c.scrollIntoView({ inline: 'start', block: 'nearest' })); await page.click('.e-cuidadores .esc3-b'); });
+    await page.waitForTimeout(700);
+    esperar(await page.$eval('.e-cuidadores', c => c.classList.contains('abierta')), 'Tocar "Qué aprende" no abre el detalle');
+    await sinDesborde(page);
+    await ctx.close();
+  });
+
+  await prueba('portada pública: bloques de color, botones, cursor y números de módulo', async () => {
+    const { ctx, page } = await abrir(null, 'index.html');
+    await listo(page, '#publica #pub-h1');
+    await page.waitForTimeout(300);
+    const bg = id => page.$eval('#' + id, s => getComputedStyle(s).backgroundColor);
+    esperar(await bg('que-es') === 'rgb(255, 255, 255)' && await bg('como-funciona') === 'rgb(248, 236, 242)' && await bg('escuelas') === 'rgb(23, 15, 30)', 'Los bloques no alternan blanco, tinte y tinta');
+    esperar(await page.$eval('#evaluacion', s => s.classList.contains('blq') && s.classList.contains('pre')), 'La sección de abajo no espera su transición de color');
+    await page.$eval('#evaluacion', el => el.scrollIntoView());
+    await page.waitForTimeout(1300);
+    esperar(!(await page.$eval('#evaluacion', s => s.classList.contains('pre'))), 'Al llegar, el color no pasa al de la sección');
+    esperar(await page.$eval('#evaluacion', v => getComputedStyle(v, '::after').opacity === '0'), 'El velo de color no se va');
+    /* números de módulo */
+    await page.$eval('#como-funciona', el => el.scrollIntoView());
+    await page.waitForTimeout(1600);
+    esperar(await page.$eval('#como-funciona .vh-paso .num', n => getComputedStyle(n, '::after').transform !== 'matrix(0, 0, 0, 1, 0, 0)'), 'El trazo del número no se dibuja');
+    /* cursor con mouse */
+    await page.mouse.move(300, 300); await page.mouse.move(320, 320);
+    await page.waitForTimeout(200);
+    esperar(await page.$('.ha-cursor.vivo'), 'El cursor no aparece con el mouse');
+    await page.hover('#instituciones a.mh-btn');
+    await page.waitForTimeout(300);
+    esperar(await page.$('.ha-cursor.sobre'), 'El cursor no reacciona sobre lo que se puede tocar');
+    const tr = await page.$eval('#instituciones a.mh-btn', b => getComputedStyle(b).transform);
+    esperar(tr !== 'none', 'El botón no se mueve al pasar el mouse');
+    await sinErrores(page);
+    await ctx.close();
+  });
+
+  await prueba('portada pública: certificado nuevo en la portada y adentro de la Academy', async () => {
+    let { ctx, page } = await abrir(null, 'index.html');
+    await listo(page, '#publica #pub-h1');
+    await page.$eval('#certificado', el => el.scrollIntoView());
+    await page.waitForTimeout(1800);
+    esperar(await page.$eval('#certificado .cert3-esc', f => f.classList.contains('on')), 'El certificado no se presenta al verse');
+    esperar((await page.$$('#certificado .hcert-mods li')).length === 6, 'La vista previa no trae los seis módulos');
+    esperar(/Nombre y Apellido/.test(await page.textContent('#certificado .hcert')) && /Vista previa/.test(await page.textContent('#certificado')), 'Falta la vista previa');
+    await foto(page, 'publica-certificado');
+    await ctx.close();
+    /* adentro: con el Módulo 0 completado se habilita el certificado de Humana Academy */
+    ({ ctx, page } = await abrir('alumna', 'index.html#certificados', 'escritorio', { db: { 'users/alumna': { academia: { ok: { 'modulo-0': true }, scores: {} } } } }));
+    await listo(page, '#cert-academia', 9000);
+    esperar(/Ver certificado/.test(await page.textContent('#cert-academia')), 'El certificado no se habilita con el Módulo 0');
+    await page.click('#cert-academia');
+    await listo(page, '#hcert');
+    const t = await page.textContent('#hcert');
+    esperar(/Ana Pérez/.test(t) && /Doctrina Humana/.test(t) && !/Patologías/.test(t), 'El certificado no lleva el nombre o los módulos completados: ' + t.replace(/\s+/g, ' '));
+    esperar(/Fecha de emisión/.test(t) && /\d{4}/.test(t), 'Falta la fecha');
+    await foto(page, 'academia-certificado');
+    await axe(page, 'certificado adentro');
+    await sinErrores(page);
+    await ctx.close();
+    /* sin el Módulo 0, todavía no */
+    ({ ctx, page } = await abrir('alumna', 'index.html#certificados'));
+    await listo(page, '#cert-academia', 9000);
+    esperar(/Ir al inicio/.test(await page.textContent('#cert-academia')), 'El certificado se habilita sin completar el Módulo 0');
+    await ctx.close();
+  });
+
+  await prueba('portada pública: la ficha pública dice Versión 1, sin borrador', async () => {
+    const { ctx, page } = await abrir(null, 'index.html');
+    await listo(page, '#publica #pub-h1');
     esperar(!/orrador/.test(await page.textContent('#validado')), 'La ficha pública muestra "borrador"');
     esperar(/Versión 1 · noviembre de 2026/.test(await page.textContent('#validado')), 'La ficha no muestra Versión 1');
-    await foto(page, 'publica-demos-celular');
-    await sinErrores(page);
     await ctx.close();
   });
 
@@ -189,8 +329,11 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     const img = await page.$eval('#quien img', i => ({ alt: i.alt, ok: i.complete && i.naturalWidth > 0, set: i.getAttribute('srcset') }));
     esperar(img.alt === 'Dra. Karina Ojanguren, Dirección Médica de Humana', 'Texto alternativo: ' + img.alt);
     esperar(img.ok, 'La foto de Karina no carga');
-    esperar(/2x/.test(img.set), 'Falta la versión para retina');
-    esperar(/Dirección Médica · Humana Health & Care/.test(await page.textContent('#quien figcaption')), 'Falta el cargo');
+    esperar(/karina-400\.jpg 400w/.test(img.set), 'Falta la versión grande');
+    esperar(/Dra\. Karina\s*Ojanguren/.test(await page.textContent('#qui-t')), 'Falta el nombre');
+    esperar(/Dirección Médica · Humana Health & Care/.test(await page.textContent('#quien .kq-rol')), 'Falta el cargo');
+    await page.waitForTimeout(1800);
+    esperar(await page.$eval('#quien .kq-foto', f => f.classList.contains('on')), 'Los círculos de Karina no se animan al verse');
     /* La frase tiene que estar tal cual en la Doctrina (Módulo 0). */
     const frase = (await page.textContent('.pub-quien-f')).trim();
     const doctrina = JSON.parse(fs.readFileSync(path.join(RAIZ, 'academia-contenido.json'), 'utf8')).docs.find(d => d.id === 'modulo-0').secciones.map(s => s.body).join(' ');
@@ -211,13 +354,26 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     const { ctx, page } = await abrir(null, 'index.html', 'escritorio', { rm: true });
     await listo(page, '#publica #pub-h1');
     await page.waitForTimeout(300);
-    const r = await page.evaluate(() => ['.pub-mini', '.pub-esc', '.circ li', '.sedes li', '.pub-hola>*', '#quien .pub-quien-p', '.vh-paso'].map(s => {
+    const r = await page.evaluate(() => ['.hero-disp', '.esc3', '.sedes li', '.pub-hola>*', '#quien .kq-marco', '.vh-paso', '#certificado .hcert'].map(s => {
       const el = document.querySelector(s), cs = getComputedStyle(el);
       return s + ':' + cs.opacity + ':' + cs.transform;
     }));
     const mal = r.filter(x => !/:1:(none|matrix\(1, 0, 0, 1, 0, 0\))$/.test(x));
     esperar(!mal.length, 'Se mueve o no se ve: ' + mal.join(' | '));
-    esperar(await page.evaluate(() => { const l = document.querySelector('.mini-lienzo'); return l.classList.contains('e3'); }), 'La miniatura no queda en su estado final');
+    const st = await page.evaluate(() => ({
+      ini: document.querySelector('.hero-disp .esc-ini').classList.contains('vis'),
+      ll: document.querySelectorAll('.hero-disp .app-cam li.ll').length,
+      franja: getComputedStyle(document.querySelector('.troncos-in')).animationName,
+      velos: document.querySelectorAll('.blq').length,
+      cursor: !!document.querySelector('.ha-cursor')
+    }));
+    esperar(st.ini && st.ll === 2, 'El hero no queda en su estado final');
+    esperar(st.franja === 'none', 'La franja de troncos se mueve');
+    esperar(st.velos === 0 && !st.cursor, 'Hay transiciones de color o cursor con reducir movimiento');
+    await page.$eval('#como-se-aprende', el => el.scrollIntoView());
+    await page.evaluate(() => scrollBy(0, 40));
+    await page.waitForTimeout(300);
+    esperar(await page.$eval('.p2-disp .fc2', f => f.classList.contains('vuelta')), 'La demo de Aprender no queda en su estado final');
     await ctx.close();
   });
 };
