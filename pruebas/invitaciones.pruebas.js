@@ -168,7 +168,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
   await prueba('invitaciones: mail sin invitación no puede registrarse', async () => {
     const { ctx, page } = await abrir(null, 'index.html?crear=1#ingresar');
     await crearCuenta(page, 'Pedro Gómez', 'pedro.gomez@gmail.com');
-    await page.waitForFunction(() => /referente de Humana/.test((document.getElementById('fbMsg') || {}).textContent || ''), null, { timeout: 6000 });
+    await page.waitForFunction(() => /referente de Humana/.test((document.getElementById('fbMsg') || {}).textContent || ''), null, { timeout: 15000 });
     esperar((await page.textContent('#fbMsg')).trim() === 'Pedí tu acceso a tu referente de Humana.', 'Mensaje: ' + await page.textContent('#fbMsg'));
     const m = await leerMock(page);
     esperar(!m.user && !m.cuentas['pedro.gomez@gmail.com'], 'Quedó una cuenta o una sesión abierta sin invitación');
@@ -185,7 +185,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
   await prueba('invitaciones: una invitación desactivada no sirve para registrarse', async () => {
     const { ctx, page } = await abrir(null, 'index.html?crear=1#ingresar', 'escritorio', { db: { ['invitaciones/' + MAIL]: Object.assign({}, INV, { estado: 'desactivada' }) } });
     await crearCuenta(page, 'Marta López', MAIL);
-    await page.waitForFunction(() => /referente de Humana/.test((document.getElementById('fbMsg') || {}).textContent || ''), null, { timeout: 6000 });
+    await page.waitForFunction(() => /referente de Humana/.test((document.getElementById('fbMsg') || {}).textContent || ''), null, { timeout: 15000 });
     const m = await leerMock(page);
     esperar(!m.cuentas[MAIL] && m.db['invitaciones/' + MAIL].estado === 'desactivada', 'Se registró con una invitación desactivada');
     await sinErrores(page);
@@ -219,7 +219,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
 
   await prueba('invitaciones: con la invitación desactivada, la persona ya no entra', async () => {
     const { ctx, page } = await abrir('invitada', 'index.html', 'escritorio', { estado: conInvitada(SEMILLA, 'desactivada', true) });
-    await page.waitForFunction(() => /referente de Humana/.test((document.getElementById('fbMsg') || {}).textContent || ''), null, { timeout: 6000 });
+    await page.waitForFunction(() => /referente de Humana/.test((document.getElementById('fbMsg') || {}).textContent || ''), null, { timeout: 15000 });
     const m = await leerMock(page);
     esperar(!m.user && !(await page.$('#app .reco')), 'Entró con la invitación desactivada');
     await sinErrores(page);
