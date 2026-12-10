@@ -203,6 +203,31 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await ctx.close();
   });
 
+  await prueba('acceso: ningún texto nombra dominios ni "correo de Humana"', async () => {
+    const DOM = /@?(humanahc\.com|humanahc\.com\.ar|infinitypharma\.com\.ar)|correo de Humana|correos con invitación/i;
+    async function revisar(page, donde) {
+      const t = await page.evaluate(() => {
+        const g = document.getElementById('fbgate');
+        return g.innerText + ' ' + Array.from(g.querySelectorAll('input')).map(i => (i.placeholder || '') + ' ' + (i.getAttribute('aria-label') || '')).join(' ');
+      });
+      esperar(!DOM.test(t), donde + ': nombra un dominio: ' + (t.match(DOM) || [''])[0]);
+      const small = await page.textContent('#fbgate .small');
+      esperar(small.trim() === 'Entrá con tu correo y tu contraseña.', donde + ': texto debajo de «Olvidé mi contraseña»: ' + small);
+    }
+    const { ctx, page } = await abrir(null, 'index.html#ingresar');
+    await listo(page, '#fbgate.on input[type=email]');
+    await revisar(page, 'Entrar');
+    await page.click('#tbUp');
+    await listo(page, '#fbgate.on #fbName');
+    await revisar(page, 'Crear cuenta');
+    await crearCuenta(page, 'Pedro Gómez', 'pedro.gomez@gmail.com');
+    await page.waitForFunction(() => /referente de Humana/.test((document.getElementById('fbMsg') || {}).textContent || ''), null, { timeout: 15000 });
+    esperar((await page.textContent('#fbMsg')).trim() === 'Pedí tu acceso a tu referente de Humana.', 'Mensaje sin acceso: ' + await page.textContent('#fbMsg'));
+    await revisar(page, 'Sin acceso');
+    await sinErrores(page);
+    await ctx.close();
+  });
+
   await prueba('invitaciones: una invitación desactivada no sirve para registrarse', async () => {
     const { ctx, page } = await abrir(null, 'index.html?crear=1#ingresar', 'escritorio', { db: { ['invitaciones/' + MAIL]: Object.assign({}, INV, { estado: 'desactivada' }) } });
     await crearCuenta(page, 'Marta López', MAIL);
