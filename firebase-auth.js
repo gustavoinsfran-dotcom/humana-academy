@@ -157,12 +157,15 @@
         createdAt:firebase.firestore.FieldValue.serverTimestamp(),
         updatedAt:firebase.firestore.FieldValue.serverTimestamp()
       },{merge:true}).then(function(){ return true; });
-      /* Correo de fuera del grupo: solo con invitación activa. Sin invitación, la cuenta recién creada se descarta. */
-      return _altaInvitado(cred.user, em, nm).then(function(ok){
-        if(ok) return true;
+      /* Correo de fuera del grupo: solo con invitación activa. Sin invitación, la cuenta recién creada se descarta.
+         Con invitación, primero confirma su mail: el alta (escuela e invitación usada) se hace después. */
+      try{ STORE.set('ha_alta_nombre',nm); }catch(e){}
+      return db.collection('invitaciones').doc(em).get().then(function(s){
+        var inv=s.exists?s.data():null;
+        if(inv && inv.estado==='pendiente') return _enviarVerificacion(cred.user).then(function(){ return true; }, function(){ return true; });
         _aviso=SIN_INVITACION;
         return _descartar(cred.user).then(function(){ return false; });
-      });
+      }, function(){ _aviso=SIN_INVITACION; return _descartar(cred.user).then(function(){ return false; }); });
     }).catch(function(e){ btn.disabled=false; setMsg(traducir(e)); return false; });
     _alta=p; p.then(function(){ if(_alta===p) _alta=null; });
   }
@@ -175,24 +178,84 @@
       var inv=s.exists?s.data():null;
       if(!inv || inv.estado!=='pendiente') return false;
       var ts=firebase.firestore.FieldValue.serverTimestamp(), b=db.batch();
-      b.set(db.collection('users').doc(user.uid), {name:nm||inv.nombre||'', email:em, escuela:inv.escuela, escuelaPor:'invitacion', rol:'invitado', createdAt:ts, updatedAt:ts});
+      b.set(db.collection('users').doc(user.uid), {name:nm||inv.nombre||'', email:em, escuela:inv.escuela, escuelaPor:'invitacion', rol:'invitado', mailVerificado:true, createdAt:ts, updatedAt:ts});
       b.update(ref, {estado:'usada', usadaPor:user.uid, usadaEl:ts});
       return b.commit().then(function(){ try{ uname=nm||inv.nombre||''; STORE.set('ha_name',uname); }catch(e){} return true; });
     }).catch(function(){ return false; });
   }
   function _descartar(user){ return user.delete().catch(function(){ return auth.signOut(); }); }
-  /* Un correo de fuera del grupo entra solo si su invitación está usada por esta misma cuenta.
-     Si la cuenta se creó pero el alta quedó a medias (invitación pendiente), se completa ahora. */
+  /* Mail de verificación de Firebase. El enlace vuelve a la Academy; si ese destino no está autorizado en Firebase, va sin él. */
+  function _enviarVerificacion(user){
+    var vuelta={url:'https://academy.humanahc.com.ar/?verificado=1#ingresar'};
+    try{ localStorage.setItem('ha_verif_'+user.uid, String(Date.now())); }catch(e){}
+    return user.sendEmailVerification(vuelta).catch(function(e){
+      if(/continue-uri|domain/i.test((e&&e.code)||'')) return user.sendEmailVerification();
+      throw e;
+    });
+  }
+  /* Un correo de fuera del grupo entra solo con el mail verificado y su invitación usada por esta misma cuenta.
+     Devuelve true, false o "verificar" (tiene invitación, falta confirmar el mail).
+     Si la cuenta ya verificó pero el alta quedó a medias (invitación pendiente), se completa ahora. */
   function _acceso(user){
     var em=(user.email||'').toLowerCase();
     if(isAdmin(user) || dominioOK(em)) return Promise.resolve(true);
-    return db.collection('invitaciones').doc(em).get().then(function(s){
-      var inv=s.exists?s.data():null;
-      if(inv && inv.estado==='usada' && inv.usadaPor===user.uid) return true;
-      if(inv && inv.estado==='pendiente') return _altaInvitado(user, em, inv.nombre||'');
-      return false;
+    var antes=user.emailVerified ? Promise.resolve() : user.reload().catch(function(){});
+    return antes.then(function(){
+      var u=auth.currentUser||user, ok=!!u.emailVerified;
+      /* El permiso de las reglas sale del token: se renueva para que diga "mail verificado". */
+      return (ok ? u.getIdToken(true).catch(function(){}) : Promise.resolve()).then(function(){
+        return db.collection('invitaciones').doc(em).get();
+      }).then(function(s){
+        var inv=s.exists?s.data():null;
+        var mia=inv && inv.estado==='usada' && inv.usadaPor===u.uid;
+        if(!mia && !(inv && inv.estado==='pendiente')) return false;
+        if(!ok) return 'verificar';
+        if(mia){ db.collection('users').doc(u.uid).set({mailVerificado:true},{merge:true}).catch(function(){}); return true; }
+        var nm=''; try{ nm=STORE.get('ha_alta_nombre','')||''; }catch(e){}
+        return _altaInvitado(u, em, nm||inv.nombre||'');
+      });
     }).catch(function(){ return false; });
   }
+
+  /* Pantalla "Confirmá tu mail": hasta verificar, la persona invitada no entra a la Academy. */
+  var _esperaMail=false;
+  function renderVerificar(user){
+    _esperaMail=true;
+    /* Quien creó la cuenta antes de este paso no recibió el mail: se manda solo, como mucho una vez por hora. */
+    var ult=0; try{ ult=+localStorage.getItem('ha_verif_'+user.uid)||0; }catch(e){}
+    if(Date.now()-ult>3600000) _enviarVerificacion(user).catch(function(){});
+    var em=esc((user.email||'').toLowerCase());
+    document.title='Confirmá tu mail · Humana Academy';
+    gate.innerHTML='<div class="lay">'+SIDE()+'<div class="main"><div class="box" id="fbVerif"><span class="mh-kicker">Un paso más</span><h1>Confirmá tu <b>mail</b></h1>'
+      +'<p class="sub">Te mandamos un mail a <b>'+em+'</b>. Abrí el enlace para activar tu acceso.</p>'
+      +'<p class="sub" style="font-size:14px">Fijate en spam: llega desde noreply@humana-academy.firebaseapp.com.</p>'
+      +'<button type="button" class="mh-btn pri" id="fbYaVerif" onclick="__fbYaVerif()">Ya abrí el enlace</button>'
+      +'<div class="msg" id="fbMsg" role="alert" aria-live="assertive"></div>'
+      +'<button type="button" class="lnk" id="fbReenviar" onclick="__fbReenviar()">Reenviar mail</button>'
+      +'<button type="button" class="lnk" id="fbSalirVerif" onclick="__fbSalirVerif()">Salir</button>'
+      +'</div></div></div>';
+    showGate();
+    setTimeout(function(){ var b=document.getElementById('fbYaVerif'); if(b && matchMedia('(min-width: 861px)').matches) b.focus(); },80);
+  }
+  window.__fbReenviar=function(){
+    var u=auth.currentUser; if(!u) return;
+    var b=document.getElementById('fbReenviar'); if(b) b.disabled=true;
+    setMsg('Enviando…',true);
+    _enviarVerificacion(u).then(function(){ setMsg('Listo. Te reenviamos el mail a <b>'+esc(u.email)+'</b>.',true); }, function(e){ setMsg(traducir(e)); })
+      .then(function(){ if(b) b.disabled=false; });
+  };
+  window.__fbYaVerif=function(silencio){
+    var u=auth.currentUser; if(!u) return;
+    if(!silencio) setMsg('Revisando…',true);
+    u.reload().then(function(){
+      var v=auth.currentUser;
+      if(v && v.emailVerified){ _esperaMail=false; setMsg('Mail confirmado. Entrando…',true); _verificar(v); }
+      else if(!silencio) setMsg('Todavía no figura confirmado. Abrí el enlace del mail y volvé a tocar este botón.');
+    }).catch(function(e){ if(!silencio) setMsg(traducir(e)); });
+  };
+  window.__fbSalirVerif=function(){ _esperaMail=false; try{ localStorage.removeItem('ha_sesion'); }catch(e){} auth.signOut(); };
+  /* Si confirma el mail en otra pestaña y vuelve, entra solo. */
+  document.addEventListener('visibilitychange',function(){ if(_esperaMail && document.visibilityState==='visible') __fbYaVerif(true); });
 
   window.__fbReset=function(){
     var em=(document.getElementById('fbEmail').value||'').trim().toLowerCase();
@@ -283,6 +346,7 @@
   function _modoInicial(){ return /[?&]crear=/.test(location.search)?'signup':'login'; }
   function _verificar(user){
     _acceso(user).then(function(ok){
+      if(ok==='verificar'){ renderVerificar(user); return; }
       if(!ok){ _aviso=SIN_INVITACION; auth.signOut(); return; }
       /* Las páginas internas (Nexo, Cutaquig, archivo) son del equipo: una persona invitada va a la Academy. */
       if(!isAdmin(user) && !dominioOK((user.email||'').toLowerCase()) && !window.HA_menu){ location.replace('index.html'); return; }
@@ -361,6 +425,7 @@
    +".ginv-form .acts,.ginv-msg .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}"
    +".gcard.ginv-msg{padding:18px 22px}.ginv-msg textarea{width:100%;min-height:230px;font:14px/1.55 var(--mh-sans);resize:vertical;margin:8px 0 12px}"
    +".ginv-estado{min-height:20px;font-size:14px;margin:8px 0 0;color:var(--mh-err)}.ginv-estado.ok{color:var(--mh-ok)}"
+   +".gverif{color:var(--mh-warn,#8A5A00);font-weight:700}.gverif.ok{color:var(--mh-ok,#1C7550)}"
    +".ub-off{background:var(--mh-surface-2);color:var(--mh-mut);text-decoration:line-through}"
    +"@media(max-width:760px){.urow{grid-template-columns:1fr!important;gap:10px}.ginv-form{grid-template-columns:1fr}}";
   document.head.appendChild(sadm);
@@ -460,7 +525,7 @@
       +'Cómo crear tu cuenta:\n'
       +(es?'1. Abre el enlace. Se abre «Crear cuenta».\n':'1. Abrí el enlace. Se abre «Crear cuenta».\n')
       +(es?'2. Escribe tu nombre y apellido, este mismo correo y una contraseña de al menos 6 caracteres.\n':'2. Escribí tu nombre y apellido, este mismo correo y una contraseña de al menos 6 caracteres.\n')
-      +(es?'3. Toca «Crear mi cuenta». Tu escuela, '+_escNombre(inv.escuela)+', ya queda asignada.\n\n':'3. Tocá «Crear mi cuenta». Tu escuela, '+_escNombre(inv.escuela)+', ya queda asignada.\n\n')
+      +(es?'3. Toca «Crear mi cuenta» y abre el enlace del mail que te llega para confirmar tu correo. Tu escuela, '+_escNombre(inv.escuela)+', ya queda asignada.\n\n':'3. Tocá «Crear mi cuenta» y abrí el enlace del mail que te llega para confirmar tu correo. Tu escuela, '+_escNombre(inv.escuela)+', ya queda asignada.\n\n')
       +(es?'Si olvidas la contraseña, toca «Olvidé mi contraseña» y te llega un correo para crear una nueva.':'Si olvidás la contraseña, tocá «Olvidé mi contraseña» y te llega un correo para crear una nueva.');
   }
   function _invEstado(t,ok){ var m=document.getElementById('ginvEstado'); if(m){ m.className='ginv-estado'+(ok?' ok':''); m.textContent=t; } }
@@ -533,9 +598,11 @@
       _INV.forEach(function(i){
         var badge=i.estado==='usada'?'<span class="ubadge ub-ok">Usada</span>':i.estado==='desactivada'?'<span class="ubadge ub-off">Desactivada</span>':'<span class="ubadge ub-pend">Pendiente</span>';
         var cuando=i.estado==='usada'&&i.usadaEl?'Cuenta creada el '+_fecha(i.usadaEl):(i.creada?'Invitación del '+_fecha(i.creada):'');
+        var cta=_U.filter(function(u){ return (u.email||'').toLowerCase()===i.id; })[0];
+        var verif=cta&&cta.mailVerificado ? '<span class="gverif ok">Mail verificado</span>' : '<span class="gverif">Mail sin verificar</span>';
         var idq=esc(i.id).replace(/'/g,'').replace(/\\/g,'');
         h+='<div class="urow inv-row" data-inv="'+esc(i.id)+'"><div><div class="uname">'+esc(i.nombre||i.email)+'</div><div class="umail">'+esc(i.email)+'</div>'
-          +'<div class="uprog"><b>'+esc(_escNombre(i.escuela))+'</b>'+(cuando?' · '+esc(cuando):'')+'</div></div><div>'+badge+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'
+          +'<div class="uprog"><b>'+esc(_escNombre(i.escuela))+'</b>'+(cuando?' · '+esc(cuando):'')+' · '+verif+'</div></div><div>'+badge+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'
           +(i.estado==='pendiente'?'<button class="ubtn" onclick="__invReenviar(\''+idq+'\')">Reenviar</button>':'')
           +(i.estado==='desactivada'?'<button class="ubtn" onclick="__invEstado(\''+idq+'\',true)">Reactivar</button>':'<button class="ubtn" onclick="__invEstado(\''+idq+'\',false)">Desactivar</button>')
           +'</div></div>';
@@ -551,7 +618,7 @@
       _U=[]; qs.forEach(function(doc){
         var d=doc.data()||{}; var p=_prog(d);
         _ESC[doc.id]=d.escuela||''; /* nueva Academy */
-        _U.push({uid:doc.id, name:d.name||'(sin nombre)', email:d.email||'—', invitado:d.rol==='invitado',
+        _U.push({uid:doc.id, name:d.name||'(sin nombre)', email:d.email||'—', invitado:d.rol==='invitado', mailVerificado:!!d.mailVerificado,
           oculto:!!d.oculto || !!d.deleted, esAdmin:_esAdminMail(d.email),
           a:p.a, x:p.x, c:p.c, k:p.k, escuela:d.escuela||'', total:p.a+p.x+p.c+p.k});
       });
