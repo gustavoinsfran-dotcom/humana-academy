@@ -111,12 +111,12 @@
     if(!esLogin){
       h+='<div class="fbf"><label class="mh-label" for="fbName">Nombre y apellido</label><input class="mh-input" id="fbName" type="text" autocomplete="name" placeholder="Ana García" required></div>';
     }
-    h+='<div class="fbf"><label class="mh-label" for="fbEmail">Correo</label><input class="mh-input" id="fbEmail" type="email" inputmode="email" autocomplete="'+(esLogin?'username':'email')+'" placeholder="nombre@humanahc.com.ar" required></div>'
+    h+='<div class="fbf"><label class="mh-label" for="fbEmail">Correo</label><input class="mh-input" id="fbEmail" type="email" inputmode="email" autocomplete="'+(esLogin?'username':'email')+'" placeholder="Tu correo" required></div>'
       +'<div class="fbf"><label class="mh-label" for="fbPass">Contraseña</label><div class="pwrap"><input class="mh-input" id="fbPass" type="password" autocomplete="'+(esLogin?'current-password':'new-password')+'" placeholder="'+(esLogin?'Tu contraseña':'Mínimo 6 caracteres')+'" required><button type="button" class="eye" onclick="__fbEye()" aria-label="Ver contraseña" aria-pressed="false">Ver</button></div></div>';
     h+='<button type="submit" class="mh-btn pri" id="fbBtn">'+(esLogin?'Entrar':'Crear mi cuenta')+'</button>'
       +'<div class="msg" id="fbMsg" role="alert" aria-live="assertive"></div></form></div>';
     h+='<button type="button" class="lnk" onclick="__fbReset()">'+(esLogin?'Olvidé mi contraseña':'Ya tengo cuenta pero no tengo contraseña')+'</button>';
-    h+='<p class="small">Sirven los correos @humanahc.com, @humanahc.com.ar e @infinitypharma.com.ar, y los correos con invitación de Humana.</p>';
+    h+='<p class="small">Entrá con tu correo y tu contraseña.</p>';
     if(window.HA_volverPortada) h+='<button type="button" class="lnk" id="fbPortada" onclick="HA_volverPortada()">Volver a la portada</button>';
     h+='</div></div></div>';
     gate.innerHTML=h; showGate();
