@@ -254,6 +254,10 @@ const PAGINAS = [
   const invitaciones = path.join(DIR, 'invitaciones.pruebas.js');
   if (fs.existsSync(invitaciones)) await require(invitaciones)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser, SEMILLA });
 
+  /* ---------- Videos de la Academy (diciembre de 2026) ---------- */
+  const videos = path.join(DIR, 'videos.pruebas.js');
+  if (fs.existsSync(videos)) await require(videos)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
   await browser.close();
   const mal = resultados.filter(r => !r.ok);
   console.log(`\n${resultados.length - mal.length} de ${resultados.length} pruebas pasaron.` + (mal.length ? ` ${mal.length} fallaron:` : ''));

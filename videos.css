@@ -1,0 +1,12 @@
+/* Humana Academy · reproductor de video (videos.js). Identidad método Humana. */
+.ha-video{margin:0 0 30px;max-width:860px}
+.ha-video-fr{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#170F1E;box-shadow:0 14px 40px -18px rgba(23,15,30,.55)}
+.ha-video-fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#170F1E;display:block}
+.ha-video figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-top:12px;font-size:14.5px;line-height:1.4;color:var(--mh-mut,#5d5563)}
+.ha-video figcaption b{color:var(--mh-ink,#170F1E);font-weight:700}
+.ha-video-k{background:#D43380;color:#fff;font:700 11px/1 var(--mh-sans,inherit);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:999px;align-self:center}
+.ha-video-d{font-variant-numeric:tabular-nums}
+.vh-tinta .ha-video figcaption,.ha-video.claro figcaption{color:rgba(255,255,255,.78)}
+.vh-tinta .ha-video figcaption b,.ha-video.claro figcaption b{color:#fff}
+.ha-video:focus-within .ha-video-fr{outline:3px solid #D43380;outline-offset:3px}
+@media(max-width:600px){.ha-video{margin-bottom:24px}.ha-video-fr{border-radius:12px}.ha-video figcaption{font-size:13.5px}}

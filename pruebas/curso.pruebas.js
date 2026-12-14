@@ -27,7 +27,9 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     esperar(fs.existsSync(docx), 'Falta el original en docs/karina');
     const xml = execFileSync('unzip', ['-p', docx, 'word/document.xml']).toString('utf8');
     const pars = xml.split('</w:p>').map(p => (p.match(/<w:t(?: [^>]*)?>[^<]*<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join('')
-      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()).filter(Boolean);
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()).filter(Boolean)
+      /* Única diferencia con el original, aprobada por Gus (14/12/2026): como en los videos, el 112 pasa a "teléfono de emergencias de tu lugar". */
+      .map(p => p.replace(/\b112\b/g, 'teléfono de emergencias de tu lugar'));
     const ev = CURSO.evaluacion;
     const todo = [CURSO.secciones.map(s => ES(s.t) + (s.leccion || s.forma ? '\n' : /^<p>/.test(s.body) && !/^(Dos|La tos)/.test(s.t) ? '. ' : '\n') + ES(s.body.replace(/<\/(p|li|h3)>/g, '\n'))).join('\n'),
       ES(ev.t), ES(ev.intro), ES(ev.situacion), ES(ev.hojaT), ES(ev.puntuacion), ES(ev.rolT), ES(ev.comunesT), ES(ev.situacionT), ES(ev.esperadasT), ES(ev.puntuacionT),
@@ -83,7 +85,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       esperar(await page.locator('.ic-sim .ic-paso').count() === 4 && await page.locator('.ic-sim .ic-rol.lidera').count() === 4, 'La simulación no tiene cuatro pasos con su rol');
       /* Resaltado y "Lo esencial": la regla del 112 y la de llamar sin esperar. */
       const marcas = await page.$$eval('mark.ic-urg', m => m.map(x => x.textContent));
-      esperar(marcas.some(m => /sin esperar/.test(m)) && marcas.filter(m => /107 \(SAME\) o 911/.test(m)).length >= 3, 'Las reglas de urgencia no van resaltadas: ' + marcas.join(' | '));
+      esperar(marcas.some(m => /sin esperar/.test(m)) && marcas.filter(m => /teléfono de emergencias de tu lugar/.test(m)).length >= 3, 'Las reglas de urgencia no van resaltadas: ' + marcas.join(' | '));
       esperar(await page.locator('.ic-esencial').count() >= 3, 'Falta el recuadro "Lo esencial"');
       await page.evaluate(() => HA_CURSO.ir('leccion-1'));
       await page.waitForTimeout(500);
@@ -134,7 +136,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     for (const id of ['1', '2', '3', 'rol']) await page.fill('#icr_' + id, SECRETO + ' ' + id);
     await page.click('#icEnviar');
     await listo(page, '#ice_2:not([hidden])');
-    esperar(/Llamar al 107 \(SAME\) o 911 de inmediato/.test(await page.textContent('#ice_2')), 'No muestra la respuesta esperada de la hoja de corrección');
+    esperar(/Llamar al teléfono de emergencias de tu lugar de inmediato/.test(await page.textContent('#ice_2')), 'No muestra la respuesta esperada de la hoja de corrección');
     esperar(await page.locator('#ice_2 mark.ic-urg').count() === 1, 'La respuesta de emergencia no va resaltada');
     /* 3 de 4, pero la 2 no coincide: no aprueba. */
     for (const id of ['1', '3', 'rol']) await page.check(`input[name="icc_${id}"][value="si"]`);
@@ -224,14 +226,14 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     let { ctx, page } = await abrir('espana', 'index.html', 'escritorio', { db: conM0('espana') });
     await abrirCurso(page);
     let t = await page.textContent('#app');
-    ['se llama al 112 sin esperar', 'patata', 'la tripa', 'Al tumbarse', 'Responde las tres preguntas', 'Puedes responder', 'toma la tensión y el pulso', 'fíjate si'].forEach(x => esperar(t.indexOf(x) >= 0, 'España no ve: ' + x));
-    esperar(!/SAME|papa |panza|Al acostarse o|Respondé|Podés/.test(t), 'España ve léxico de Argentina');
+    ['se llama al teléfono de emergencias de tu lugar sin esperar', 'patata', 'la tripa', 'Al tumbarse', 'Responde las tres preguntas', 'Puedes responder', 'toma la tensión y el pulso', 'fíjate si'].forEach(x => esperar(t.indexOf(x) >= 0, 'España no ve: ' + x));
+    esperar(!/SAME|\b112\b|papa |panza|Al acostarse o|Respondé|Podés/.test(t), 'España ve léxico de Argentina');
     const dosisES = t.match(/\d+(?:[.,]\d+)? ?(?:mmHg|%|mL|g)\b/g).join('|');
     await ctx.close();
     ({ ctx, page } = await abrir('alumna', 'index.html', 'escritorio', { db: conM0('alumna') }));
     await abrirCurso(page);
     t = await page.textContent('#app');
-    ['se llama al 107 (SAME) o 911 sin esperar', 'con papa y verduras', 'la panza', 'Al acostarse', 'Respondé las tres preguntas', 'Podés responder', 'tomá la tensión y el pulso', 'fijate si'].forEach(x => esperar(t.indexOf(x) >= 0, 'Argentina no ve: ' + x));
+    ['se llama al teléfono de emergencias de tu lugar sin esperar', 'con papa y verduras', 'la panza', 'Al acostarse', 'Respondé las tres preguntas', 'Podés responder', 'tomá la tensión y el pulso', 'fijate si'].forEach(x => esperar(t.indexOf(x) >= 0, 'Argentina no ve: ' + x));
     esperar(!/\b112\b|patata|tripa|tumbar/.test(t), 'Argentina ve léxico de España');
     esperar(t.match(/\d+(?:[.,]\d+)? ?(?:mmHg|%|mL|g)\b/g).join('|') === dosisES, 'Cambian cifras o dosis entre países');
     esperar(/doi\.org\/10\.1093\/eurheartj\/ehag100/.test(t) && /nice\.org\.uk\/guidance\/ng106/.test(t), 'Cambian las referencias');
