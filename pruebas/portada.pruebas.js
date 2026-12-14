@@ -75,7 +75,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       const db = { 'users/medico': { academia: { ok: { 'modulo-0': true, 'tronco-01': true }, scores: {} } } };
       const { ctx, page } = await abrir('medico', 'index.html', pantalla, { db });
       await listo(page, '#app .reco');
-      const pasos = await page.$$eval('.reco .paso', ps => ps.map(p => p.querySelector('.num').textContent.trim()));
+      const pasos = await page.$$eval('#app .reco .paso', ps => ps.map(p => p.querySelector('.num').textContent.trim()));
       esperar(pasos.join(',') === '0,1,2,3,4,5', 'Los módulos no van del 0 al 5: ' + pasos);
       const t = await page.textContent('#app');
       esperar(/Formación por perfil · Médicos/.test(t), 'No muestra la escuela en el módulo 2');

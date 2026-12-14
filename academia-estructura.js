@@ -10,7 +10,7 @@
     {n:1, t:'Tronco metodológico común', para:'Todos, adaptado a cada perfil', d:'Los nueve troncos.'},
     {n:2, t:'Formación por perfil', para:'Cada perfil, su escuela', d:'Las seis escuelas.'},
     {n:3, t:'Patologías', para:'Todos, cada uno desde su responsabilidad', d:'Fichas por enfermedad.'},
-    {n:4, t:'Herramientas tecnológicas', para:'Según permisos de cada rol', d:'Humana Uno, Humana Intelligence, app paciente, app cuidador, Impacto Humana.'},
+    {n:4, t:'Herramientas tecnológicas', para:'Según permisos de cada rol', d:'Humana Uno, Humana Intelligen, app paciente, app cuidador, Impacto Humana.'},
     {n:5, t:'Aplicación práctica y evaluación', para:'Todos', d:'Casos, microcambios, simulación y competencias.'}
   ];
 
@@ -56,7 +56,10 @@
   var PRIORIDAD={'Insuficiencia cardíaca':1,'EPOC':2,'Demencias':3,'Diabetes mellitus':4,'Fragilidad':5};
   function slug(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
   A.slug=slug;
-  A.AREAS=AREAS.map(function(a){ return {t:a[0], mods:a[1].map(function(m){ return {t:m, id:'patologia-'+slug(m), prioridad:PRIORIDAD[m]||0}; })}; });
+  /* Patologías que ya tienen su curso completo: el catálogo abre el curso. El piloto anterior queda archivado. */
+  A.CURSO_IC='curso-insuficiencia-cardiaca';
+  var CURSOS={'Insuficiencia cardíaca':A.CURSO_IC};
+  A.AREAS=AREAS.map(function(a){ return {t:a[0], mods:a[1].map(function(m){ return {t:m, id:CURSOS[m]||'patologia-'+slug(m), prioridad:PRIORIDAD[m]||0}; })}; });
 
   /* Plantilla única de patología: 10 apartados. */
   A.PLANTILLA_PATOLOGIA=['Definición y alcance','Causas y evolución habitual','Manifestaciones clínicas y síntomas',

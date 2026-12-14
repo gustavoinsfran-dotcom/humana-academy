@@ -40,13 +40,28 @@ Regla: el contenido clínico lo define Karina. Claude no agrega, quita ni reinte
 **Acceso y datos.** Firebase, proyecto humana-academy, plan gratuito Spark.
 - Login con correo y contraseña. Cada persona crea su cuenta.
 - Hoy solo correos del grupo: @humanahc.com, @humanahc.com.ar, @infinitypharma.com.ar.
+- Correos de fuera del grupo (cuidadores, pacientes, externos): solo con invitación. Administración → Personas → Invitar (nombre, correo y escuela). Colección `invitaciones`, id = correo en minúsculas, estados pendiente, usada y desactivada (no se borran). Al crear la cuenta, la escuela sale de la invitación, el rol queda "invitado" y la invitación pasa a usada. Sin invitación ven "Pedí tu acceso a tu referente de Humana". Antes de entrar confirman su mail con el enlace de verificación de Firebase (pantalla "Confirmá tu mail" con "Reenviar mail"); las reglas exigen mail verificado para el alta y para leer la Academy. En Personas se ve si cada invitado verificó (`mailVerificado` en su usuario). Las personas invitadas ven solo la Academy: Nexo, Cutaquig, comercial y el archivo son del equipo.
 - Firestore, colección `users`: nombre, correo, puntajes por ruta (`scores`, `nexo.scores`, `cutaquig.scores`, `comercial.scores`).
 - Firestore, colección `modulos`: el contenido que Karina edita en el Estudio, con historial en `versiones`.
 - Reglas en `firestore.rules`. Los administradores están en `firebase-auth.js` (ADMINS) y en las reglas: tienen que coincidir. Las reglas se publican desde la consola de Firebase.
 
-**Archivos.** index.html (la Academy: recorrido de Karina del Módulo 0 al 5, Mi escuela, Certificados, Administración y formaciones específicas) · academia-estructura.js y academia-contenido.json (estructura y material de Karina) · estudio-academia.html (el Estudio: solo Karina y Gus) · firebase-auth.js (login, progreso, panel de personas) · entornos.css y entornos.js (color, ícono y etiqueta de cada entorno; íconos de escuela) · visuales.css y visuales.js (capa visual y movimiento: sello de la Doctrina, camino del recorrido, rueda de troncos, caso Antonio; solo opacidad y transform, quieto con reducir movimiento) · nexo.html · cutaquig.html y calculadora.html · comercial.html (con capa por país; todavía no está en la portada) · metodo.css y metodo-pistas.css (identidad) · sw.js (subir ha-vN en cada cambio) · fonts/ · pruebas/ · docs/karina/ (material de Karina).
+**Archivos.** index.html (sin sesión, la portada pública; con sesión, la Academy: recorrido de Karina del Módulo 0 al 5, Mi escuela, Certificados, Administración y formaciones específicas) · portada.css y portada.js (portada pública: secciones, capa por país y cambio a la Academy al entrar) · portada-vivo.css y portada-vivo.js (portada: dispositivo animado del hero, "Cómo se aprende" fija con cinco demos, escuelas, franja de troncos, bloques de color, cursor y cifras 6/9/40; las demos se pausan con el mouse encima y avanzan con un clic o un toque) · certificado.css (certificado de Humana Academy: vista previa en la portada y Certificados adentro; se habilita con el Módulo 0 y lleva los módulos completados) · img/equipo/ (fotos de personas, ver abajo) · og-academy.png (imagen para compartir) · robots.txt y sitemap.xml (solo se indexa la portada) · academia-estructura.js y academia-contenido.json (estructura y material de Karina) · estudio-academia.html (el Estudio: solo Karina y Gus) · firebase-auth.js (login, progreso, panel de personas) · entornos.css y entornos.js (color, ícono y etiqueta de cada entorno; íconos de escuela) · visuales.css y visuales.js (capa visual y movimiento: sello de la Doctrina, camino del recorrido, rueda de troncos, caso Antonio; solo opacidad y transform, quieto con reducir movimiento) · curso.js y curso.css (cursos completos de patologías, hoy insuficiencia cardíaca: lecciones, perfiles por escuela, Carmen, simulación, ficha imprimible y evaluación escrita) · nexo.html · cutaquig.html y calculadora.html · comercial.html (con capa por país; todavía no está en la portada) · metodo.css y metodo-pistas.css (identidad) · videos.js y videos.css (videos de la Academy: dónde va cada uno y el reproductor) · videos/ (los videos en 720p, con su portada .jpg) · sw.js (subir ha-vN en cada cambio) · fonts/ · pruebas/ · docs/karina/ (material de Karina).
 
 **Archivado (no se borra).** archivo.html (programa anterior: diez módulos de Medicina de Continuidad, caso Doña Elena y mapa; conserva sus certificados) · estudio.html, modulos-base.js, contenido.js y extras.js (su Estudio, contenido y mensajes) · academia.html (redirige al inicio) · estratificador.html (fuera del menú y de la portada).
+
+**Portada pública.** academy.humanahc.com.ar sin sesión muestra la portada; con sesión entra directo a la Academy. Se decide antes de pintar con la pista `ha_sesion` en localStorage (la pone firebase-auth.js al entrar y la borra al salir). "Ingresar" lleva a `#ingresar` (el acceso de siempre). Las páginas internas siguen pidiendo sesión y con noindex; sin sesión mandan a `index.html?volver=…`, que abre el acceso directo. "Hablemos" abre un correo a Gus con el asunto "Humana Academy para instituciones": sin formularios. Textos solo de la Doctrina y del material de Karina; sin testimonios, cifras de alumnos, precios ni promesas de resultado.
+
+**Fotos de personas** (portada pública: "Quién está detrás", firma en "Contenido validado" y franja "El equipo").
+- Solo fotos reales del equipo de Humana, con autorización de la persona. Nada de bancos de imágenes ni fotos generadas con IA. Ningún paciente identificable.
+- Van en `img/equipo/`, con el nombre en minúsculas y guiones: `nombre-128.webp`, `nombre-256.webp` y lo mismo en `.jpg` (cuadradas; la de 256 es la versión para retina). Karina tiene además 64, 200 y 400. Calidad 80, menos de 40 KB cada una.
+- Recorte cuadrado con la cara centrada y fondo oscuro o limpio. El marco (círculo de la Doctrina) lo pone el CSS: no se edita la foto.
+- La franja "El equipo" (de 4 a 8 personas) está en index.html, sección `#equipo`, con un modelo de tarjeta en el comentario. Se muestra sola cuando hay al menos una persona en la lista; vacía, no se ve. Cada foto lleva texto alternativo "Nombre Apellido, rol en Humana".
+
+**Videos** (diciembre de 2026). Los graba el equipo de Humana. Hoy son 14: "Qué es Humana" en la portada pública, la bienvenida en el inicio (debajo del recorrido, para que la vista de carga no salte), uno arriba de cada escuela (también en "Mi escuela" mientras está bloqueada) y uno por lección del curso de insuficiencia cardíaca más el caso de Carmen.
+- Se alojan en el repo, en `videos/`, para mantener el costo cero. Nunca el original en 4K: GitHub admite hasta 100 MB por archivo y recomienda menos de 1 GB por repo. Los originales quedan en la compu de Gus.
+- Se comprimen a 720p, unos 3 MB por minuto: `ffmpeg -i original.mp4 -vf scale=-2:720 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a aac -b:a 96k -ac 2 -movflags +faststart videos/nombre.mp4`. Portada: `ffmpeg -ss 20 -i videos/nombre.mp4 -frames:v 1 -q:v 4 videos/nombre.jpg`.
+- Nombre en minúsculas y con guiones (`v15-tema.mp4`). Se suma en el mapa de videos.js; el video que se carga desde el Estudio en una unidad tiene prioridad.
+- Reproductor nativo del navegador, con portada, `playsinline` y `preload="none"`. Suena uno a la vez. sw.js no guarda los .mp4 en caché.
 
 **Menú.** Para todos: Inicio, Mi escuela, Certificados, Salir. Para administradores, además, Administración: Estudio, Personas, vista previa (Ver borradores / Ver como alumna) y Archivo.
 
@@ -64,7 +79,7 @@ Regla: el contenido clínico lo define Karina. Claude no agrega, quita ni reinte
   - ingreso → internación
   - aseguradoras → prepagas, obras sociales e instituciones
   - hospitalización a domicilio → internación domiciliaria
-  - emergencias 112 → 107 (SAME) o 911, según la jurisdicción
+  - emergencias: "teléfono de emergencias de tu lugar" en las dos versiones, como en los videos (decisión de Gus, 14 de diciembre de 2026). La marca 112 → 107 (SAME) o 911 de pais.js queda para textos nuevos que digan 112.
 
 ## 5. Cómo se trabaja
 
@@ -107,7 +122,7 @@ Cada función nueva suma sus pruebas.
 | Humana, desde 2011 | Más de 15 años |
 | Internación domiciliaria (Argentina) | Hospitalización a domicilio (Argentina) |
 
-**Herramientas Humana.** Humana Uno (historia clínica), Humana Intelligence (reglas, alertas, tareas y planes), app paciente, app cuidador, Impacto Humana. La Doctrina escribe "Humana Intelligen": en la interfaz se usa "Humana Intelligence", como en el resto del material.
+**Herramientas Humana.** Humana Uno (historia clínica), Humana Intelligen (reglas, alertas, tareas y planes), app paciente, app cuidador, Impacto Humana. Se escribe "Humana Intelligen" en toda la Academy, como lo escribe Karina en la Doctrina y en el curso de insuficiencia cardíaca (decisión de Gus, diciembre de 2026).
 
 **Regulatorio Argentina.** Ley 17.132, Ley 25.326, Res. 704/2000. Sin promesas de resultado ni claims terapéuticos.
 
@@ -117,7 +132,8 @@ Archivos originales en `docs/karina/`:
 - Doctrina Humana, nueva edición, borrador v2 (PDF, 14 páginas)
 - Programa Integral Visual (nueve troncos y seis escuelas, con la tabla completa por perfil)
 - Programa por Enfermedades
-- Módulo 01 Insuficiencia cardíaca
+- Módulo 01 Insuficiencia cardíaca (piloto anterior, con el caso Antonio: archivado)
+- Humana Academy Insuficiencia Cardiaca.docx (curso completo, diciembre de 2026)
 - Índice de formación (ocho unidades por escuela)
 - material-karina.md: el texto de todo lo anterior, para consulta rápida
 
@@ -136,7 +152,7 @@ Cambian el lenguaje, la profundidad y las competencias de cada perfil. Compartir
 | 1 · Tronco metodológico común | Los nueve troncos | Todos, adaptado a cada perfil |
 | 2 · Formación por perfil | Las seis escuelas | Cada perfil, su escuela |
 | 3 · Patologías | Fichas por enfermedad | Todos, cada uno desde su responsabilidad |
-| 4 · Herramientas tecnológicas | Humana Uno, Humana Intelligence, app paciente, app cuidador, comunicación, alertas y coordinación, Impacto Humana | Según permisos de cada rol |
+| 4 · Herramientas tecnológicas | Humana Uno, Humana Intelligen, app paciente, app cuidador, comunicación, alertas y coordinación, Impacto Humana | Según permisos de cada rol |
 | 5 · Aplicación práctica y evaluación | Casos clínicos, microcambios, simulación, uso de herramientas, competencias | Todos |
 
 Tres niveles: 1) nueve troncos comunes, 2) enfermedades, 3) casos y práctica.
@@ -206,7 +222,9 @@ Catálogo completo (Programa por Enfermedades):
 
 Orden de desarrollo: insuficiencia cardíaca (piloto), EPOC, demencias, diabetes y fragilidad. Las demás aparecen en el catálogo como "próximamente" hasta que Karina mande su ficha.
 
-**Piloto: Módulo 01 Insuficiencia cardíaca.** Ficha clínica maestra, circuito de trabajo (paciente/cuidador → observación y registro → valoración profesional → decisión y plan → resultado y revisión), caso longitudinal ficticio de Antonio (82 años) y seis adaptaciones. Cada adaptación trae competencia esperada, contenidos, ejercicio con Antonio, preguntas de evaluación y herramienta tecnológica. Evaluación común con cinco criterios de superación.
+**Curso de insuficiencia cardíaca (diciembre de 2026).** Reemplaza al piloto. Propósito, "Humana es un equipo vivo", lecciones 1 a 5, la tos, el caso de Carmen (tres escenas), práctica final con la ficha "Cómo estoy cuando estoy bien", simulación por roles en cuatro pasos y evaluación escrita (tres preguntas comunes y una de rol; aprueba con 3 de 4 y la pregunta 2, de emergencia, es crítica). Se genera con `docs/karina/contenido.py` desde el .docx original y se pinta con curso.js y curso.css. Cada escuela ve primero su parte y las demás plegadas; Fisioterapia / Kinesiología ve todo abierto. Las respuestas escritas y la ficha no se guardan (datos de salud): solo se guarda si aprobó. El 112 del original dice "teléfono de emergencias de tu lugar" en los dos países, como en los videos (única diferencia con el original, aprobada por Gus). Capa por país: patata → papa, tripa → panza, tumbarse → acostarse y voseo en las instrucciones.
+
+**Piloto anterior (archivado): Módulo 01 Insuficiencia cardíaca.** Ficha clínica maestra, circuito de trabajo (paciente/cuidador → observación y registro → valoración profesional → decisión y plan → resultado y revisión), caso longitudinal ficticio de Antonio (82 años) y seis adaptaciones. Cada adaptación trae competencia esperada, contenidos, ejercicio con Antonio, preguntas de evaluación y herramienta tecnológica. Evaluación común con cinco criterios de superación.
 
 ### 8.6 Cómo se enseña y cómo se evalúa
 
@@ -249,7 +267,7 @@ Evaluación: cinco preguntas de conocimiento y una simulación del caso.
 | Ficha de gobernanza | No existe | Autor, revisor, versión, fecha y referencias, editables en el Estudio |
 | Plantilla de patologías | No existe | Plantilla de 10 apartados en el Estudio |
 | España / Argentina | Solo comercial | Capa por país en toda la Academy |
-| Videos | Sacados con el rebranding | Cada unidad con lugar para video. Los graba el equipo de Humana (tiene estudio de grabación) |
+| Videos | Sacados con el rebranding | Cada unidad con lugar para video. Los graba el equipo de Humana (tiene estudio de grabación). Los primeros 14 ya están (ver Videos, sección 4) |
 
 Las rutas actuales (Nexo, Cutaquig, Formación comercial) siguen. Los módulos actuales del método Humana se archivan cuando la nueva estructura esté publicada; no se borran.
 

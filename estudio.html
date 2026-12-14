@@ -257,7 +257,7 @@ function claveFoco(el){ if(!el||el===document.body||!root.contains(el)) return n
 function volverFoco(k){ if(!k) return; try{ var el=document.querySelector(k); if(el && !el.disabled){ el.focus({preventScroll:true}); return; } }catch(e){} }
 auth.onAuthStateChanged(function(u){
   yo=u;
-  if(!u){ root.innerHTML=''; location.replace('index.html'); return; }
+  if(!u){ root.innerHTML=''; location.replace('index.html?volver=estudio.html'); return; }
   if(EDITORES.indexOf((u.email||'').toLowerCase())<0){ root.innerHTML=''; location.replace('index.html'); return; }
   document.getElementById('topbar').style.display='';
   document.getElementById('who').textContent=u.email;

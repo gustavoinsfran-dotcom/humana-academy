@@ -1,0 +1,57 @@
+/* =====================================================================
+   Humana Academy — certificado (diciembre de 2026).
+   Un solo diseño para la portada (vista previa) y para adentro (Certificados).
+   Identidad método Humana: tinta, magenta, círculos de la Doctrina, Arimo y Bodoni Moda.
+   Se imprime en A4 apaisado.
+   ===================================================================== */
+.hcert{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:1.414/1;box-sizing:border-box;padding:3.9% 4.2% 3.3%;border-radius:10px;background:#fff;color:#433B48;font-family:var(--mh-sans);text-align:left;
+  box-shadow:inset 0 0 0 1px #E8E2E6,inset 0 0 0 11px #fff,inset 0 0 0 12px #CFA9BC,0 40px 70px -34px rgba(23,15,30,.45)}
+.hcert::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1%;min-width:5px;background:#170F1E}
+.hcert::after{content:'';position:absolute;left:0;top:0;width:1%;min-width:5px;height:38%;background:#D43380}
+.hcert>*:not(.hcert-sello){position:relative}
+.hcert-sello{position:absolute;right:-17cqw;bottom:-24cqw;width:62cqw;height:62cqw;overflow:visible;pointer-events:none}
+.hcert-sello circle{fill:none;stroke:#D43380;stroke-opacity:.16;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.hcert-cab{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.hcert-k{font-size:2.2cqw;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#9A2F63}
+.hcert .mh-logo{font-size:3cqw}
+.hcert-h{margin:3cqw 0 0;font-size:5.4cqw;line-height:1;letter-spacing:-.03em;color:#170F1E}
+.hcert-s{margin:2.2cqw 0 0;font-size:2.4cqw;color:#686070}
+.hcert-n{margin:.6cqw 0 0;font-family:var(--mh-serif);font-style:italic;font-weight:500;font-size:8.4cqw;line-height:1.05;letter-spacing:-.01em;color:#170F1E;overflow:hidden}
+.hcert-n span{display:inline-block;padding-bottom:.6cqw;border-bottom:1px solid #CFA9BC}
+.hcert-mods{list-style:none;margin:1.2cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6cqw 3cqw;max-width:80%}
+.hcert-mods li{display:flex;align-items:baseline;gap:1.2cqw;font-size:2.5cqw;font-weight:700;line-height:1.3;color:#170F1E}
+.hcert-mods span{font-family:var(--mh-serif);font-style:italic;font-weight:500;font-size:3.4cqw;line-height:1;color:#D43380;min-width:2.4cqw}
+.hcert .hcert-pie{position:absolute;left:6%;right:6%;bottom:6.5%;display:flex;justify-content:space-between;gap:3cqw;padding-top:1.6cqw;border-top:1px solid #E8E2E6;font-size:2.1cqw;line-height:1.4;color:#686070}
+.hcert-pie b{display:block;font-size:1.7cqw;letter-spacing:.14em;text-transform:uppercase;color:#170F1E}
+.hcert-pie span:last-child{text-align:right}
+
+/* portada: presentación animada (opacidad y transform) */
+.cert3-esc{position:relative;margin:0;perspective:1400px}
+.cert3-esc .cert-tag{position:absolute;z-index:2;top:-14px;left:22px;right:auto}
+.pub .cert3-esc.hv-obs.hv-obs.hv-obs{opacity:1;transform:none}
+.cert3-esc .hcert{opacity:0;transform:rotateX(14deg) rotateZ(-3deg) translateY(40px) scale(.94);transform-origin:50% 100%;transition:opacity .8s var(--mh-ease),transform 1.2s var(--mh-ease)}
+.cert3-esc.on .hcert{opacity:1;transform:rotate(-1.2deg)}
+.cert3-esc .hcert-sello circle{transform:scale(.6);opacity:0;transform-box:fill-box;transform-origin:center;transition:transform 1.4s var(--mh-ease),opacity 1s ease;transition-delay:calc(.5s + var(--i) * .12s)}
+.cert3-esc.on .hcert-sello circle{transform:none;opacity:1}
+.cert3-esc .hcert-n span{transform:translateY(110%);transition:transform 1s var(--mh-ease) .7s}
+.cert3-esc.on .hcert-n span{transform:none}
+.cert3-esc .hcert-mods li{opacity:0;transform:translateX(-10px);transition:opacity .5s ease,transform .6s var(--mh-ease);transition-delay:calc(1s + var(--j,0) * .08s)}
+.cert3-esc.on .hcert-mods li{opacity:1;transform:none}
+.cert3-esc .hcert-mods li:nth-child(2){--j:1}.cert3-esc .hcert-mods li:nth-child(3){--j:2}.cert3-esc .hcert-mods li:nth-child(4){--j:3}.cert3-esc .hcert-mods li:nth-child(5){--j:4}.cert3-esc .hcert-mods li:nth-child(6){--j:5}
+.cert3-esc:hover .hcert{transform:rotate(0) translateY(-6px)}
+@media (prefers-reduced-motion: reduce){
+  .cert3-esc .hcert,.cert3-esc .hcert-sello circle,.cert3-esc .hcert-n span,.cert3-esc .hcert-mods li{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* adentro: Certificados → Humana Academy */
+.hcert-vista{max-width:900px;margin:0 auto}
+.hcert-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 24px}
+.hcert-vista .hcert{box-shadow:inset 0 0 0 1px #E8E2E6,inset 0 0 0 11px #fff,inset 0 0 0 12px #CFA9BC,var(--mh-sh-2)}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{background:#fff!important}
+  body.mh header.top,body.mh footer.pie,body.mh .mhead,body.mh .hcert-acts,body.mh #publica,body.mh .mh-toast,body.mh .mh-skip{display:none!important}
+  body.mh main#app section.blk{padding:0!important}
+  .hcert-vista{max-width:none}
+  .hcert-vista .hcert{border-radius:0;box-shadow:inset 0 0 0 1px #E8E2E6,inset 0 0 0 11px #fff,inset 0 0 0 12px #CFA9BC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
