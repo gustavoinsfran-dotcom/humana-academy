@@ -258,6 +258,10 @@ const PAGINAS = [
   const videos = path.join(DIR, 'videos.pruebas.js');
   if (fs.existsSync(videos)) await require(videos)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
 
+  /* ---------- Índice lateral de lectura ---------- */
+  const indice = path.join(DIR, 'indice.pruebas.js');
+  if (fs.existsSync(indice)) await require(indice)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
   await browser.close();
   const mal = resultados.filter(r => !r.ok);
   console.log(`\n${resultados.length - mal.length} de ${resultados.length} pruebas pasaron.` + (mal.length ? ` ${mal.length} fallaron:` : ''));
