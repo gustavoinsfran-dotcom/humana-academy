@@ -43,13 +43,15 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
 
   /* ---------- Fidelidad al material de Karina ---------- */
   await prueba('academia: cada frase cargada existe en el material de Karina', async () => {
-    const fuente = normal(fs.readFileSync(path.join(RAIZ, 'docs/karina/material-karina.md'), 'utf8'));
+    /* Única diferencia con el original, aprobada por Gus (14/12/2026): como en los videos, el 112 pasa a "teléfono de emergencias de tu lugar". */
+    const md = fs.readFileSync(path.join(RAIZ, 'docs/karina/material-karina.md'), 'utf8');
+    const fuente = normal(md), fuente112 = normal(md.replace(/\b112\b/g, 'teléfono de emergencias de tu lugar'));
     const faltan = [];
     const revisar = (t, donde) => textoES(t).split(/\n+/).forEach(linea => {
       linea.split(/(?<=[.:;?])\s+/).forEach(fr => {
         const n = normal(fr).replace(/^\d+\.\s*/, '');
         if (n.length < 12) return;
-        if (fuente.indexOf(n) < 0 && !enOrden(fuente, n)) faltan.push(donde + ': ' + fr.slice(0, 90));
+        if (fuente.indexOf(n) < 0 && !enOrden(fuente, n) && fuente112.indexOf(n) < 0 && !enOrden(fuente112, n)) faltan.push(donde + ': ' + fr.slice(0, 90));
       });
     });
     BORR.forEach(d => {
@@ -242,7 +244,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await page.evaluate(() => abrir('curso-insuficiencia-cardiaca'));
     await listo(page, '.ac-sec');
     let t = await page.textContent('#app');
-    esperar(/se llama al 112 sin esperar/.test(t) && !/SAME/.test(t), 'España no ve el 112');
+    esperar(/se llama al teléfono de emergencias de tu lugar sin esperar/.test(t) && /patata/.test(t) && !/SAME|\b112\b/.test(t), 'España no ve el teléfono de emergencias o su léxico');
     esperar(await page.evaluate(() => document.documentElement.lang) === 'es-ES', 'lang no es es-ES');
     await ctx.close();
     ({ ctx, page } = await abrir('alumna', 'index.html', 'escritorio', { db }));
@@ -250,11 +252,11 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     await page.evaluate(() => abrir('curso-insuficiencia-cardiaca'));
     await listo(page, '.ac-sec');
     t = await page.textContent('#app');
-    esperar(/107 \(SAME\) o 911/.test(t) && !/112/.test(t), 'Argentina no ve 107 (SAME) o 911');
+    esperar(/se llama al teléfono de emergencias de tu lugar sin esperar/.test(t) && !/SAME|\b112\b/.test(t), 'Argentina no ve el teléfono de emergencias de tu lugar');
     esperar(/con papa y verduras/.test(t), 'Argentina no ve "papa"');
     await page.click('#paisbtn');
     await page.waitForTimeout(200);
-    esperar(/se llama al 112 sin esperar/.test(await page.textContent('#app')), 'El botón no cambia a España');
+    esperar(/con patata y verduras/.test(await page.textContent('#app')), 'El botón no cambia a España');
     esperar(await page.evaluate(() => JSON.parse(localStorage.getItem('ha_pais'))) === 'es', 'No guarda ha_pais');
     await sinErrores(page);
     await ctx.close();

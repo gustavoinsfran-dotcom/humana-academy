@@ -318,7 +318,8 @@ docs.append({'id': 'patologia-insuficiencia-cardiaca', 'tipo': 'patologia', 'mod
 # El piloto anterior (caso Antonio) queda archivado: no se borra.
 import re, html as _html
 CURSO_DOCX = 'Humana Academy Insuficiencia Cardiaca.docx'
-E112_CURSO = '[[112|107 (SAME) o 911]]'
+# Como en los videos de Karina (diciembre de 2026): la misma frase en España y en Argentina.
+E112_CURSO = 'teléfono de emergencias de tu lugar'
 # Léxico Argentina, en este orden. Solo palabras y voseo de las instrucciones; nunca contenido clínico, dosis ni referencias.
 AR_CURSO = [
   (r'\b112\b', E112_CURSO),
