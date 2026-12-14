@@ -254,6 +254,10 @@ const PAGINAS = [
   const invitaciones = path.join(DIR, 'invitaciones.pruebas.js');
   if (fs.existsSync(invitaciones)) await require(invitaciones)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser, SEMILLA });
 
+  /* ---------- Videos de la Academy (diciembre de 2026) ---------- */
+  const videos = path.join(DIR, 'videos.pruebas.js');
+  if (fs.existsSync(videos)) await require(videos)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
+
   /* ---------- Índice lateral de lectura ---------- */
   const indice = path.join(DIR, 'indice.pruebas.js');
   if (fs.existsSync(indice)) await require(indice)({ prueba, abrir, listo, foto, axe, sinErrores, sinDesborde, esperar, PERSONAS, browser });
