@@ -12,7 +12,7 @@ academia.html lo muestra directo; el Estudio lo trae a la base para editarlo.
 import json, os
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-E112 = '[[112 en España|107 (SAME) o 911, según la jurisdicción]]'
+E112 = 'teléfono de emergencias de tu lugar'  # neutral, igual para todos (decisión de Gus, 14/12/2026)
 
 def p(*xs): return ''.join('<p>' + x + '</p>' for x in xs)
 def ul(*xs): return '<ul>' + ''.join('<li>' + x + '</li>' for x in xs) + '</ul>'
@@ -265,7 +265,7 @@ IC_ESC = {
    'Registro de capacidad funcional, objetivos, tolerancia, incidencias y resultados.'),
  'cuidadores': ('Comprender la enfermedad en lenguaje cotidiano y observar sin asumir funciones sanitarias.',
    'Identificar respiración distinta de lo habitual, más almohadas, hinchazón, cansancio, cambios de peso si se ha indicado medirlo y dificultad para actividades habituales.',
-   'En Antonio: anotar cambios con fecha, seguir tareas asignadas, informar por la app o teléfono indicado; ante emergencia llamar al [[112|107 (SAME) o 911, según la jurisdicción]].',
+   'En Antonio: anotar cambios con fecha, seguir tareas asignadas, informar por la app o teléfono indicado; ante emergencia llamar al teléfono de emergencias de tu lugar.',
    ['¿Qué tres cambios contarías al equipo?', '¿Qué NO [[debes|debés]] hacer con la medicación?'],
    'App cuidador: tareas, observaciones, mensajes y avisos según circuito.'),
  'pacientes': ('Reconocer el estado habitual, participar en autocuidado y solicitar ayuda oportunamente.',
@@ -300,7 +300,7 @@ docs.append({'id': 'patologia-insuficiencia-cardiaca', 'tipo': 'patologia', 'mod
      + '<h3>Tratamiento y cuidados</h3>' + p('El tratamiento depende del fenotipo, situación clínica, función renal, potasio, presión arterial y tolerancia. Incluye terapias farmacológicas indicadas, control de congestión, educación, actividad adaptada y seguimiento. Los cambios de medicación requieren prescripción o instrucciones individualizadas.')
      + '<h3>Qué es estar estable</h3>' + p('Síntomas y capacidad funcional próximos al basal, sin congestión progresiva, sin cambios relevantes de constantes y con un plan terapéutico tolerado. Estabilidad no significa ausencia de enfermedad.')
      + '<h3>Microcambios</h3>' + p('Peso respecto al basal, disnea habitual frente a nueva disnea, ortopnea, edemas, fatiga, tolerancia al esfuerzo, somnolencia, ingesta y adherencia. Los umbrales se personalizan; no aplicar un único valor universal.')
-     + '<h3>Respuesta escalonada</h3>' + p('Cambios leves: registrar y comunicar por circuito establecido. Deterioro progresivo: valoración clínica pronta. Disnea intensa en reposo, dolor torácico persistente, síncope, confusión aguda grave o signos de hipoperfusión: activar emergencias ([[112 en España|107 (SAME) o 911, según la jurisdicción]]).')
+     + '<h3>Respuesta escalonada</h3>' + p('Cambios leves: registrar y comunicar por circuito establecido. Deterioro progresivo: valoración clínica pronta. Disnea intensa en reposo, dolor torácico persistente, síncope, confusión aguda grave o signos de hipoperfusión: activar emergencias (teléfono de emergencias de tu lugar).')
      + '<h3>Comunicación</h3>' + p('Describir qué cambió, desde cuándo, comparación con basal, constantes disponibles, medicación tomada, síntomas acompañantes y acción ya realizada. Evitar conclusiones diagnósticas por personas no facultadas.')
      + '<h3>Resultados</h3>' + p('Registrar problema inicial, intervención, respuesta observada, pruebas, cambio de tratamiento, derivación/[[ingreso|internación]] y estado pendiente. Mejoría clínica no prueba por sí sola el diagnóstico inicial.')),
    sec('circuito', '3. Circuito de trabajo', ol('Paciente / cuidador', 'Observación y registro', 'Valoración profesional', 'Decisión y plan', 'Resultado y revisión'), grafico=True),

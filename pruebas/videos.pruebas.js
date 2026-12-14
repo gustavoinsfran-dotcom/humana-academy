@@ -29,6 +29,13 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     esperar(total < 200 * 1024 * 1024, 'Los videos suman más de 200 MB');
   });
 
+  /* Decisión de Gus (14/12/2026): el teléfono de emergencias es neutral, igual para todos, como en los videos. */
+  await prueba('emergencias: ningún texto dice 112 ni 107 (SAME) o 911', async () => {
+    const txt = ['academia-contenido.json', 'index.html'].map(x => fs.readFileSync(path.join(RAIZ, x), 'utf8')).join(' ').replace(/<[^>]+>/g, ' ');
+    const m = txt.match(/.{0,50}(\b112\b|SAME\)).{0,30}/g) || [];
+    esperar(!m.filter(x => !/1120px|\d112|112\d/.test(x)).length, 'Todavía dice 112 o SAME: ' + m.slice(0, 3).join(' | '));
+  });
+
   await prueba('videos: el service worker no los guarda en caché', async () => {
     const sw = fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8');
     esperar(/\\\.mp4/.test(sw) && sw.indexOf('mp4') < sw.indexOf('respondWith'), 'sw.js no deja pasar los .mp4 a la red');

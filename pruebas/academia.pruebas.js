@@ -45,7 +45,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
   await prueba('academia: cada frase cargada existe en el material de Karina', async () => {
     /* Única diferencia con el original, aprobada por Gus (14/12/2026): como en los videos, el 112 pasa a "teléfono de emergencias de tu lugar". */
     const md = fs.readFileSync(path.join(RAIZ, 'docs/karina/material-karina.md'), 'utf8');
-    const fuente = normal(md), fuente112 = normal(md.replace(/\b112\b/g, 'teléfono de emergencias de tu lugar'));
+    const fuente = normal(md), fuente112 = normal(md.replace(/112 en España/g, 'teléfono de emergencias de tu lugar').replace(/\b112\b/g, 'teléfono de emergencias de tu lugar'));
     const faltan = [];
     const revisar = (t, donde) => textoES(t).split(/\n+/).forEach(linea => {
       linea.split(/(?<=[.:;?])\s+/).forEach(fr => {
