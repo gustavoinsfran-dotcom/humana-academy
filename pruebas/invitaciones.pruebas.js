@@ -211,8 +211,14 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
         return g.innerText + ' ' + Array.from(g.querySelectorAll('input')).map(i => (i.placeholder || '') + ' ' + (i.getAttribute('aria-label') || '')).join(' ');
       });
       esperar(!DOM.test(t), donde + ': nombra un dominio: ' + (t.match(DOM) || [''])[0]);
-      const small = await page.textContent('#fbgate .small');
-      esperar(small.trim() === 'Entrá con tu correo y tu contraseña.', donde + ': texto debajo de «Olvidé mi contraseña»: ' + small);
+      const small = await page.$('#fbgate .small');
+      if (donde === 'Entrar') {
+        esperar(!small, 'Entrar: repite «Entrá con tu correo y tu contraseña.» debajo de «Olvidé mi contraseña»');
+        esperar((await page.textContent('#fbgate .sub')).trim() === 'Entrá con tu correo y tu contraseña.', 'Entrar: subtítulo');
+      } else {
+        const t = small ? await small.textContent() : '';
+        esperar(t.trim() === 'Entrá con tu correo y tu contraseña.', donde + ': texto debajo del enlace: ' + t);
+      }
     }
     const { ctx, page } = await abrir(null, 'index.html#ingresar');
     await listo(page, '#fbgate.on input[type=email]');

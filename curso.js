@@ -69,8 +69,8 @@
   /* ---------- transformaciones sobre el texto ya pintado (sin cambiar palabras) ---------- */
   /* Aplica f a los tramos de texto de un HTML (fuera de etiquetas). */
   function enTexto(h, f){ return h.split(/(<[^>]+>)/).map(function(x){ return x.charAt(0)==='<'?x:f(x); }).join(''); }
-  /* Reglas que van siempre resaltadas: llamar al 112 (107/911) sin esperar, de inmediato, valoración urgente. */
-  var RE_URG=/(\b112\b|107 \(SAME\) o 911|sin esperar|de inmediato|valoración urgente)/;
+  /* Reglas que van siempre resaltadas: llamar al teléfono de emergencias (antes 112 o 107/911), sin esperar, de inmediato, valoración urgente. */
+  var RE_URG=/(teléfono de emergencias de tu lugar|\b112\b|107 \(SAME\) o 911|sin esperar|de inmediato|valoración urgente)/;
   function resaltar(el){
     el.innerHTML=enTexto(el.innerHTML, function(t){
       if(!RE_URG.test(t)) return t;

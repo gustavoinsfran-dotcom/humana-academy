@@ -30,7 +30,7 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
       esperar((await page.$$('#escuelas .esc3-ico svg')).length === 6, 'Faltan los íconos de las escuelas');
       const txt = await page.textContent('#publica');
       esperar(!/\d+\s*(alumn|estudiant|egresad)|testimonio|\$\s?\d|precio/i.test(txt), 'Hay cifras de alumnos, testimonios o precios');
-      esperar(/107 \(SAME\) o 911/.test(txt) && /¿Querés/.test(txt), 'Sin la versión Argentina por defecto');
+      esperar(/llamar al teléfono de emergencias de tu lugar/.test(txt) && /¿Querés/.test(txt), 'Sin la versión Argentina por defecto');
       await foto(page, 'publica-' + pantalla);
       await sinDesborde(page);
       await axe(page, 'portada pública ' + pantalla);
@@ -145,11 +145,11 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
     const { ctx, page } = await abrir(null, 'index.html', 'escritorio', { ls: { ha_pais: '"es"' } });
     await listo(page, '#publica #pub-h1');
     let t = await page.textContent('#publica');
-    esperar(/¿Quieres formar/.test(t) && /llamar al 112/.test(t), 'España no ve su versión');
+    esperar(/¿Quieres formar/.test(t) && /llamar al teléfono de emergencias de tu lugar/.test(t) && !/\b112\b/.test(t), 'España no ve su versión');
     esperar(/Fisioterapia/.test(await page.textContent('.ap2-escs')), 'La demo no dice Fisioterapia');
     await page.click('#pub-pais');
     t = await page.textContent('#publica');
-    esperar(/¿Querés formar/.test(t) && /107 \(SAME\)/.test(t), 'El botón no pasa a la versión Argentina');
+    esperar(/¿Querés formar/.test(t) && /llamar al teléfono de emergencias de tu lugar/.test(t) && !/SAME/.test(t), 'El botón no pasa a la versión Argentina');
     esperar(/España/.test(await page.textContent('#pub-pais')), 'El botón no cambia de texto');
     await ctx.close();
   });

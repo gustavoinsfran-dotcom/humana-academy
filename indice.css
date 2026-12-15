@@ -1,0 +1,81 @@
+/* Humana Academy · índice lateral de lectura (indice.js). Paleta método Humana; movimiento solo con opacidad y transform. */
+
+/* ---------- Títulos de destino: que no queden debajo de la cabecera fija ---------- */
+.mh .ix-dest{scroll-margin-top:96px}
+.mh .ix-dest:focus{outline:none}
+.mh .ix-dest:focus-visible{outline:2px solid var(--mh-accent);outline-offset:4px;border-radius:4px}
+
+/* ---------- Escritorio: columna a la derecha ---------- */
+.mh .ix{display:none}
+@media (min-width:1100px){
+  .mh .ix-con{display:grid;grid-template-columns:minmax(0,760px) 240px;column-gap:56px;justify-content:center;align-items:start}
+  .mh .ix-con>.reading{margin:0;min-width:0}
+  .mh .ix{display:flex;flex-direction:column;position:sticky;top:96px;margin-top:44px;max-height:calc(100vh - 120px)}
+}
+.mh .ix-k{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mh-accent-ink);margin:0 0 10px}
+
+/* Barra de avance */
+.mh .ix-barra{position:relative;height:3px;border-radius:3px;background:var(--mh-line);overflow:hidden;margin:0 0 14px;flex:none}
+.mh .ix-barra i{position:absolute;inset:0;background:#D43380;transform:scaleX(0);transform-origin:0 50%;border-radius:inherit}
+
+/* Lista */
+.mh .ix-l{list-style:none;margin:0;padding:0 4px 0 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mh .ix-i{position:relative}
+.mh .ix-i a{display:flex;gap:12px;align-items:flex-start;padding:7px 0 7px 2px;color:var(--mh-ink-2);font-size:14.5px;line-height:1.4;text-decoration:none;border-radius:6px}
+@media (hover:hover){.mh .ix-i a:hover .ix-t{color:var(--mh-accent-ink);text-decoration:underline;text-underline-offset:3px}}
+.mh .ix-i a:focus-visible{outline:2px solid var(--mh-accent);outline-offset:2px}
+/* Marca: anillo vacío, actual (anillo magenta con punto) y leída (círculo lleno con tilde) */
+.mh .ix-p{position:relative;flex:none;width:14px;height:14px;margin-top:2.5px;border-radius:50%;border:1.5px solid var(--mh-line-2);background:var(--mh-surface);box-sizing:border-box}
+.mh .ix-p::before{content:'';position:absolute;inset:2px;border-radius:50%;background:#D43380;transform:scale(0);transition:transform .25s var(--mh-ease)}
+.mh .ix-p::after{content:'';position:absolute;left:3.6px;top:1.6px;width:3px;height:6px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) scale(0);opacity:0;transition:opacity .2s,transform .25s var(--mh-ease)}
+.mh .ix-i::before{content:'';position:absolute;left:8.25px;top:16.5px;bottom:-16.5px;width:1.5px;background:var(--mh-line)}
+.mh .ix-i:last-child::before{display:none}
+.mh .ix-p{z-index:1}
+.mh .ix-i.leida::before{background:#D43380}
+.mh .ix-i.leida .ix-p{border-color:#D43380;background:#D43380}
+.mh .ix-i.leida .ix-p::after{opacity:1;transform:rotate(45deg) scale(1)}
+.mh .ix-i.leida .ix-t{color:var(--mh-mut)}
+.mh .ix-i.actual .ix-p{border-color:#D43380}
+.mh .ix-i.actual .ix-p::before{transform:scale(1)}
+.mh .ix-i.actual a{color:var(--mh-accent-ink);font-weight:700}
+
+/* ---------- Celular y tableta: botón fijo y panel ---------- */
+.mh .ix-btn{display:none}
+@media (max-width:1099px){
+  .mh .ix-btn{display:inline-flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:300;
+    min-height:48px;padding:0 20px 0 16px;border:0;border-radius:var(--mh-pill);background:#170F1E;color:#fff;font:700 15px/1 var(--mh-sans);
+    box-shadow:0 10px 28px rgba(23,15,30,.28);cursor:pointer;overflow:hidden;animation:ix-sube .35s var(--mh-ease) both}
+  .mh .ix-btn svg{width:18px;height:18px;fill:#fff}
+  .mh .ix-btn:focus-visible{outline:3px solid #D43380;outline-offset:3px}
+  .mh .ix-btn-av{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
+  .mh .ix-btn-av b{position:absolute;inset:0;background:#D43380;transform:scaleX(0);transform-origin:0 50%}
+  body.mh.ix-on main#app{padding-bottom:76px}
+  body.mh.ix-abierto .ix-btn{opacity:0}
+}
+@keyframes ix-sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.mh .ix-hoja{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:min(78vh,640px);padding:0;border:0;
+  border-radius:22px 22px 0 0;background:var(--mh-surface);color:var(--mh-ink-2);box-shadow:0 -18px 48px rgba(23,15,30,.22)}
+.mh .ix-hoja[open]{display:flex;animation:ix-hoja .3s var(--mh-ease) both}
+.mh .ix-hoja::backdrop{background:rgba(23,15,30,.42)}
+@keyframes ix-hoja{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}
+.mh .ix-hoja-in{display:flex;flex-direction:column;width:100%;min-height:0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px))}
+.mh .ix-hoja-in::before{content:'';display:block;width:40px;height:4px;border-radius:4px;background:var(--mh-line-2);margin:0 auto 6px;flex:none}
+.mh .ix-hoja-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.mh .ix-hoja-t{margin:0;font-size:19px;color:var(--mh-ink)}
+.mh .ix-cerrar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:transparent;color:var(--mh-ink);cursor:pointer}
+.mh .ix-cerrar svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.mh .ix-cerrar:hover{background:var(--mh-surface-2)}
+.mh .ix-cerrar:focus-visible{outline:2px solid var(--mh-accent);outline-offset:1px}
+.mh .ix-hoja .ix-barra{margin:6px 0 10px}
+.mh .ix-hoja .ix-l{min-height:0}
+.mh .ix-hoja .ix-i a{min-height:44px;box-sizing:border-box;padding:10px 0 10px 2px;font-size:16px}
+.mh .ix-hoja .ix-p{margin-top:4px}
+.mh .ix-hoja .ix-i::before{top:21px;bottom:-21px}
+
+/* Reducir movimiento: sin animaciones (también lo cubre metodo.css). */
+@media (prefers-reduced-motion:reduce){
+  .mh .ix-btn,.mh .ix-hoja[open]{animation:none}
+  .mh .ix-p::before,.mh .ix-p::after{transition:none}
+}
+@media print{.mh .ix,.mh .ix-btn,.mh .ix-hoja{display:none!important}.mh .ix-con{display:block}}

@@ -116,7 +116,7 @@
     h+='<button type="submit" class="mh-btn pri" id="fbBtn">'+(esLogin?'Entrar':'Crear mi cuenta')+'</button>'
       +'<div class="msg" id="fbMsg" role="alert" aria-live="assertive"></div></form></div>';
     h+='<button type="button" class="lnk" onclick="__fbReset()">'+(esLogin?'Olvidé mi contraseña':'Ya tengo cuenta pero no tengo contraseña')+'</button>';
-    h+='<p class="small">Entrá con tu correo y tu contraseña.</p>';
+    if(!esLogin) h+='<p class="small">Entrá con tu correo y tu contraseña.</p>';
     if(window.HA_volverPortada) h+='<button type="button" class="lnk" id="fbPortada" onclick="HA_volverPortada()">Volver a la portada</button>';
     h+='</div></div></div>';
     gate.innerHTML=h; showGate();
