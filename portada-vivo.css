@@ -121,7 +121,7 @@
 @media(max-width:380px){.hero-disp{height:500px}}
 
 /* ---------- 5 · cómo se aprende: fija mientras pasan los cinco pasos ---------- */
-.pub-pasos2{position:relative;background:#F8ECF2}
+.pub-pasos2{position:relative;background:var(--mh-bg)}
 .p2-pista{position:relative;height:440vh}
 .p2-fijo{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;align-items:center;overflow:hidden}
 .p2-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center;width:100%;height:100%;padding-top:28px;padding-bottom:28px;box-sizing:border-box}
@@ -133,7 +133,7 @@
 .p2-lista li:not(.on) .p2-t,.p2-lista li:not(.on) p{color:#686070}
 .p2-lista li:not(.on) .p2-t{font-weight:400}
 .p2-b{display:flex;align-items:center;gap:16px;width:100%;min-height:48px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:#170F1E}
-.p2-n{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;flex-shrink:0;border:1.5px solid #D43380;background:#F8ECF2;font:500 italic 22px/1 var(--mh-serif);color:#9A2F63;transition:transform .4s var(--mh-ease)}
+.p2-n{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;flex-shrink:0;border:1.5px solid #D43380;background:var(--mh-bg);font:500 italic 22px/1 var(--mh-serif);color:#9A2F63;transition:transform .4s var(--mh-ease)}
 .p2-lista li.on .p2-n{background:#D43380;color:#fff;transform:scale(1.08)}
 .p2-t{font-size:21px;letter-spacing:-.02em;font-weight:700}
 .p2-lista p{margin:0 0 10px 60px;font-size:15.5px;line-height:1.5;color:#433B48;max-width:42ch}
@@ -223,13 +223,20 @@
 .esc-cb.s4 .cert2{opacity:1;transform:none}
 @media(max-width:860px){.cert2{padding:22px 20px}.cert2-n{font-size:30px}.cert2-pie{flex-direction:column;align-items:flex-start}}
 
-/* ---------- celular: el texto arriba y el teléfono abajo ---------- */
+/* ---------- celular: el texto arriba y el teléfono abajo ----------
+   Sin fijar la sección (antes parecía que la página se trababa): se baja como cualquier otra.
+   Los pasos avanzan solos, con una barra de tiempo; un toque en un número elige el paso. */
+.p2-ayuda,.p2-reloj{display:none}
 @media(max-width:860px){
-  .p2-pista{height:460vh}
-  .p2-fijo{height:calc(100vh - 68px);height:calc(100svh - 68px);align-items:stretch}
-  .p2-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;padding-top:0;padding-bottom:0}
-  .p2-tx{padding-top:16px}
-  .p2-disp{margin-bottom:12px}
+  .p2-pista{height:auto}
+  .p2-fijo{position:relative;top:auto;height:auto;overflow:visible;display:block}
+  .p2-grid{grid-template-columns:1fr;grid-template-rows:auto auto;gap:8px;padding-top:56px;padding-bottom:56px}
+  .p2-tx{padding-top:0}
+  .p2-disp{height:560px;margin-bottom:0}
+  .p2-ayuda{display:block;order:2;flex-basis:100%;margin:10px 0 0;font-size:13px;line-height:1.4;color:#686070}
+  .p2-manual .p2-ayuda,.p2-manual .p2-reloj{visibility:hidden}
+  .p2-reloj{display:block;height:3px;margin:12px 0 4px;border-radius:3px;background:#E4C9D6;overflow:hidden}
+  .p2-reloj i{display:block;height:100%;background:#D43380;transform-origin:left;transform:scaleX(0)}
   .pub .pub-pasos2 .pub-h2{font-size:26px;margin:4px 0 12px}
   .p2-lista{display:flex;flex-wrap:wrap;gap:8px}
   .p2-lista::before,.p2-lista::after{display:none}
@@ -241,7 +248,7 @@
   .p2-tm{display:inline;color:#170F1E}
   .p2-lista li .p2-n{opacity:.55}
   .p2-lista li.on .p2-n{opacity:1}
-  .p2-disp{height:auto;max-height:none;align-self:stretch;margin-right:0}
+  .p2-disp{max-height:none;align-self:stretch;margin-right:0}
   .tl2-lead{display:none}
 }
 
@@ -256,10 +263,12 @@
 /* el mouse encima pausa la demo; un clic o un toque la adelanta */
 .tocable .pant{cursor:pointer}
 
-/* ---------- bloques de color: tinta, blanco y tinte magenta, alternados ---------- */
-.pub #que-es,.pub #evaluacion,.pub #validado{background:#fff}
-.pub #como-funciona,.pub #certificado{background:#F8ECF2}
-.pub .pub-como .vh-hito{background:#F8ECF2}
+/* ---------- un solo fondo claro (feedback de diseño, 16/12/2026) ----------
+   La tinta queda solo en el bloque principal (hero) y en el pie. Las secciones se separan
+   con aire y una línea fina; la franja de troncos y el cierre para instituciones son los únicos acentos de color. */
+.pub #pub-main>section.vh-blk,.pub .pub-como,.pub .pub-cert{background:var(--mh-bg)}
+.pub #pub-main>section.vh-blk{border-top:1px solid var(--mh-line)}
+.pub .pub-como .vh-hito{background:var(--mh-bg)}
 /* al entrar en una sección, su color aparece desde el de la anterior (un velo que se desvanece) */
 .pub .blq{position:relative}
 .pub .blq>:not(.vh-sello):not(svg){position:relative;z-index:1}
@@ -284,17 +293,11 @@ html:not(.ha-publica) .ha-cursor{display:none}
 .pub .pub-como .vh-paso.on .num{transform:none}
 .pub .pub-como .vh-paso.on .num::after{transform:none}
 
-/* ---------- seis escuelas: color por escuela, el detalle se revela ---------- */
-.pub .esc3s .vh-sh p{color:#CACACA}.pub .esc3s .vh-sh h2{color:#fff}
+/* ---------- seis escuelas: un solo fondo para todas; el ícono las distingue (16/12/2026) ---------- */
 .esc3-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.esc3{--bg:#fff;--fg:#170F1E;--sub:#686070;--ic:#D43380;--icf:#fff;position:relative;overflow:hidden;min-height:330px;border-radius:24px;background:var(--bg);color:var(--fg);opacity:0;transform:translateY(24px);transition:opacity .7s var(--mh-ease),transform .8s var(--mh-ease);transition-delay:calc(var(--i) * .08s)}
+.esc3{--bg:#fff;--fg:#170F1E;--sub:#686070;--ic:#D43380;--icf:#fff;position:relative;overflow:hidden;min-height:360px;border-radius:24px;background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1px var(--mh-line);opacity:0;transform:translateY(24px);transition:opacity .7s var(--mh-ease),transform .8s var(--mh-ease);transition-delay:calc(var(--i) * .08s)}
 .esc3s.visto .esc3{opacity:1;transform:none}
-.e-medicos{--bg:#28449B;--fg:#fff;--sub:#E4DDE8;--ic:#fff;--icf:#28449B}
-.e-enfermeria{--bg:#9A2F63;--fg:#fff;--sub:#F8ECF2;--ic:#fff;--icf:#9A2F63}
-.e-kinesiologia{--bg:#fff}
-.e-cuidadores{--bg:#CACACA;--sub:#433B48;--ic:#170F1E;--icf:#fff}
-.e-pacientes{--bg:#F2DCE7;--sub:#5A3A4B;--ic:#9A2F63}
-.e-coordinacion{--bg:#170F1E;--fg:#fff;--sub:#CACACA;--ic:#D43380;box-shadow:inset 0 0 0 1.5px #D43380}
+@media (hover:hover){.esc3:hover{box-shadow:inset 0 0 0 1.5px #D43380}}
 .esc3-f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:26px;transition:transform .6s var(--mh-ease),opacity .4s ease}
 .esc3-ico{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--ic);color:var(--icf);margin-bottom:auto;transition:transform .5s var(--mh-ease)}
 .esc3-ico svg{width:38px;height:38px}
@@ -314,8 +317,10 @@ html:not(.ha-publica) .ha-cursor{display:none}
 @media (hover:hover){.esc3:hover .esc3-f{opacity:0;transform:translateY(-12%)}.esc3:hover .esc3-d{opacity:1;transform:none;visibility:visible}.esc3:hover .esc3-ico{transform:scale(1.08)}}
 .esc3.abierta .esc3-f{opacity:0;transform:translateY(-12%);visibility:hidden}
 .esc3.abierta .esc3-d{opacity:1;transform:none;visibility:visible}
-.esc3-d .esc3-cerrar{margin-top:12px}
-.esc3:focus-within{outline:2px solid #fff;outline-offset:3px}
+.esc3:focus-within{outline:2px solid #D43380;outline-offset:3px}
+/* Volver: botón con fondo propio, que no se pierde contra la tarjeta */
+.pub .esc3-d .esc3-cerrar{margin-top:16px;min-height:44px;padding:10px 22px;background:#170F1E;color:#fff;border-color:#170F1E}
+.pub .esc3-d .esc3-cerrar:hover{background:#D43380;border-color:#D43380}
 @media(max-width:960px){.esc3-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* celular: carrusel con desplazamiento horizontal dentro de la sección */
 @media(max-width:620px){
@@ -339,23 +344,20 @@ html:not(.ha-publica) .ha-cursor{display:none}
 .kq-foto{position:relative;margin:0;display:grid;place-items:center;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
 .pub .kq-foto.hv-obs.hv-obs.hv-obs{opacity:1;transform:none}
 .kq-anillos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.kq-anillos circle{fill:none;stroke:#fff;stroke-opacity:.22;stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(.7);opacity:0;transition:transform 1.6s var(--mh-ease),opacity 1.2s ease;transition-delay:calc(var(--i) * .14s)}
+.kq-anillos circle{fill:none;stroke:#170F1E;stroke-opacity:.14;stroke-width:1.2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transform:scale(.7);opacity:0;transition:transform 1.6s var(--mh-ease),opacity 1.2s ease;transition-delay:calc(var(--i) * .14s)}
 .kq-anillos circle:first-child{stroke:#D43380;stroke-opacity:.9;stroke-width:2}
 .kq-foto.on .kq-anillos circle{transform:none;opacity:1;animation:kq-resp 7s ease-in-out infinite;animation-delay:calc(1.8s + var(--i) * .5s)}
 @keyframes kq-resp{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-.kq-marco{position:relative;display:block;width:57%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#170F1E;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transform:scale(.86);opacity:0;transition:transform 1.3s var(--mh-ease) .2s,opacity 1s ease .2s}
+.kq-marco{position:relative;display:block;width:57%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#170F1E;box-shadow:0 30px 60px -28px rgba(23,15,30,.45);transform:scale(.86);opacity:0;transition:transform 1.3s var(--mh-ease) .2s,opacity 1s ease .2s}
 .kq-foto.on .kq-marco{transform:none;opacity:1}
 .kq-marco img{display:block;width:100%;height:100%;object-fit:cover}
-.kq-tx .mh-kicker{color:#F2C4DA}
-.pub .kq-nom{margin:12px 0 8px;font-size:clamp(44px,6vw,84px);font-weight:400;line-height:.98;letter-spacing:-.045em;color:#fff}
-.kq-nom em{display:block;font-family:var(--mh-serif);font-style:italic;font-weight:500;letter-spacing:-.03em;color:#D43380}
-.pub .kq-rol{margin:0 0 26px;font-size:16px;font-weight:700;letter-spacing:.02em;color:#F2C4DA}
-.pub .kq-f{margin:0 0 30px;max-width:44ch;font-size:clamp(19px,1.8vw,23px);line-height:1.45;color:#fff}
+.pub .kq-nom{margin:10px 0 8px}
+.kq-nom em{font-family:var(--mh-serif);font-style:italic;font-weight:500;letter-spacing:-.03em;color:#D43380}
+.pub .kq-rol{margin:0 0 24px}
+.pub .kq-f{margin:0 0 28px;max-width:44ch}
 .kq-cita{margin:0;padding-left:20px;border-left:2px solid #D43380;max-width:46ch}
-.kq-cita blockquote{margin:0;font-size:clamp(20px,2vw,26px);line-height:1.25;color:#fff}
-.kq-cita .vh-cita-k{display:block;font-family:var(--mh-sans);font-size:14px;font-weight:700;margin-bottom:8px;color:#F2C4DA}
-.kq-cita .vh-serif{color:#fff}
-.kq-cita figcaption{margin-top:10px;font-size:13.5px;color:#CACACA}
+.kq-cita blockquote{margin:0}
+.kq-cita figcaption{margin-top:10px}
 @media(max-width:860px){.pub .kq{padding:64px 0}.kq-g{grid-template-columns:1fr;gap:28px}.kq-foto{max-width:380px}}
 
 @media (prefers-reduced-motion: reduce){
@@ -366,3 +368,130 @@ html:not(.ha-publica) .ha-cursor{display:none}
   .esc3{opacity:1;transform:none}
   .ha-cursor{display:none}
 }
+
+/* =====================================================================
+   Escala tipográfica fija de la portada (feedback de diseño, 16/12/2026).
+   Un tamaño, un peso y un color por tipo de texto, iguales en todas las secciones:
+     Título principal   clamp(48–92px) · 400 · tinta (blanco en el hero) · acento Bodoni itálica magenta
+     Título de sección  clamp(30–44px) · 400 · tinta · acento Bodoni itálica magenta
+     Bajada / cita      24px (20px en celular) · 400 · tinta · la cita en Bodoni itálica
+     Título de tarjeta  20px · 700 · tinta
+     Entrada            19px (17px en celular) · 400 · #433B48
+     Cuerpo             17px · 400 · #433B48
+     Secundario         15px · 400 · #686070
+     Dato               13px · 400 · #686070 (700 cuando nombra algo)
+     Antetítulo         12px · 700 · mayúsculas · #9A2F63 (#F2C4DA sobre tinta)
+   Las pantallas de muestra (demos, certificado) son imágenes del producto y quedan fuera de la escala.
+   ===================================================================== */
+.pub{--t-dis:clamp(48px,6.4vw,92px);--t-h2:clamp(30px,3.4vw,44px);--t-sub:24px;--t-h3:20px;--t-lead:19px;--t-body:17px;--t-sec:15px;--t-dato:13px;--t-k:12px;
+  --c-tit:#170F1E;--c-txt:#433B48;--c-sec:#686070;--c-k:#9A2F63}
+@media(max-width:760px){.pub{--t-sub:20px;--t-lead:17px;--t-h3:19px}}
+
+/* antetítulo */
+.pub .mh-kicker,.pub .esc3-eje,.pub .pub-herr-k,.pub .esc3-para b,.pub .esc3-k b{font-size:var(--t-k);font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:var(--c-k)}
+.pub .vh-tinta .mh-kicker{color:#F2C4DA}
+
+/* título principal */
+.pub .hv2 .h1-a{font-size:var(--t-dis)}
+.pub .hv2 .h1-b{font-size:var(--t-sub);line-height:1.3;color:#E4DDE8}
+
+/* título de sección: todos iguales, también Karina y el cierre */
+.pub .pub-h2,.pub .vh-sh h2,.pub .pub-pasos2 .pub-h2,.pub .kq-nom,.pub .pub-inst h2{font-size:var(--t-h2);font-weight:400;line-height:1.1;letter-spacing:-.03em;color:var(--c-tit);white-space:normal}
+.pub .pub-h2 .vh-serif,.pub .vh-sh h2 .vh-serif,.pub .kq-nom em{font-family:var(--mh-serif);font-style:italic;font-weight:500;letter-spacing:-.02em;color:#D43380}
+.pub .pub-inst h2{color:#fff;max-width:22ch}
+
+/* bajada y citas */
+.pub .kq-cita blockquote{font-size:var(--t-sub);line-height:1.3;color:var(--c-tit)}
+.pub .pub-q{font-size:var(--t-lead);line-height:1.55;color:var(--c-tit)}
+.pub .kq-cita .vh-serif{font-family:var(--mh-serif);font-style:italic;font-weight:500;color:var(--c-tit)}
+.pub .pub-q{margin:24px 0 0;padding-left:20px;border-left:2px solid #D43380;max-width:46ch}
+
+/* título de tarjeta */
+.pub .vh-paso h3,.pub .esc3 h3,.pub .p2-t,.pub .pub-gob-t,.pub .pub-h3,.pub .pres b{font-size:var(--t-h3);font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--c-tit)}
+.pub .pub-como .vh-paso.actual h3{font-size:var(--t-h3)}
+.pub .esc3 h3{margin:6px 0 18px}
+.pub .pub-h3{margin:28px 0 8px}
+.pub .pres-ok b{color:var(--mh-ok)}.pub .pres-no b{color:var(--mh-err)}
+.pub .p2-lista li:not(.on) .p2-t{font-weight:700;color:var(--c-sec)}
+
+/* entrada */
+.pub .hv2 .lead,.pub .kq-f,.pub .pub-inst p{font-size:var(--t-lead);line-height:1.55;font-weight:400}
+.pub .kq-f{color:var(--c-txt)}
+.pub .hv2 .lead{color:#E4DDE8}
+.pub .pub-inst p{color:#fff}
+
+/* cuerpo */
+.pub .pub-p,.pub .vh-sh p,.pub .pub-check li,.pub .sedes li{font-size:var(--t-body);line-height:1.6;color:var(--c-txt)}
+.pub .pub-check li{color:var(--c-tit)}
+
+/* secundario */
+.pub .vh-paso p,.pub .p2-lista p,.pub .pub-gob dl,.pub .pub-herr li,.pub .esc3-d ol,.pub .esc3-para,.pub .kq-rol,.pub .firma b{font-size:var(--t-sec);line-height:1.5}
+.pub .vh-paso p,.pub .p2-lista li:not(.on) p,.pub .kq-rol{color:var(--c-sec);font-weight:400;letter-spacing:0}
+.pub .p2-lista li.on p{color:var(--c-txt)}
+
+/* dato */
+.pub .pres-k,.pub .pres-pie,.pub .pub-cifras span,.pub .firma span,.pub .kq-cita figcaption,.pub .esc3-k span,.pub .vh-paso .vh-para,.pub .vh-paso .vh-cuerpo>small,.pub .p2-ayuda{font-size:var(--t-dato);line-height:1.45;color:var(--c-sec)}
+.pub .pub-cifras span{color:#CACACA}
+.pub .pres-no .pres-k{color:var(--mh-err)}
+.pub .vh-paso .vh-est{font-size:var(--t-dato);font-weight:700;letter-spacing:0;text-transform:none;color:var(--c-k)}
+
+/* ---------- respaldo, en claro ---------- */
+.pub .pub-resp .vh-sello circle{stroke:#D43380;opacity:.12}
+.pub .sedes li{border:1px solid var(--mh-line);background:#fff;font-weight:700;color:var(--c-tit)}
+.pub .sedes li::before{box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 11px #D43380}
+.pub .pub-herr li{background:#fff;border:1px solid var(--mh-line);color:var(--c-tit)}
+
+/* ---------- escuelas, en claro: un ícono, un tratamiento ---------- */
+.pub .esc3-ico{background:#D43380;color:#fff}
+.pub .esc3-b{color:var(--c-tit);border-color:var(--c-tit)}
+.pub .esc3-d{padding:26px 26px 22px}
+.pub .esc3-d li::marker{color:#D43380}
+.pub .esc3-para,.pub .esc3-d ol{color:var(--c-tit)}
+
+/* ---------- camino de "Cómo funciona": la línea magenta acompaña el scroll ---------- */
+.pub .vh-sigue .vh-riel .hecho{height:auto;bottom:0;transform-origin:top;transform:scaleY(var(--avance,0))}
+.pub .vh-sigue .vh-hito{transition:transform .35s var(--mh-ease)}
+.pub .vh-sigue .vh-paso.ya .vh-hito{background:#D43380;border-color:#D43380}
+.pub .vh-sigue .vh-paso.act .vh-hito{transform:scale(1.35)}
+.pub .pub-como .vh-sigue .vh-paso .num{color:#CACACA}
+.pub .pub-como .vh-sigue .vh-paso.ya .num{color:#D43380}
+.pub .pub-como .vh-sigue .vh-paso.act::before{border-color:#D43380;box-shadow:var(--mh-sh-2)}
+.pub .pub-como .vh-sigue .vh-paso::after{content:'';position:absolute;inset:0 0 0 56px;border-radius:var(--mh-r-lg);border:1.5px solid #D43380;box-shadow:var(--mh-sh-2);opacity:0;transition:opacity .4s var(--mh-ease);pointer-events:none}
+.pub .pub-como .vh-sigue .vh-paso.act::after{opacity:1}
+@media(max-width:760px){.pub .pub-como .vh-sigue .vh-paso::after{left:34px}}
+
+@media (prefers-reduced-motion: reduce){
+  .pub .vh-sigue .vh-hito,.pub .pub-como .vh-sigue .vh-paso::after{transition:none!important}
+  .p2-ayuda,.p2-reloj{display:none!important}
+}
+
+/* las dos caras de la tarjeta comparten la misma celda: la tarjeta mide lo que la más alta, sin barra de desplazamiento */
+.esc3{display:grid;min-height:0}
+.esc3-f,.esc3-d{grid-area:1/1;position:relative;inset:auto}
+.esc3-d{overflow:visible}
+.esc3-f{min-height:300px}
+.pub .esc3-ico{width:64px;height:64px;background:#F8ECF2;color:#D43380;transition:transform .5s var(--mh-ease)}
+.pub .esc3-ico svg{width:32px;height:32px}
+.pub .esc3-para[hidden]{display:none!important}
+.pub .esc3-para+.esc3-k{margin-top:14px}
+.pub .esc3-k{margin:0 0 10px}
+.pub .esc3-k span{margin-left:6px}
+.pub .esc3-k b{display:inline}
+.pub .esc3-d ol{margin:0}
+.pub .esc3-d li{margin:0 0 4px}
+@media(max-width:620px){.esc3{min-height:0}.esc3-f{min-height:320px}}
+/* las secciones que dejaron de ser tinta conservan el recorte de sus sellos */
+.pub #pub-main>section.vh-blk{overflow:hidden}
+
+/* escala: botones, cifras y rueda de troncos con los mismos tokens */
+.pub{--t-cifra:48px}
+.pub .mh-btn,.pub .mh-btn.pub-hab2,.pub .esc3-b,.pub .esc3-d .esc3-cerrar{font-size:var(--t-sec)}
+.pub .esc3-b span{font-size:inherit}
+.pub .pub-como .vh-paso .num,.pub .pub-cifras b{font-size:var(--t-cifra)}
+.pub .p2-n{font-size:var(--t-h3)}
+.pub .vh-centro{font-size:var(--t-dato)}
+.pub .vh-centro .vh-serif{font-size:var(--t-h2)}
+.pub .vh-nodo .tx b{font-size:var(--t-sec)}
+.pub .vh-nodo .tx small{font-size:var(--t-dato)}
+@media(max-width:860px){.pub .pub-cifras b{font-size:38px}}
+@media(max-width:760px){.pub .pub-como .vh-paso .num{font-size:40px}.pub .vh-nodo .tx b{font-size:16px}.pub .vh-nodo .tx small{font-size:14px}}
