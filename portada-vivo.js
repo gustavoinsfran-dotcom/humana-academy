@@ -2,7 +2,8 @@
    Humana Academy — portada pública, rediseño (diciembre de 2026).
    - Dispositivo: se escala para entrar en su caja (notebook en escritorio, teléfono en celular).
    - Hero: el recorrido avanza, los anillos se llenan y la pregunta responde "Correcto", en bucle.
-   - Cómo se aprende: la sección queda fija; cada paso cambia la demo del dispositivo.
+   - Cómo se aprende: en escritorio la sección queda fija y el scroll cambia el paso.
+     En el celular no se fija (parecía trabada): los pasos avanzan solos y se eligen con un toque.
    - Cifras: 6 escuelas, 9 troncos comunes, 40 unidades (datos del material de Karina).
    Las demos corren solo mientras se ven. Con "reducir movimiento", cada demo queda en su estado final.
    ===================================================================== */
@@ -139,17 +140,31 @@
     escalar(caja);
     var F = { 'esc-fc': escFc, 'esc-tl': escTl, 'esc-ap': escAp, 'esc-reg': escReg, 'esc-cb': escCb };
     var TOT = { 'esc-fc': 6400, 'esc-tl': 6200, 'esc-ap': 15600, 'esc-reg': 5200, 'esc-cb': 7600 };
-    var escs = $$('.esc', caja).map(function(e){ var k = e.className.split(' ')[1]; return preparar(e, F[k](e), TOT[k]); });
+    var escs = $$('.esc', caja).map(function(e){ var k = e.className.split(' ')[1]; var x = preparar(e, F[k](e), TOT[k]); x.k = k; return x; });
     var act = -1, enVista = false;
+    /* celular: sin fijar; cada paso dura lo que su demo y pasa al siguiente, hasta que la persona elige uno */
+    var CEL = window.matchMedia ? matchMedia('(max-width: 860px)') : { matches: false };
+    var reloj = sec.querySelector('.p2-reloj i'), auto = null, manual = false;
+    function cel(){ return CEL.matches; }
+    function programar(){
+      clearTimeout(auto); auto = null;
+      if(reloj){ reloj.style.transition = 'none'; reloj.style.transform = 'scaleX(0)'; }
+      if(!cel() || RM || manual || !enVista || act < 0) return;
+      var k = escs[act].k, d = TOT[k];
+      if(reloj){ void reloj.offsetWidth; reloj.style.transition = 'transform ' + d + 'ms linear'; reloj.style.transform = 'scaleX(1)'; }
+      auto = setTimeout(function(){ ir((act + 1) % 5); }, d);
+    }
     function ir(n){
       if(n === act) return;
       escs.forEach(function(x, j){ if(j !== n) x.ocultar(); });
       lis.forEach(function(l, j){ l.classList.toggle('on', j === n); });
       bs.forEach(function(b, j){ if(j === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
       act = n; if(enVista) escs[n].mostrar();
+      programar();
     }
     function rango(){ return Math.max(1, pista.offsetHeight - fijo.offsetHeight); }
     function medir(){
+      if(cel()) return;
       var top = pista.getBoundingClientRect().top - parseFloat(getComputedStyle(fijo).top || 0);
       var p = Math.min(1, Math.max(0, -top / rango()));
       lista.style.setProperty('--p2', p.toFixed(3));
@@ -160,12 +175,14 @@
     window.addEventListener('resize', medir);
     bs.forEach(function(b, j){
       b.addEventListener('click', function(){
+        if(cel()){ manual = true; sec.classList.add('p2-manual'); ir(j); programar(); return; }
         var y = window.scrollY + pista.getBoundingClientRect().top - parseFloat(getComputedStyle(fijo).top || 0) + rango() * (j + .5) / 5;
         try{ window.scrollTo({top: y, behavior: RM ? 'auto' : 'smooth'}); }catch(e){ window.scrollTo(0, y); }
       });
     });
     manejar(caja, function(){ return act >= 0 ? escs[act].g : null; });
-    alVer(fijo, function(){ enVista = true; if(act >= 0) escs[act].mostrar(); }, function(){ enVista = false; escs.forEach(function(x){ x.g.parar(); }); });
+    alVer(fijo, function(){ enVista = true; if(act >= 0) escs[act].mostrar(); programar(); }, function(){ enVista = false; escs.forEach(function(x){ x.g.parar(); }); programar(); });
+    if(CEL.addEventListener) CEL.addEventListener('change', function(){ medir(); programar(); });
     medir(); if(act < 0) ir(0);
   }
 
@@ -190,7 +207,10 @@
     alVer(sec, function(){ sec.classList.add('visto'); }, function(){});
     $$('.esc3', sec).forEach(function(c){
       var b = c.querySelector('.esc3-b'), d = c.querySelector('.esc3-d');
-      var x = document.createElement('button'); x.type = 'button'; x.className = 'mh-btn ghost sm esc3-cerrar'; x.textContent = 'Volver'; d.appendChild(x);
+      /* "Para quién" solo cuando dice algo más que el nombre de la escuela (menos texto repetido) */
+      var pq = d.querySelector('.esc3-para'), h = c.querySelector('h3');
+      if(pq && h){ var q = pq.textContent.replace(/^\s*Para quién\s*/i, '').trim().toLowerCase(); if(q === h.textContent.trim().toLowerCase()) pq.hidden = true; }
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'mh-btn sm esc3-cerrar'; x.textContent = 'Volver'; d.appendChild(x);
       function abrir(v){ c.classList.toggle('abierta', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); try{ (v ? x : b).focus({preventScroll: true}); }catch(e){} }
       b.addEventListener('click', function(){ abrir(true); });
       x.addEventListener('click', function(){ abrir(false); });
@@ -235,6 +255,8 @@
     document.documentElement.addEventListener('mouseleave', function(){ c.classList.remove('vivo'); });
   }
 
-  function iniciar(){ hero(); pasos(); cifras(); escuelas(); cursor(); setTimeout(bloques, 0); }
+  /* bloques(): desde el 16/12/2026 la portada usa un solo fondo claro (feedback de diseño), así que ya no hay
+     cambios de color entre secciones. Queda la función por si se vuelve a alternar. */
+  function iniciar(){ hero(); pasos(); cifras(); escuelas(); cursor(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

@@ -102,7 +102,8 @@
     var cs = document.querySelectorAll('.vh-camino, .vh-tl');
     for(var i=0;i<cs.length;i++){
       var c = cs[i], r = c.getBoundingClientRect();
-      var p = fijo ? 1 : Math.max(0, Math.min(1, (vh*0.75 - r.top) / Math.max(1, r.height)));
+      if(c.classList.contains('vh-sigue')){ seguir(c, r, vh); continue; }
+      var p = fijo ? 1 :Math.max(0, Math.min(1, (vh*0.75 - r.top) / Math.max(1, r.height)));
       c.style.setProperty('--dib', p.toFixed(3));
       var items = c.querySelectorAll('.vh-paso, .vh-tl-p');
       for(var k=0;k<items.length;k++){ if(fijo || items[k].getBoundingClientRect().top < vh*0.85) items[k].classList.add('on'); }
@@ -112,6 +113,27 @@
         if(riel){ var h = act ? (act.getBoundingClientRect().top + act.offsetHeight/2 - r.top - riel.offsetTop) : 0; riel.style.setProperty('--hecho', Math.max(0,h)+'px'); }
       }
     }
+  }
+  /* Camino que acompaña el scroll (portada): la línea magenta llega hasta la mitad de la pantalla
+     y marca cada paso que pasa; el paso donde está queda resaltado. Solo transform (scaleY). */
+  function seguir(c, r, vh){
+    var riel = c.querySelector('.vh-riel'); if(!riel) return;
+    var pasos = c.querySelectorAll('.vh-paso');
+    var top = r.top + riel.offsetTop, alto = Math.max(1, riel.offsetHeight);
+    var h = fijo ? alto : Math.max(0, Math.min(alto, vh * 0.55 - top));
+    c.style.setProperty('--dib', '1');
+    c.style.setProperty('--avance', (h / alto).toFixed(4));
+    var ult = -1;
+    for(var k=0;k<pasos.length;k++){
+      var p = pasos[k], hi = p.querySelector('.vh-hito');
+      if(fijo || p.getBoundingClientRect().top < vh*0.85) p.classList.add('on');
+      var hr = hi ? hi.getBoundingClientRect() : p.getBoundingClientRect();
+      var ya = fijo || (hr.top + hr.height/2) <= top + h + 1;
+      p.classList.toggle('ya', ya);
+      if(ya) ult = k;
+    }
+    if(fijo) ult = 0;
+    for(var j=0;j<pasos.length;j++) pasos[j].classList.toggle('act', j === ult);
   }
   window.VH_fijar = function(){ fijo = true; rieles(); };
   var tick = false;

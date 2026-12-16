@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="entornos.css?v=2">
 <link rel="stylesheet" href="visuales.css?v=2">
 <link rel="stylesheet" href="indice.css?v=1">
-<link rel="stylesheet" href="portada.css?v=2">
-<link rel="stylesheet" href="portada-vivo.css?v=1">
+<link rel="stylesheet" href="portada.css?v=3">
+<link rel="stylesheet" href="portada-vivo.css?v=2">
 <link rel="stylesheet" href="certificado.css?v=1">
 <link rel="stylesheet" href="videos.css?v=1">
 <style>
@@ -247,8 +247,8 @@
 <!-- 3 · Cómo funciona -->
 <section class="vh-blk pub-como" id="como-funciona" aria-labelledby="como-t"><div class="wrap">
  <div class="vh-sh"><div><span class="mh-kicker">Cómo funciona</span><h2 id="como-t">Seis módulos, <span class="vh-serif">del 0 al 5</span></h2></div><p>La estructura es común. Cambian el lenguaje, la profundidad y las competencias exigibles a cada perfil.</p></div>
- <div class="vh-camino"><span class="vh-riel" aria-hidden="true"><i class="base"></i><i class="hecho"></i></span><ol class="reco vh-pasos">
-  <li class="paso vh-paso actual m0"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">0</span><div class="vh-cuerpo"><span class="vh-est">Obligatorio</span><h3><span class="mh-sr">Módulo 0: </span>Doctrina Humana</h3><p>Principios, líneas firmes, conceptos clave y Carta Magna. El núcleo se lee en 15 minutos; el resto es de consulta.</p><span class="vh-para">Todos</span></div></li>
+ <div class="vh-camino vh-sigue"><span class="vh-riel" aria-hidden="true"><i class="base"></i><i class="hecho"></i></span><ol class="reco vh-pasos">
+  <li class="paso vh-paso m0"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">0</span><div class="vh-cuerpo"><span class="vh-est">Obligatorio</span><h3><span class="mh-sr">Módulo 0: </span>Doctrina Humana</h3><p>Principios, líneas firmes, conceptos clave y Carta Magna. El núcleo se lee en 15 minutos; el resto es de consulta.</p><span class="vh-para">Todos</span></div></li>
   <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">1</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 1: </span>Tronco metodológico común</h3><p>Los nueve troncos: comprender, valorar, clasificar, planificar, observar, actuar, comunicar, comprobar y tecnología.</p><span class="vh-para">Todos, adaptado a cada perfil</span></div></li>
   <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">2</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 2: </span>Formación por perfil</h3><p>Seis escuelas: médicos, enfermería, fisioterapia y kinesiología, cuidadores, pacientes y familiares, coordinadores y responsables de unidades asistenciales.</p><span class="vh-para">Cada perfil, su escuela</span></div></li>
   <li class="paso vh-paso"><span class="vh-hito" aria-hidden="true"></span><span class="num" aria-hidden="true">3</span><div class="vh-cuerpo"><h3><span class="mh-sr">Módulo 3: </span>Patologías</h3><p>Cardiovascular, respiratoria, neurológica, metabólica, fragilidad, dependencia, heridas complejas, paliativos y otras. Una ficha clínica maestra de diez apartados y seis versiones, una por escuela.</p><span class="vh-para">Todos, cada uno desde su responsabilidad</span></div></li>
@@ -258,7 +258,7 @@
 </div></section>
 
 <!-- 4 · Seis escuelas -->
-<section class="vh-blk vh-tinta pub-escs esc3s" id="escuelas" aria-labelledby="esc-t">
+<section class="vh-blk pub-escs esc3s" id="escuelas" aria-labelledby="esc-t">
 <div class="wrap">
  <div class="vh-sh"><div><span class="mh-kicker">Formación por perfil</span><h2 id="esc-t">Seis <span class="vh-serif">escuelas</span></h2></div><p>Las escuelas comparten el mismo recorrido y trabajan sobre casos comunes. Cada una lo explica con su propio lenguaje.</p></div>
  <ul class="esc3-g">
@@ -291,7 +291,7 @@
 <!-- franja: los nueve troncos, en movimiento lento -->
 <div class="troncos-f" role="region" aria-label="Los nueve troncos comunes"><div class="troncos-in"><ul class="troncos-l"><li>Comprender</li><li>Valorar</li><li>Clasificar</li><li>Planificar</li><li>Observar</li><li>Actuar</li><li>Comunicar</li><li>Comprobar</li><li>Tecnología</li></ul><ul class="troncos-l" aria-hidden="true"><li>Comprender</li><li>Valorar</li><li>Clasificar</li><li>Planificar</li><li>Observar</li><li>Actuar</li><li>Comunicar</li><li>Comprobar</li><li>Tecnología</li></ul></div></div>
 
-<!-- 5 · Cómo se aprende: la sección queda fija y los cinco pasos cambian la demo del dispositivo (portada-vivo.js). -->
+<!-- 5 · Cómo se aprende: en escritorio la sección queda fija y los cinco pasos cambian la demo con el scroll; en el celular no se fija: los pasos avanzan solos y se eligen con un toque (portada-vivo.js). -->
 <section class="pub-pasos2" id="como-se-aprende" aria-labelledby="pas-t"><div class="p2-pista">
  <div class="p2-fijo"><div class="wrap p2-grid">
   <div class="p2-tx">
@@ -304,6 +304,8 @@
     <li id="paso-registrar"><button type="button" class="p2-b" data-p="3"><span class="p2-n" aria-hidden="true">4</span><span class="p2-t">Registrar y comunicar</span></button><p><b class="p2-tm">Registrar y comunicar. </b>Uso de las herramientas reales y de los circuitos de comunicación.</p></li>
     <li id="paso-comprobar"><button type="button" class="p2-b" data-p="4"><span class="p2-n" aria-hidden="true">5</span><span class="p2-t">Comprobar</span></button><p><b class="p2-tm">Comprobar. </b>Evaluación de conocimientos y desempeño observable. Al completar el recorrido, el certificado.</p></li>
    </ol>
+   <p class="p2-ayuda" data-es="Avanza solo. Toca un paso para verlo.">Avanza solo. Tocá un paso para verlo.</p>
+   <div class="p2-reloj" aria-hidden="true"><i></i></div>
   </div>
   <div class="disp-caja p2-disp">
    <div class="disp"><div class="disp-marco"><div class="pant">
@@ -398,7 +400,7 @@
 </div></section>
 
 <!-- 6b · Quién está detrás -->
-<section class="vh-blk vh-tinta pub-quien kq" id="quien" aria-labelledby="qui-t">
+<section class="vh-blk pub-quien kq" id="quien" aria-labelledby="qui-t">
 <div class="wrap kq-g">
  <figure class="kq-foto hv-obs">
   <svg class="kq-anillos" viewBox="-330 -330 660 660" aria-hidden="true" focusable="false"><circle r="170" style="--i:0"/><circle r="205" style="--i:1"/><circle r="240" style="--i:2"/><circle r="275" style="--i:3"/><circle r="310" style="--i:4"/></svg>
@@ -409,7 +411,7 @@
   <h2 id="qui-t" class="kq-nom">Dra. Karina <em>Ojanguren</em></h2>
   <p class="kq-rol">Dirección Médica · Humana Health &amp; Care</p>
   <p class="kq-f pub-quien-f">Humana existe desde 2011. Nace de la práctica domiciliaria que la Dra. Karina Ojanguren inició en 2010.</p>
-  <figure class="kq-cita hv-obs"><blockquote><span class="vh-cita-k">Pregunta central</span> <span class="vh-serif">¿Quién dirige el cuidado de esta persona entre una visita y la siguiente?</span></blockquote><figcaption>Doctrina Humana</figcaption></figure>
+  <figure class="kq-cita hv-obs"><blockquote><span class="vh-serif">¿Quién dirige el cuidado de esta persona entre una visita y la siguiente?</span></blockquote><figcaption>Pregunta central · Doctrina Humana</figcaption></figure>
  </div>
 </div></section>
 
@@ -460,7 +462,7 @@
 </div></section>
 
 <!-- 9 · Respaldo -->
-<section class="vh-blk vh-tinta pub-resp" id="respaldo" aria-labelledby="res-t">
+<section class="vh-blk pub-resp" id="respaldo" aria-labelledby="res-t">
 <svg class="vh-sello" viewBox="-330 -330 660 660" aria-hidden="true" focusable="false"><circle cx="0" cy="0" r="40" style="--i:5" class="vh-r"/><circle cx="0" cy="0" r="92" style="--i:4" class="vh-r"/><circle cx="0" cy="0" r="144" style="--i:3" class="vh-r"/><circle cx="0" cy="0" r="196" style="--i:2" class="vh-r"/><circle cx="0" cy="0" r="248" style="--i:1" class="vh-r"/><circle cx="0" cy="0" r="300" style="--i:0" class="vh-r"/></svg>
 <div class="wrap pub-2c">
  <div>
@@ -491,10 +493,10 @@
 </div>
 <!-- ==================== fin de la portada pública ==================== -->
 <script src="entornos.js?v=3"></script>
-<script src="visuales.js?v=1"></script>
+<script src="visuales.js?v=2"></script>
 <script src="pais.js?v=1"></script>
 <script src="portada.js?v=2"></script>
-<script src="portada-vivo.js?v=1"></script>
+<script src="portada-vivo.js?v=2"></script>
 <script src="academia-estructura.js?v=1"></script>
 <script src="videos.js?v=1"></script>
 <script src="contenido.js?v=3"></script>
