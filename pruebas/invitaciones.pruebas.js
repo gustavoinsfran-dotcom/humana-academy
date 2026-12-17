@@ -260,6 +260,8 @@ module.exports = async function ({ prueba, abrir, listo, foto, axe, sinErrores, 
   await prueba('invitaciones: la persona invitada vuelve a entrar con su contraseña', async () => {
     const { ctx, page } = await abrir(null, 'index.html#ingresar', 'escritorio', { estado: conInvitada(SEMILLA, 'usada') });
     await page.waitForSelector('#fbForm');
+    /* El formulario lleva el foco al correo a los 80 ms: se espera, para que no se mezclen los campos. */
+    await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'fbEmail');
     await page.fill('#fbEmail', MAIL);
     await page.fill('#fbPass', 'clave-prueba');
     await page.click('#fbBtn');
